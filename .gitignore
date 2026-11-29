@@ -1,0 +1,6 @@
+.deps/
+.obj/
+build/
+dist/
+/bin/Game
+/bin/libEngine.so

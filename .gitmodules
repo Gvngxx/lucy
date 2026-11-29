@@ -1,0 +1,21 @@
+[submodule "src/oglwrap"]
+	path = src/oglwrap
+	url = https://github.com/Tomius/oglwrap.git
+[submodule "src/cpp/oglwrap"]
+	path = src/cpp/oglwrap
+	url = https://github.com/Tomius/oglwrap.git
+[submodule "thirdparty/bullet3"]
+	path = thirdparty/bullet3
+	url = https://github.com/bulletphysics/bullet3.git
+[submodule "thirdparty/freetype"]
+	path = thirdparty/freetype
+	url = https://github.com/freetype/freetype.git
+[submodule "thirdparty/SDL"]
+	path = thirdparty/SDL
+	url = https://github.com/libsdl-org/SDL.git
+[submodule "thirdparty/ImageMagick"]
+	path = thirdparty/ImageMagick
+	url = https://github.com/ImageMagick/ImageMagick6.git
+[submodule "thirdparty/assimp"]
+	path = thirdparty/assimp
+	url = https://github.com/assimp/assimp.git

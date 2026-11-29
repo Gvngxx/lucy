@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuremap [
+  <!ELEMENT configuremap (configure)+>
+  <!ATTLIST configuremap xmlns CDATA #FIXED ''>
+  <!ELEMENT configure EMPTY>
+  <!ATTLIST configure xmlns CDATA #FIXED '' name NMTOKEN #REQUIRED
+    value CDATA #REQUIRED>
+]>
+<!--
+  ImageMagick build configuration.
+-->
+<configuremap>
+  <configure name="CC" value="/usr/bin/cc"/>
+  <configure name="CFLAGS" value="-I/usr/include/libxml2  -I/usr/include/webp  -I/usr/include/webp  -I/usr/include/libpng16  -I/usr/include/OpenEXR -pthread -I/usr/include/Imath   -I/usr/include/lqr-1 -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include  -I/usr/include/openjpeg-2.5   -I/usr/include/freetype2 -I/usr/include/libpng16  -I/usr/include/freetype2 -I/usr/include/libpng16  -pthread     -Wall -fPIC -mtune=amdfam10 -fexceptions -pthread -DMAGICKCORE_HDRI_ENABLE=0 -DMAGICKCORE_QUANTUM_DEPTH=16 "/>
+  <configure name="CODER_PATH" value="/workspaces/LoD/.build/thirdparty/imagemagick/lib/ImageMagick-6.9.12/modules-Q16/coders"/>
+  <configure name="CONFIGURE_PATH" value="/workspaces/LoD/.build/thirdparty/imagemagick/etc/ImageMagick-6/"/>
+  <configure name="CONFIGURE" value="/workspaces/LoD/thirdparty/ImageMagick/configure  '--prefix=/workspaces/LoD/.build/thirdparty/imagemagick' '--with-quantum-depth=16' '--disable-hdri' '--disable-shared' '--enable-static' '--disable-openmp' '--without-x' '--without-modules' '--with-magick-plus-plus=yes' 'CC=/usr/bin/cc' 'CFLAGS=-fPIC' 'CXX=/usr/bin/c++' 'CXXFLAGS=-fPIC'"/>
+  <configure name="COPYRIGHT" value="Copyright (C) 1999 ImageMagick Studio LLC"/>
+  <configure name="CPPFLAGS" value="-I/workspaces/LoD/.build/thirdparty/imagemagick/include/ImageMagick-6"/>
+  <configure name="CXXFLAGS" value="-fPIC -pthread"/>
+  <configure name="CXX" value="/usr/bin/c++"/>
+  <configure name="DEFS" value="-DHAVE_CONFIG_H"/>
+  <configure name="DELEGATES" value="bzlib djvu fontconfig freetype jbig jng jpeg lcms lqr lzma openexr openjp2 png ps tiff webp xml zlib zstd"/>
+  <configure name="DISTCHECK_CONFIG_FLAGS" value="'CC=/usr/bin/cc' 'CFLAGS=-fPIC' 'CXX=/usr/bin/c++'  --disable-deprecated  --with-quantum-depth=16  --with-jemalloc=no  --with-umem=no  --with-autotrace=no  --with-dps=no  --with-fftw=no  --with-fpx=no  --with-gslib=no  --with-fontpath=  --with-rsvg=no  --with-wmf=no  --with-perl=no "/>
+  <configure name="DOCUMENTATION_PATH" value="/workspaces/LoD/.build/thirdparty/imagemagick/share/doc/ImageMagick-6"/>
+  <configure name="EXEC-PREFIX" value="/workspaces/LoD/.build/thirdparty/imagemagick"/>
+  <configure name="EXECUTABLE_PATH" value="/workspaces/LoD/.build/thirdparty/imagemagick/bin"/>
+  <configure name="FEATURES" value="DPC Cipher"/>
+  <configure name="FILTER_PATH" value="/workspaces/LoD/.build/thirdparty/imagemagick/lib/ImageMagick-6.9.12/modules-Q16/filters"/>
+  <configure name="GIT_REVISION" value="bdd8b648c:20231021" />
+  <configure name="HOST" value="x86_64-pc-linux-gnu"/>
+  <configure name="INCLUDE_PATH" value="/workspaces/LoD/.build/thirdparty/imagemagick/include/ImageMagick-6"/>
+  <configure name="LDFLAGS" value="-L/workspaces/LoD/.build/thirdparty/imagemagick/lib "/>
+  <configure name="LIBRARY_PATH" value="/workspaces/LoD/.build/thirdparty/imagemagick/lib/ImageMagick-6.9.12"/>
+  <configure name="LIBS" value=" -ljbig -llcms2  -ltiff -lfreetype   -ljpeg   -llqr-1 -lglib-2.0  -lpng16   -ldjvulibre     -lfontconfig -lfreetype   -lwebpmux -lwebpdemux  -lwebp        -llzma  -lbz2 -lOpenEXR-3_1 -lOpenEXRUtil-3_1 -lOpenEXRCore-3_1 -lIex-3_1 -lIlmThread-3_1 -lImath-3_1  -lopenjp2     -lxml2   -lz     -lm    -lpthread   "/>
+  <configure name="LIB_VERSION_NUMBER" value="6,9,12,99"/>
+  <configure name="LIB_VERSION" value="0x69C"/>
+  <configure name="NAME" value="ImageMagick"/>
+  <configure name="PCFLAGS" value="-DMAGICKCORE_HDRI_ENABLE=0 -DMAGICKCORE_QUANTUM_DEPTH=16"/>
+  <configure name="PREFIX" value="/workspaces/LoD/.build/thirdparty/imagemagick"/>
+  <configure name="QuantumDepth" value="16"/>
+  <configure name="RELEASE_DATE" value="2023-10-21"/>
+  <configure name="SECURITY_POLICY" value="open"/>
+  <configure name="SHAREARCH_PATH" value="/workspaces/LoD/.build/thirdparty/imagemagick/lib/ImageMagick-6.9.12/config-Q16"/>
+  <configure name="SHARE_PATH" value="/workspaces/LoD/.build/thirdparty/imagemagick/share/ImageMagick-6"/>
+  <configure name="TARGET_CPU" value="x86_64"/>
+  <configure name="TARGET_OS" value="linux-gnu"/>
+  <configure name="TARGET_VENDOR" value="pc"/>
+  <configure name="VERSION" value="6.9.12"/>
+  <configure name="WEBSITE" value="https://legacy.imagemagick.org"/>
+</configuremap>

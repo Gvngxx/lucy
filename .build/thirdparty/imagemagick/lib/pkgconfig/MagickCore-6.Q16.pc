@@ -1,0 +1,15 @@
+prefix=/workspaces/LoD/.build/thirdparty/imagemagick
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include/ImageMagick-6
+includearchdir=/workspaces/LoD/.build/thirdparty/imagemagick/include/ImageMagick-6
+libname=MagickCore-6.Q16
+moduledir=${exec_prefix}/lib/ImageMagick-6.9.12/modules-Q16
+
+Name: MagickCore
+Description: MagickCore - C API for ImageMagick (ABI Q16)
+URL: https://github.com/ImageMagick/ImageMagick6
+Version: 6.9.12
+Cflags: -I${includearchdir} -I${includedir} -DMAGICKCORE_HDRI_ENABLE=0 -DMAGICKCORE_QUANTUM_DEPTH=16
+Libs: -L${libdir} -l${libname}
+Libs.private: -L${libdir} -l${libname}  -ljbig -llcms2  -ltiff -lfreetype   -ljpeg   -llqr-1 -lglib-2.0  -lpng16   -ldjvulibre     -lfontconfig -lfreetype   -lwebpmux -lwebpdemux  -lwebp        -llzma  -lbz2 -lOpenEXR-3_1 -lOpenEXRUtil-3_1 -lOpenEXRCore-3_1 -lIex-3_1 -lIlmThread-3_1 -lImath-3_1  -lopenjp2     -lxml2   -lz     -lm    -lpthread    -lm

@@ -1,0 +1,43 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "/workspaces/LoD/.build/CMakeFiles/imagemagick_external"
+		},
+		{
+			"file" : "/workspaces/LoD/.build/CMakeFiles/imagemagick_external.rule"
+		},
+		{
+			"file" : "/workspaces/LoD/.build/CMakeFiles/imagemagick_external-complete.rule"
+		},
+		{
+			"file" : "/workspaces/LoD/.build/imagemagick_external-prefix/src/imagemagick_external-stamp/imagemagick_external-build.rule"
+		},
+		{
+			"file" : "/workspaces/LoD/.build/imagemagick_external-prefix/src/imagemagick_external-stamp/imagemagick_external-configure.rule"
+		},
+		{
+			"file" : "/workspaces/LoD/.build/imagemagick_external-prefix/src/imagemagick_external-stamp/imagemagick_external-download.rule"
+		},
+		{
+			"file" : "/workspaces/LoD/.build/imagemagick_external-prefix/src/imagemagick_external-stamp/imagemagick_external-install.rule"
+		},
+		{
+			"file" : "/workspaces/LoD/.build/imagemagick_external-prefix/src/imagemagick_external-stamp/imagemagick_external-mkdir.rule"
+		},
+		{
+			"file" : "/workspaces/LoD/.build/imagemagick_external-prefix/src/imagemagick_external-stamp/imagemagick_external-patch_disconnected.rule"
+		},
+		{
+			"file" : "/workspaces/LoD/.build/imagemagick_external-prefix/src/imagemagick_external-stamp/imagemagick_external-update_disconnected.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"imagemagick_external"
+		],
+		"name" : "imagemagick_external"
+	}
+}

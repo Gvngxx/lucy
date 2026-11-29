@@ -1,0 +1,13 @@
+# Target labels
+ imagemagick_external
+# Source files and their labels
+/workspaces/LoD/.build/CMakeFiles/imagemagick_external
+/workspaces/LoD/.build/CMakeFiles/imagemagick_external.rule
+/workspaces/LoD/.build/CMakeFiles/imagemagick_external-complete.rule
+/workspaces/LoD/.build/imagemagick_external-prefix/src/imagemagick_external-stamp/imagemagick_external-build.rule
+/workspaces/LoD/.build/imagemagick_external-prefix/src/imagemagick_external-stamp/imagemagick_external-configure.rule
+/workspaces/LoD/.build/imagemagick_external-prefix/src/imagemagick_external-stamp/imagemagick_external-download.rule
+/workspaces/LoD/.build/imagemagick_external-prefix/src/imagemagick_external-stamp/imagemagick_external-install.rule
+/workspaces/LoD/.build/imagemagick_external-prefix/src/imagemagick_external-stamp/imagemagick_external-mkdir.rule
+/workspaces/LoD/.build/imagemagick_external-prefix/src/imagemagick_external-stamp/imagemagick_external-patch_disconnected.rule
+/workspaces/LoD/.build/imagemagick_external-prefix/src/imagemagick_external-stamp/imagemagick_external-update_disconnected.rule
