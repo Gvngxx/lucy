@@ -1,5 +1,3 @@
-
-
 #ifndef LOD_SCENES_GUI_TEST_SCENE_H_
 #define LOD_SCENES_GUI_TEST_SCENE_H_
 

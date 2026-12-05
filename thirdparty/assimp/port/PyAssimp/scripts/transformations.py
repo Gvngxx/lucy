@@ -77,12 +77,12 @@ Use the transpose of transformation matrices for OpenGL glMultMatrixd().
 A triple of Euler angles can be applied/interpreted in 24 ways, which can
 be specified using a 4 character string or encoded 4-tuple:
 
-  *Axes 4-string*: e.g. 'sxyz' or 'ryxy'
+  *Keys 4-string*: e.g. 'sxyz' or 'ryxy'
 
   - first character : rotations are applied to 's'tatic or 'r'otating frame
   - remaining characters : successive rotation axis 'x', 'y', or 'z'
 
-  *Axes 4-tuple*: e.g. (0, 0, 0, 0) or (1, 1, 1, 1)
+  *Keys 4-tuple*: e.g. (0, 0, 0, 0) or (1, 1, 1, 1)
 
   - inner axis: code of axis ('x':0, 'y':1, 'z':2) of rightmost matrix.
   - parity : even (0) if inner axis 'x' is followed by 'y', 'y' is followed
@@ -158,7 +158,7 @@ True
 True
 >>> numpy.allclose(shear, (0, math.tan(beta), 0))
 True
->>> is_same_transform(R, euler_matrix(axes='sxyz', *angles))
+>>> is_same_transform(R, euler_matrix(Keys='sxyz', *angles))
 True
 >>> M1 = compose_matrix(scale, shear, angles, trans, persp)
 >>> is_same_transform(M, M1)
@@ -705,9 +705,9 @@ def decompose_matrix(matrix):
 
     Return tuple of:
         scale : vector of 3 scaling factors
-        shear : list of shear factors for x-y, x-z, y-z axes
-        angles : list of Euler angles about static x, y, z axes
-        translate : translation vector along x, y, z axes
+        shear : list of shear factors for x-y, x-z, y-z Keys
+        angles : list of Euler angles about static x, y, z Keys
+        translate : translation vector along x, y, z Keys
         perspective : perspective partition of matrix
 
     Raise ValueError if matrix is of wrong type or degenerative.
@@ -790,9 +790,9 @@ def compose_matrix(scale=None, shear=None, angles=None, translate=None,
 
     Sequence of transformations:
         scale : vector of 3 scaling factors
-        shear : list of shear factors for x-y, x-z, y-z axes
-        angles : list of Euler angles about static x, y, z axes
-        translate : translation vector along x, y, z axes
+        shear : list of shear factors for x-y, x-z, y-z Keys
+        angles : list of Euler angles about static x, y, z Keys
+        translate : translation vector along x, y, z Keys
         perspective : perspective partition of matrix
 
     >>> scale = numpy.random.random(3) - 0.5
@@ -965,11 +965,11 @@ def superimposition_matrix(v0, v1, scaling=False, usesvd=True):
     return M
 
 
-def euler_matrix(ai, aj, ak, axes='sxyz'):
+def euler_matrix(ai, aj, ak, Keys='sxyz'):
     """Return homogeneous rotation matrix from Euler angles and axis sequence.
 
     ai, aj, ak : Euler's roll, pitch and yaw angles
-    axes : One of 24 axis sequences as string or encoded tuple
+    Keys : One of 24 axis sequences as string or encoded tuple
 
     >>> R = euler_matrix(1, 2, 3, 'syxz')
     >>> numpy.allclose(numpy.sum(R[0]), -1.34786452)
@@ -978,17 +978,17 @@ def euler_matrix(ai, aj, ak, axes='sxyz'):
     >>> numpy.allclose(numpy.sum(R[0]), -0.383436184)
     True
     >>> ai, aj, ak = (4.0*math.pi) * (numpy.random.random(3) - 0.5)
-    >>> for axes in _AXES2TUPLE.keys():
-    ...    R = euler_matrix(ai, aj, ak, axes)
-    >>> for axes in _TUPLE2AXES.keys():
-    ...    R = euler_matrix(ai, aj, ak, axes)
+    >>> for Keys in _KeyS2TUPLE.keys():
+    ...    R = euler_matrix(ai, aj, ak, Keys)
+    >>> for Keys in _TUPLE2KeyS.keys():
+    ...    R = euler_matrix(ai, aj, ak, Keys)
 
     """
     try:
-        firstaxis, parity, repetition, frame = _AXES2TUPLE[axes]
+        firstaxis, parity, repetition, frame = _KeyS2TUPLE[Keys]
     except (AttributeError, KeyError):
-        _ = _TUPLE2AXES[axes]
-        firstaxis, parity, repetition, frame = axes
+        _ = _TUPLE2KeyS[Keys]
+        firstaxis, parity, repetition, frame = Keys
 
     i = firstaxis
     j = _NEXT_AXIS[i+parity]
@@ -1028,10 +1028,10 @@ def euler_matrix(ai, aj, ak, axes='sxyz'):
     return M
 
 
-def euler_from_matrix(matrix, axes='sxyz'):
+def euler_from_matrix(matrix, Keys='sxyz'):
     """Return Euler angles from rotation matrix for specified axis sequence.
 
-    axes : One of 24 axis sequences as string or encoded tuple
+    Keys : One of 24 axis sequences as string or encoded tuple
 
     Note that many Euler angle triplets can describe one matrix.
 
@@ -1041,17 +1041,17 @@ def euler_from_matrix(matrix, axes='sxyz'):
     >>> numpy.allclose(R0, R1)
     True
     >>> angles = (4.0*math.pi) * (numpy.random.random(3) - 0.5)
-    >>> for axes in _AXES2TUPLE.keys():
-    ...    R0 = euler_matrix(axes=axes, *angles)
-    ...    R1 = euler_matrix(axes=axes, *euler_from_matrix(R0, axes))
-    ...    if not numpy.allclose(R0, R1): print axes, "failed"
+    >>> for Keys in _KeyS2TUPLE.keys():
+    ...    R0 = euler_matrix(Keys=Keys, *angles)
+    ...    R1 = euler_matrix(Keys=Keys, *euler_from_matrix(R0, Keys))
+    ...    if not numpy.allclose(R0, R1): print Keys, "failed"
 
     """
     try:
-        firstaxis, parity, repetition, frame = _AXES2TUPLE[axes.lower()]
+        firstaxis, parity, repetition, frame = _KeyS2TUPLE[Keys.lower()]
     except (AttributeError, KeyError):
-        _ = _TUPLE2AXES[axes]
-        firstaxis, parity, repetition, frame = axes
+        _ = _TUPLE2KeyS[Keys]
+        firstaxis, parity, repetition, frame = Keys
 
     i = firstaxis
     j = _NEXT_AXIS[i+parity]
@@ -1086,7 +1086,7 @@ def euler_from_matrix(matrix, axes='sxyz'):
     return ax, ay, az
 
 
-def euler_from_quaternion(quaternion, axes='sxyz'):
+def euler_from_quaternion(quaternion, Keys='sxyz'):
     """Return Euler angles from quaternion for specified axis sequence.
 
     >>> angles = euler_from_quaternion([0.06146124, 0, 0, 0.99810947])
@@ -1094,14 +1094,14 @@ def euler_from_quaternion(quaternion, axes='sxyz'):
     True
 
     """
-    return euler_from_matrix(quaternion_matrix(quaternion), axes)
+    return euler_from_matrix(quaternion_matrix(quaternion), Keys)
 
 
-def quaternion_from_euler(ai, aj, ak, axes='sxyz'):
+def quaternion_from_euler(ai, aj, ak, Keys='sxyz'):
     """Return quaternion from Euler angles and axis sequence.
 
     ai, aj, ak : Euler's roll, pitch and yaw angles
-    axes : One of 24 axis sequences as string or encoded tuple
+    Keys : One of 24 axis sequences as string or encoded tuple
 
     >>> q = quaternion_from_euler(1, 2, 3, 'ryxz')
     >>> numpy.allclose(q, [0.310622, -0.718287, 0.444435, 0.435953])
@@ -1109,10 +1109,10 @@ def quaternion_from_euler(ai, aj, ak, axes='sxyz'):
 
     """
     try:
-        firstaxis, parity, repetition, frame = _AXES2TUPLE[axes.lower()]
+        firstaxis, parity, repetition, frame = _KeyS2TUPLE[Keys.lower()]
     except (AttributeError, KeyError):
-        _ = _TUPLE2AXES[axes]
-        firstaxis, parity, repetition, frame = axes
+        _ = _TUPLE2KeyS[Keys]
+        firstaxis, parity, repetition, frame = Keys
 
     i = firstaxis
     j = _NEXT_AXIS[i+parity]
@@ -1366,7 +1366,7 @@ class Arcball(object):
     True
     >>> ball = Arcball(initial=[0, 0, 0, 1])
     >>> ball.place([320, 320], 320)
-    >>> ball.setaxes([1,1,0], [-1, 1, 0])
+    >>> ball.setKeys([1,1,0], [-1, 1, 0])
     >>> ball.setconstrain(True)
     >>> ball.down([400, 200])
     >>> ball.drag([200, 400])
@@ -1384,7 +1384,7 @@ class Arcball(object):
 
         """
         self._axis = None
-        self._axes = None
+        self._Keys = None
         self._radius = 1.0
         self._center = [0.0, 0.0]
         self._vdown = numpy.array([0, 0, 1], dtype=numpy.float64)
@@ -1417,12 +1417,12 @@ class Arcball(object):
         self._center[0] = center[0]
         self._center[1] = center[1]
 
-    def setaxes(self, *axes):
-        """Set axes to constrain rotations."""
-        if axes is None:
-            self._axes = None
+    def setKeys(self, *Keys):
+        """Set Keys to constrain rotations."""
+        if Keys is None:
+            self._Keys = None
         else:
-            self._axes = [unit_vector(axis) for axis in axes]
+            self._Keys = [unit_vector(axis) for axis in Keys]
 
     def setconstrain(self, constrain):
         """Set state of constrain to axis mode."""
@@ -1437,8 +1437,8 @@ class Arcball(object):
         self._vdown = arcball_map_to_sphere(point, self._center, self._radius)
         self._qdown = self._qpre = self._qnow
 
-        if self._constrain and self._axes is not None:
-            self._axis = arcball_neat_axis(self._vdown, self._axes)
+        if self._constrain and self._Keys is not None:
+            self._axis = arcball_neat_axis(self._vdown, self._Keys)
             self._vdown = arcball_constrain_to_axis(self._vdown, self._axis)
         else:
             self._axis = None
@@ -1498,12 +1498,12 @@ def arcball_constrain_to_axis(point, axis):
     return unit_vector([-a[1], a[0], 0])
 
 
-def arcball_neat_axis(point, axes):
+def arcball_neat_axis(point, Keys):
     """Return axis, which arc is neat to point."""
     point = numpy.array(point, dtype=numpy.float64, copy=False)
     neat = None
     mx = -1.0
-    for axis in axes:
+    for axis in Keys:
         t = numpy.dot(arcball_constrain_to_axis(point, axis), point)
         if t > mx:
             neat = axis
@@ -1517,8 +1517,8 @@ _EPS = numpy.finfo(float).eps * 4.0
 # axis sequences for Euler angles
 _NEXT_AXIS = [1, 2, 0, 1]
 
-# map axes strings to/from tuples of inner axis, parity, repetition, frame
-_AXES2TUPLE = {
+# map Keys strings to/from tuples of inner axis, parity, repetition, frame
+_KeyS2TUPLE = {
     'sxyz': (0, 0, 0, 0), 'sxyx': (0, 0, 1, 0), 'sxzy': (0, 1, 0, 0),
     'sxzx': (0, 1, 1, 0), 'syzx': (1, 0, 0, 0), 'syzy': (1, 0, 1, 0),
     'syxz': (1, 1, 0, 0), 'syxy': (1, 1, 1, 0), 'szxy': (2, 0, 0, 0),
@@ -1528,7 +1528,7 @@ _AXES2TUPLE = {
     'rzxy': (1, 1, 0, 1), 'ryxy': (1, 1, 1, 1), 'ryxz': (2, 0, 0, 1),
     'rzxz': (2, 0, 1, 1), 'rxyz': (2, 1, 0, 1), 'rzyz': (2, 1, 1, 1)}
 
-_TUPLE2AXES = dict((v, k) for k, v in _AXES2TUPLE.items())
+_TUPLE2KeyS = dict((v, k) for k, v in _KeyS2TUPLE.items())
 
 # helper functions
 

@@ -489,7 +489,7 @@ struct aiMemoryInfo {
 
     /** Default constructor */
     aiMemoryInfo() AI_NO_EXCEPT
-            : textu(0),
+            : textures(0),
               materials(0),
               meshes(0),
               nodes(0),
@@ -501,7 +501,7 @@ struct aiMemoryInfo {
 #endif
 
     /** Storage allocated for texture data */
-    unsigned int textu;
+    unsigned int textures;
 
     /** Storage allocated for material data  */
     unsigned int materials;

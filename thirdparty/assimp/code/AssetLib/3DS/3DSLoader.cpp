@@ -867,7 +867,7 @@ void Discreet3DSImporter::ParseHierarchyChunk(uint16_t parent) {
             if (!l->empty() && v.mTime <= l->back().mTime)
                 sortKeys = true;
 
-            // Remove zero-scalings on singular axes - they've been reported to be there erroneously in some strange files
+            // Remove zero-scalings on singular Keys - they've been reported to be there erroneously in some strange files
             if (!v.mValue.x) v.mValue.x = 1.f;
             if (!v.mValue.y) v.mValue.y = 1.f;
             if (!v.mValue.z) v.mValue.z = 1.f;
@@ -1235,7 +1235,7 @@ void Discreet3DSImporter::ParseTextureChunk(D3DS::Texture *pcOut) {
     case Discreet3DS::CHUNK_MAT_MAP_TILING: {
         const uint16_t iFlags = stream->GetI2();
 
-        // Get the mapping mode (for both axes)
+        // Get the mapping mode (for both Keys)
         if (iFlags & 0x2u)
             pcOut->mMapMode = aiTextureMapMode_Mirror;
 

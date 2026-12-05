@@ -62,8 +62,8 @@ namespace Assimp {
 // size="2 2 2" SFVec3f [initializeOnly]
 // solid="true" SFBool  [initializeOnly]
 // />
-// The Box node specifies a rectangular parallelepiped box centred at (0, 0, 0) in the local coordinate system and aligned with the local coordinate axes.
-// By default, the box measures 2 units in each dimension, from -1 to +1. The size field specifies the extents of the box along the X-, Y-, and Z-axes
+// The Box node specifies a rectangular parallelepiped box centred at (0, 0, 0) in the local coordinate system and aligned with the local coordinate Keys.
+// By default, the box measures 2 units in each dimension, from -1 to +1. The size field specifies the extents of the box along the X-, Y-, and Z-Keys
 // respectively and each component value shall be greater than zero.
 void X3DImporter::readBox(XmlNode &node) {
     std::string def, use;

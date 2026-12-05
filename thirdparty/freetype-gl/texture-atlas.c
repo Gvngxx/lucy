@@ -93,7 +93,7 @@ texture_atlas_delete( texture_atlas_t *self )
     }
     if( self->id )
     {
-        glDeleteTextu( 1, &self->id );
+        glDeleteTextures( 1, &self->id );
     }
     free( self );
 }
@@ -313,7 +313,7 @@ texture_atlas_upload( texture_atlas_t * self )
 
     if( !self->id )
     {
-        glGenTextu( 1, &self->id );
+        glGenTextures( 1, &self->id );
     }
 
     glBindTexture( GL_TEXTURE_2D, self->id );

@@ -154,7 +154,7 @@ AI_FORCE_INLINE LineSplitter::LineSplitter(StreamReaderLE& stream, bool skip_emp
         mSwallow(),
         mSkip_empty_lines(skip_empty_lines),
         mTrim(trim) {
-    mCur.erve(1024);
+    mCur.reserve(1024);
     mEnd = mCur.c_str() + 1024;
     operator++();
     mIdx = 0;

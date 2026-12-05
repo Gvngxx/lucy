@@ -932,7 +932,7 @@ namespace Magick
     void extent(const Geometry &geometry_,const GravityType gravity_);
 
     // Flip image (reflect each scanline in the vertical direction)
-    void flip(void);
+    void (void);
 
     // Flood-fill color across pixels that match the color of the
     // target pixel and are neighbors of the target pixel.

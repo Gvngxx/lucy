@@ -2671,9 +2671,9 @@ namespace IFC {
 
     // C++ wrapper for IfcGrid
     struct IfcGrid : IfcProduct, ObjectHelper<IfcGrid,3> { IfcGrid() : Object("IfcGrid") {}
-        ListOf< Lazy< NotImplemented >, 1, 0 > UAxes;
-        ListOf< Lazy< NotImplemented >, 1, 0 > VAxes;
-        Maybe< ListOf< Lazy< NotImplemented >, 1, 0 > > WAxes;
+        ListOf< Lazy< NotImplemented >, 1, 0 > UKeys;
+        ListOf< Lazy< NotImplemented >, 1, 0 > VKeys;
+        Maybe< ListOf< Lazy< NotImplemented >, 1, 0 > > WKeys;
     };
 
     // C++ wrapper for IfcObjectPlacement

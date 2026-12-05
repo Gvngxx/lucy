@@ -337,7 +337,7 @@ int Assimp_Info(const char *const *params, unsigned int num) {
 
         //No custom post process flags defined, we set all the post process flags active
         if (import.ppFlags == 0)
-            import.ppFlags |= aiProcessPet_TargetRealtime_MaxQuality;
+            import.ppFlags |= aiProcessPreset_TargetRealtime_MaxQuality;
     }
 
     // import the main model

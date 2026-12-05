@@ -511,7 +511,7 @@ void LWOImporter::LoadLWO2ImageMap(unsigned int size, LWO::Texture &tex) {
                 tex.wrapModeHeight = (Texture::Wrap)GetU2();
                 break;
             case AI_LWO_AXIS:
-                tex.majorAxis = (Texture::Axes)GetU2();
+                tex.majorAxis = (Texture::Keys)GetU2();
                 break;
             case AI_LWO_IMAG:
                 tex.mClipIdx = GetU2();

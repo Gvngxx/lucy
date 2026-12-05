@@ -9,12 +9,18 @@ uniform vec2 uRenderGridSize;
 uniform vec2 uCoarseGridSize;
 uniform vec2 uScreenSize;
 uniform vec2 uFocusUV;
+uniform int uDetailFocusCount;
+uniform vec4 uDetailFocuses[16];
 uniform float uDetailRadiusPixels;
 uniform mat4 uInverseProjection;
 uniform int uShowBackground;
 uniform int uBoldGlyphs;
+uniform int uAsciiEnabled;
 uniform int uGlyphCount;
 uniform float uFogStrength;
+uniform float uTime;
+uniform float uNightAmount;
+uniform float uNightFog;
 uniform vec4 uGlyphUV[23];
 uniform vec4 uGlyphBounds[23];
 
@@ -34,6 +40,46 @@ float ProcessLighting(vec3 normal) {
 
 float FogAmount(float distanceToCamera) {
   return clamp(1.0 - exp(-distanceToCamera * uFogStrength), 0.0, 0.82);
+}
+
+float Hash(vec2 point) {
+  return fract(sin(dot(point, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+vec2 VhsWarp(vec2 uv) {
+  float row = floor(uv.y * uScreenSize.y);
+  float tapeFrame = floor(uTime * 4.0);
+  float tear = step(0.988, Hash(vec2(tapeFrame, floor(row / 3.0))));
+  float drift = sin(row * 0.021 + uTime * 4.2) * 0.00055;
+  float horizontalTear = (Hash(vec2(tapeFrame + 9.0, row)) - 0.5) *
+                         0.022 * tear;
+  return clamp(uv + vec2(drift + horizontalTear, 0.0),
+               vec2(0.0), vec2(1.0));
+}
+
+float OrderedDither() {
+  vec2 cell = mod(floor(gl_FragCoord.xy), 2.0);
+  return (mod(cell.x + cell.y * 2.0, 4.0) / 4.0 - 0.375) * 0.09;
+}
+
+vec3 RetroFinish(vec3 color, vec2 uv) {
+  color = floor(clamp(color + OrderedDither(), 0.0, 1.0) * 7.0 + 0.5) / 7.0;
+  float scanline = 0.965 + 0.035 * sin(gl_FragCoord.y * 3.14159265);
+  float tapeNoise = (Hash(floor(gl_FragCoord.xy) + floor(uTime * 24.0)) -
+                     0.5) * 0.025;
+  float tracking = exp(-pow((fract(uTime * 0.07) - uv.y) * 42.0, 2.0)) *
+                    0.045;
+  float vignette = 1.0 - smoothstep(
+      0.32, 0.92, length((uv - 0.5) * vec2(1.0, 0.88)));
+  color = color * (scanline + tracking) + tapeNoise;
+  color *= mix(0.84, 1.0, vignette);
+  return max(color, vec3(0.0));
+}
+
+vec3 ApplyNight(vec3 color, float distanceToCamera) {
+  float fog = uNightFog * smoothstep(22.0, 78.0, distanceToCamera) * 0.72;
+  color = mix(color, vec3(0.10, 0.14, 0.23), fog);
+  return color * mix(1.0, 0.30, uNightAmount);
 }
 
 vec3 SampleColor(vec2 uv, bool fineResolution) {
@@ -61,24 +107,47 @@ float SampleDepth(vec2 uv, bool fineResolution) {
 }
 
 void main() {
-  vec2 fineCell = floor(vTexCoord * uRenderGridSize);
-  vec2 coarseCell = floor(vTexCoord * uCoarseGridSize);
+  if (uAsciiEnabled == 0) {
+    vec2 sceneUV = VhsWarp(vTexCoord);
+    vec2 chroma = vec2(0.75 / uScreenSize.x, 0.0);
+    vec3 sceneColor = vec3(
+        texture(uSceneColor, clamp(sceneUV + chroma, 0.0, 1.0)).r,
+        texture(uSceneColor, sceneUV).g,
+        texture(uSceneColor, clamp(sceneUV - chroma, 0.0, 1.0)).b);
+    float depth = texture(uSceneDepth, sceneUV).r;
+    float viewDistance = depth >= 0.99999 ? 0.0 :
+        length(ReconstructViewPosition(sceneUV, depth));
+    fragColor = vec4(
+        RetroFinish(ApplyNight(sceneColor, viewDistance), vTexCoord), 1.0);
+    return;
+  }
+
+  vec2 warpedUV = VhsWarp(vTexCoord);
+  vec2 fineCell = floor(warpedUV * uRenderGridSize);
+  vec2 coarseCell = floor(warpedUV * uCoarseGridSize);
   vec2 coarseCellCenter = (coarseCell + 0.5) / uCoarseGridSize;
   float focusDistance = length(
       (coarseCellCenter - uFocusUV) * uScreenSize);
   bool fineResolution = focusDistance <= uDetailRadiusPixels;
+  for (int i = 0; i < uDetailFocusCount; ++i) {
+    float detailFocusDistance =
+        length((coarseCellCenter - uDetailFocuses[i].xy) * uScreenSize);
+    fineResolution = fineResolution ||
+        detailFocusDistance <= uDetailFocuses[i].z;
+  }
   vec2 activeGridSize =
       fineResolution ? uRenderGridSize : uCoarseGridSize;
   vec2 activeCell =
       fineResolution ? fineCell : coarseCell;
-  vec2 local = fract(vTexCoord * activeGridSize);
+  vec2 local = fract(warpedUV * activeGridSize);
   vec2 cellUV = (activeCell + 0.5) / activeGridSize;
   vec2 texel = 1.0 / activeGridSize;
 
   vec3 sourceColor = SampleColor(cellUV, fineResolution);
   float depth = SampleDepth(cellUV, fineResolution);
   if (depth >= 0.99999) {
-    fragColor = vec4(sourceColor, 1.0);
+    fragColor = vec4(
+        RetroFinish(ApplyNight(sourceColor, 0.0), vTexCoord), 1.0);
     return;
   }
 
@@ -158,5 +227,8 @@ void main() {
 
   vec3 foreground = sourceColor * (0.90 - edgeStrength * 0.05);
   vec3 background = uShowBackground != 0 ? sourceColor : vec3(0.015);
-  fragColor = vec4(mix(background, foreground, glyphAlpha), 1.0);
+  foreground = ApplyNight(foreground, viewDistance);
+  background = ApplyNight(background, viewDistance);
+  fragColor = vec4(
+      RetroFinish(mix(background, foreground, glyphAlpha), vTexCoord), 1.0);
 }

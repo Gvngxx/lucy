@@ -67,7 +67,7 @@ FT_BEGIN_HEADER
     void*       object;
 
     FT_UShort   num_designs; /* a copy of `CFF_FontRecDict->num_designs' */
-    FT_UShort   num_axes;    /* a copy of `CFF_FontRecDict->num_axes'    */
+    FT_UShort   num_Keys;    /* a copy of `CFF_FontRecDict->num_Keys'    */
 
   } CFF_ParserRec, *CFF_Parser;
 
@@ -87,7 +87,7 @@ FT_BEGIN_HEADER
                    FT_Library  library,
                    FT_UInt     stackSize,
                    FT_UShort   num_designs,
-                   FT_UShort   num_axes );
+                   FT_UShort   num_Keys );
 
   FT_LOCAL( void )
   cff_parser_done( CFF_Parser  parser );

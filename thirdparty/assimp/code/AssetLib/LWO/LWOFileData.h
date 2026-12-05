@@ -441,7 +441,7 @@ struct Texture {
         UV = 5
     };
 
-    enum Axes {
+    enum Keys {
         AXIS_X = 0,
         AXIS_Y = 1,
         AXIS_Z = 2
@@ -485,7 +485,7 @@ struct Texture {
     MappingMode mapMode;
 
     //! major axis for planar, cylindrical, spherical projections
-    Axes majorAxis;
+    Keys majorAxis;
 
     //! wrap amount for cylindrical and spherical projections
     float wrapAmountH, wrapAmountW;

@@ -368,5 +368,5 @@ if __name__ == '__main__':
         sys.exit(0)
 
     glrender = GLRenderer()
-    glrender.render(sys.argv[1], fullscreen = False, postprocess = aiProcessPet_TargetRealtime_MaxQuality)
+    glrender.render(sys.argv[1], fullscreen = False, postprocess = aiProcessPreset_TargetRealtime_MaxQuality)
 

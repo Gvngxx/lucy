@@ -330,18 +330,18 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #endif // !! AI_LMW_MAX_WEIGHTS
 
 // ---------------------------------------------------------------------------
-/** @brief Lower the deboning thhold in order to remove more bones.
+/** @brief Lower the deboning threshold in order to remove more bones.
  *
  * This is used by the #aiProcess_Debone PostProcess-Step.
- * @note The default value is AI_DEBONE_THHOLD
+ * @note The default value is AI_DEBONE_THRESHOLD
  * Property type: float.*/
-#define AI_CONFIG_PP_DB_THHOLD \
-    "PP_DB_THHOLD"
+#define AI_CONFIG_PP_DB_THRESHOLD \
+    "PP_DB_THRESHOLD"
 
 // default value for AI_CONFIG_PP_LBW_MAX_WEIGHTS
-#if (!defined AI_DEBONE_THHOLD)
-#   define AI_DEBONE_THHOLD  1.0f
-#endif // !! AI_DEBONE_THHOLD
+#if (!defined AI_DEBONE_THRESHOLD)
+#   define AI_DEBONE_THRESHOLD  1.0f
+#endif // !! AI_DEBONE_THRESHOLD
 
 // ---------------------------------------------------------------------------
 /** @brief Require all bones qualify for deboning before removing any
@@ -411,8 +411,8 @@ enum aiComponent
      * use the #aiProcess_OptimizeGraph step to do this */
     aiComponent_ANIMATIONS = 0x40,
 
-    /** Removes all embedded textu (aiScene::mTextu) */
-    aiComponent_TEXTU = 0x80,
+    /** Removes all embedded textures (aiScene::mTextures) */
+    aiComponent_TEXTURES = 0x80,
 
     /** Removes all light sources (aiScene::mLights).
      * The corponding scenegraph nodes are NOT removed.
@@ -574,13 +574,13 @@ enum aiComponent
     "IMPORT_FBX_READ_MATERIALS"
 
 // ---------------------------------------------------------------------------
-/** @brief Set whether the fbx importer will read embedded textu.
+/** @brief Set whether the fbx importer will read embedded textures.
  *
  * The default value is true (1)
  * Property type: bool
  */
-#define AI_CONFIG_IMPORT_FBX_READ_TEXTU \
-    "IMPORT_FBX_READ_TEXTU"
+#define AI_CONFIG_IMPORT_FBX_READ_TEXTURES \
+    "IMPORT_FBX_READ_TEXTURES"
 
 // ---------------------------------------------------------------------------
 /** @brief Set whether the fbx importer will read cameras.
@@ -631,15 +631,15 @@ enum aiComponent
     "IMPORT_FBX_STRICT_MODE"
 
 // ---------------------------------------------------------------------------
-/** @brief Set whether the fbx importer will perve pivot points for
+/** @brief Set whether the fbx importer will preserve pivot points for
  *    transformations (as extra nodes). If set to false, pivots and offsets
  *    will be evaluated whenever possible.
  *
  * The default value is true (1)
  * Property type: bool
  */
-#define AI_CONFIG_IMPORT_FBX_PERVE_PIVOTS \
-    "IMPORT_FBX_PERVE_PIVOTS"
+#define AI_CONFIG_IMPORT_FBX_PRESERVE_PIVOTS \
+    "IMPORT_FBX_PRESERVE_PIVOTS"
 
 // ---------------------------------------------------------------------------
 /** @brief Specifies whether the importer will drop empty animation curves or
@@ -658,8 +658,8 @@ enum aiComponent
  * The default value is false (0)
  * Property type: bool
  */
-#define AI_CONFIG_IMPORT_FBX_EMBEDDED_TEXTU_LEGACY_NAMING \
-	"AI_CONFIG_IMPORT_FBX_EMBEDDED_TEXTU_LEGACY_NAMING"
+#define AI_CONFIG_IMPORT_FBX_EMBEDDED_TEXTURES_LEGACY_NAMING \
+    "IMPORT_FBX_EMBEDDED_TEXTURES_LEGACY_NAMING"
 
 // ---------------------------------------------------------------------------
 /** @brief  Set wether the importer shall not remove empty bones.
@@ -994,11 +994,11 @@ enum aiComponent
 // ---------------------------------------------------------------------------
 /** @brief Specifies whether the IFC loader skips over IfcSpace elements.
  *
- * IfcSpace elements (and their geometric repentations) are used to
- * repent, well, free space in a building storey.<br>
+ * IfcSpace elements (and their geometric representations) are used to
+ * represent, well, free space in a building storey.<br>
  * Property type: Bool. Default value: true.
  */
-#define AI_CONFIG_IMPORT_IFC_SKIP_SPACE_REPENTATIONS "IMPORT_IFC_SKIP_SPACE_REPENTATIONS"
+#define AI_CONFIG_IMPORT_IFC_SKIP_SPACE_REPRESENTATIONS "IMPORT_IFC_SKIP_SPACE_REPRESENTATIONS"
 
 // ---------------------------------------------------------------------------
 /** @brief Specifies whether the IFC loader will use its own, custom triangulation
@@ -1153,7 +1153,7 @@ enum aiComponent
 
 #if (!defined AI_CONFIG_GLOBAL_SCALE_FACTOR_DEFAULT)
 #   define AI_CONFIG_GLOBAL_SCALE_FACTOR_DEFAULT  1.0f
-#endif // !! AI_DEBONE_THHOLD
+#endif // !! AI_CONFIG_GLOBAL_SCALE_FACTOR_DEFAULT
 
 #define AI_CONFIG_APP_SCALE_KEY "APP_SCALE_FACTOR"
 

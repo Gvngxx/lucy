@@ -36,8 +36,8 @@ float FogAmount(float distanceToCamera) {
   return clamp(1.0 - exp(-distanceToCamera * uFogStrength), 0.0, 0.82);
 }
 
-vec3 SampleColor(vec2 uv, bool fineolution) {
-  if (fineolution) {
+vec3 SampleColor(vec2 uv, bool fineResolution) {
+  if (fineResolution) {
     return texture(uSceneColor, uv).rgb;
   }
   vec2 offset = 0.25 / uRenderGridSize;
@@ -48,8 +48,8 @@ vec3 SampleColor(vec2 uv, bool fineolution) {
       texture(uSceneColor, uv + vec2( offset.x,  offset.y)).rgb);
 }
 
-float SampleDepth(vec2 uv, bool fineolution) {
-  if (fineolution) {
+float SampleDepth(vec2 uv, bool fineResolution) {
+  if (fineResolution) {
     return texture(uSceneDepth, uv).r;
   }
   vec2 offset = 0.25 / uRenderGridSize;
@@ -66,30 +66,30 @@ void main() {
   vec2 coarseCellCenter = (coarseCell + 0.5) / uCoarseGridSize;
   float focusDistance = length(
       (coarseCellCenter - uFocusUV) * uScreenSize);
-  bool fineolution = focusDistance <= uDetailRadiusPixels;
+  bool fineResolution = focusDistance <= uDetailRadiusPixels;
   vec2 activeGridSize =
-      fineolution ? uRenderGridSize : uCoarseGridSize;
+      fineResolution ? uRenderGridSize : uCoarseGridSize;
   vec2 activeCell =
-      fineolution ? fineCell : coarseCell;
+      fineResolution ? fineCell : coarseCell;
   vec2 local = fract(vTexCoord * activeGridSize);
   vec2 cellUV = (activeCell + 0.5) / activeGridSize;
   vec2 texel = 1.0 / activeGridSize;
 
-  vec3 sourceColor = SampleColor(cellUV, fineolution);
-  float depth = SampleDepth(cellUV, fineolution);
+  vec3 sourceColor = SampleColor(cellUV, fineResolution);
+  float depth = SampleDepth(cellUV, fineResolution);
   if (depth >= 0.99999) {
     fragColor = vec4(sourceColor, 1.0);
     return;
   }
 
   float leftDepth = SampleDepth(
-      cellUV - vec2(texel.x, 0.0), fineolution);
+      cellUV - vec2(texel.x, 0.0), fineResolution);
   float rightDepth = SampleDepth(
-      cellUV + vec2(texel.x, 0.0), fineolution);
+      cellUV + vec2(texel.x, 0.0), fineResolution);
   float downDepth = SampleDepth(
-      cellUV - vec2(0.0, texel.y), fineolution);
+      cellUV - vec2(0.0, texel.y), fineResolution);
   float upDepth = SampleDepth(
-      cellUV + vec2(0.0, texel.y), fineolution);
+      cellUV + vec2(0.0, texel.y), fineResolution);
   vec3 centerPosition = ReconstructViewPosition(cellUV, depth);
   vec3 leftPosition = leftDepth >= 0.99999 ? centerPosition :
       ReconstructViewPosition(cellUV - vec2(texel.x, 0.0), leftDepth);
@@ -120,13 +120,13 @@ void main() {
           abs(viewDistance - length(upPosition)))) /
       max(viewDistance, 1.0);
   vec3 leftColor = SampleColor(
-      cellUV - vec2(texel.x, 0.0), fineolution);
+      cellUV - vec2(texel.x, 0.0), fineResolution);
   vec3 rightColor = SampleColor(
-      cellUV + vec2(texel.x, 0.0), fineolution);
+      cellUV + vec2(texel.x, 0.0), fineResolution);
   vec3 downColor = SampleColor(
-      cellUV - vec2(0.0, texel.y), fineolution);
+      cellUV - vec2(0.0, texel.y), fineResolution);
   vec3 upColor = SampleColor(
-      cellUV + vec2(0.0, texel.y), fineolution);
+      cellUV + vec2(0.0, texel.y), fineResolution);
   float localContrast = max(
       max(length(sourceColor - leftColor), length(sourceColor - rightColor)),
       max(length(sourceColor - downColor), length(sourceColor - upColor)));

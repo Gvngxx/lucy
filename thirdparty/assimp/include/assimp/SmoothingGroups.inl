@@ -60,7 +60,7 @@ template <class T>
 void ComputeNormalsWithSmoothingsGroups(MeshWithSmoothingGroups<T>& sMesh)
 {
     // First generate face normals
-    sMesh.mNormals.ize(sMesh.mPositions.size(),aiVector3D());
+    sMesh.mNormals.resize(sMesh.mPositions.size(),aiVector3D());
     for( unsigned int a = 0; a < sMesh.mFaces.size(); a++)
     {
         T& face = sMesh.mFaces[a];
@@ -90,7 +90,7 @@ void ComputeNormalsWithSmoothingsGroups(MeshWithSmoothingGroups<T>& sMesh)
     }
     const float posEpsilon = (maxVec - minVec).Length() * 1e-5f;
     std::vector<aiVector3D> avNormals;
-    avNormals.ize(sMesh.mNormals.size());
+    avNormals.resize(sMesh.mNormals.size());
 
     // now generate the spatial sort tree
     SGSpatialSort sSort;

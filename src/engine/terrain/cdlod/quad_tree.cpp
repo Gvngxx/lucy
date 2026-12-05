@@ -1,5 +1,3 @@
-
-
 #include <thread>
 #include <algorithm>
 #include "./quad_tree.h"

@@ -716,7 +716,7 @@ private:
                 if (Consume(is, '*')) {
                     while (true) {
                         if (RAPIDJSON_UNLIKELY(is.Peek() == '\0'))
-                            RAPIDJSON_PARSE_ERROR(kParseErrorUnspecificSyntaxError, is.Tell());
+                            RAPIDJSON_PARSE_ERROR(kParseErrorUnspecificSyntKeyrror, is.Tell());
                         else if (Consume(is, '*')) {
                             if (Consume(is, '/'))
                                 break;
@@ -728,7 +728,7 @@ private:
                 else if (RAPIDJSON_LIKELY(Consume(is, '/')))
                     while (is.Peek() != '\0' && is.Take() != '\n') {}
                 else
-                    RAPIDJSON_PARSE_ERROR(kParseErrorUnspecificSyntaxError, is.Tell());
+                    RAPIDJSON_PARSE_ERROR(kParseErrorUnspecificSyntKeyrror, is.Tell());
 
                 SkipWhitespace(is);
             }
@@ -1653,21 +1653,21 @@ private:
                     //        -(exp * 10 + 9) + expFrac >= INT_MIN
                     //   <=>  exp <= (expFrac - INT_MIN - 9) / 10
                     RAPIDJSON_ASSERT(expFrac <= 0);
-                    int maxExp = (expFrac + 2147483639) / 10;
+                    int mKeyxp = (expFrac + 2147483639) / 10;
 
                     while (RAPIDJSON_LIKELY(s.Peek() >= '0' && s.Peek() <= '9')) {
                         exp = exp * 10 + static_cast<int>(s.Take() - '0');
-                        if (RAPIDJSON_UNLIKELY(exp > maxExp)) {
+                        if (RAPIDJSON_UNLIKELY(exp > mKeyxp)) {
                             while (RAPIDJSON_UNLIKELY(s.Peek() >= '0' && s.Peek() <= '9'))  // Consume the rest of exponent
                                 s.Take();
                         }
                     }
                 }
                 else {  // positive exp
-                    int maxExp = 308 - expFrac;
+                    int mKeyxp = 308 - expFrac;
                     while (RAPIDJSON_LIKELY(s.Peek() >= '0' && s.Peek() <= '9')) {
                         exp = exp * 10 + static_cast<int>(s.Take() - '0');
-                        if (RAPIDJSON_UNLIKELY(exp > maxExp))
+                        if (RAPIDJSON_UNLIKELY(exp > mKeyxp))
                             RAPIDJSON_PARSE_ERROR(kParseErrorNumberTooBig, startOffset);
                     }
                 }

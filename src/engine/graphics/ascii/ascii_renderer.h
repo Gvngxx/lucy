@@ -1,6 +1,8 @@
 #ifndef ENGINE_GRAPHICS_ASCII_RENDERER_H_
 #define ENGINE_GRAPHICS_ASCII_RENDERER_H_
 
+#include <vector>
+
 #include "engine/core/game_object.h"
 #include "engine/graphics/ascii/character_atlas.h"
 #include "engine/graphics/ascii/depth_buffer.h"
@@ -22,8 +24,9 @@ class AsciiRenderer : public GameObject {
   void beginScene();
   void renderFrame(const Camera& camera);
   void setFocus(Transform* focus) { focus_ = focus; }
+  void addDetailFocus(Transform* focus);
   bool enabled() const { return enabled_; }
-  void setEnabled(bool enabled) { enabled_ = enabled; }
+  void setEnabled(bool enabled);
   bool backgroundEnabled() const { return background_enabled_; }
   void setBackgroundEnabled(bool enabled);
   bool boldGlyphs() const { return bold_glyphs_; }
@@ -43,13 +46,20 @@ class AsciiRenderer : public GameObject {
   gl::LazyUniform<glm::vec2> uCoarseGridSize_;
   gl::LazyUniform<glm::vec2> uScreenSize_;
   gl::LazyUniform<glm::vec2> uFocusUV_;
+  gl::LazyUniform<int> uDetailFocusCount_;
+  gl::LazyUniform<glm::vec4> uDetailFocuses_;
   gl::LazyUniform<glm::mat4> uInverseProjection_;
   gl::LazyUniform<int> uShowBackground_;
   gl::LazyUniform<int> uBoldGlyphs_;
+  gl::LazyUniform<int> uAsciiEnabled_;
   gl::LazyUniform<int> uGlyphCount_;
   gl::LazyUniform<float> uFogStrength_;
   gl::LazyUniform<float> uDetailRadiusPixels_;
+  gl::LazyUniform<float> uTime_;
+  gl::LazyUniform<float> uNightAmount_;
+  gl::LazyUniform<float> uNightFog_;
   Transform* focus_;
+  std::vector<Transform*> detail_focuses_;
   GLuint width_;
   GLuint height_;
   size_t cell_width_;

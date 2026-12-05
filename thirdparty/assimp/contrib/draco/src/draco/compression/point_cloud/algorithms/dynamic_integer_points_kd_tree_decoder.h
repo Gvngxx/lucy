@@ -88,7 +88,7 @@ class DynamicIntegerPointsKdTreeDecoder {
         num_decoded_points_(0),
         dimension_(dimension),
         p_(dimension, 0),
-        axes_(dimension, 0),
+        Keys_(dimension, 0),
         // Init the stack with the maximum depth of the tree.
         // +1 for a second leaf.
         base_stack_(32 * dimension + 1, VectorUint32(dimension, 0)),
@@ -149,7 +149,7 @@ class DynamicIntegerPointsKdTreeDecoder {
   AxisDecoder axis_decoder_;
   HalfDecoder half_decoder_;
   VectorUint32 p_;
-  VectorUint32 axes_;
+  VectorUint32 Keys_;
   std::vector<VectorUint32> base_stack_;
   std::vector<VectorUint32> levels_stack_;
 };
@@ -280,7 +280,7 @@ bool DynamicIntegerPointsKdTreeDecoder<compression_level_t>::DecodeInternal(
 
     const uint32_t level = levels[axis];
 
-    // All axes have been fully subdivided, just output points.
+    // All Keys have been fully subdivided, just output points.
     if ((bit_length_ - level) == 0) {
       for (uint32_t i = 0; i < num_remaining_points; i++) {
         *oit = old_base;
@@ -294,23 +294,23 @@ bool DynamicIntegerPointsKdTreeDecoder<compression_level_t>::DecodeInternal(
 
     // Fast decoding of remaining bits if number of points is 1 or 2.
     if (num_remaining_points <= 2) {
-      // TODO(b/199760123): |axes_| not necessary, remove would change
+      // TODO(b/199760123): |Keys_| not necessary, remove would change
       // bitstream!
-      axes_[0] = axis;
+      Keys_[0] = axis;
       for (uint32_t i = 1; i < dimension_; i++) {
-        axes_[i] = DRACO_INCREMENT_MOD(axes_[i - 1], dimension_);
+        Keys_[i] = DRACO_INCREMENT_MOD(Keys_[i - 1], dimension_);
       }
       for (uint32_t i = 0; i < num_remaining_points; ++i) {
         for (uint32_t j = 0; j < dimension_; j++) {
-          p_[axes_[j]] = 0;
-          const uint32_t num_remaining_bits = bit_length_ - levels[axes_[j]];
+          p_[Keys_[j]] = 0;
+          const uint32_t num_remaining_bits = bit_length_ - levels[Keys_[j]];
           if (num_remaining_bits) {
             if (!remaining_bits_decoder_.DecodeLeastSignificantBits32(
-                    num_remaining_bits, &p_[axes_[j]])) {
+                    num_remaining_bits, &p_[Keys_[j]])) {
               return false;
             }
           }
-          p_[axes_[j]] = old_base[axes_[j]] | p_[axes_[j]];
+          p_[Keys_[j]] = old_base[Keys_[j]] | p_[Keys_[j]];
         }
         *oit = p_;
         ++oit;

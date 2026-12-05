@@ -40,12 +40,12 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ----------------------------------------------------------------------
 */
 
-/** @file ProgsHandler.hpp
- *  @brief Abstract base class 'ProgsHandler'.
+/** @file ProgressHandler.hpp
+ *  @brief Abstract base class 'ProgressHandler'.
  */
 #pragma once
-#ifndef AI_PROGSHANDLER_H_INC
-#define AI_PROGSHANDLER_H_INC
+#ifndef AI_PROGRESSHANDLER_H_INC
+#define AI_PROGRESSHANDLER_H_INC
 
 #ifdef __GNUC__
 #   pragma GCC system_header
@@ -56,29 +56,29 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 namespace Assimp {
 
 // ------------------------------------------------------------------------------------
-/** @brief CPP-API: Abstract interface for custom progs report receivers.
+/** @brief CPP-API: Abstract interface for custom progress report receivers.
  *
- *  Each #Importer instance maintains its own #ProgsHandler. The default
+ *  Each #Importer instance maintains its own #ProgressHandler. The default
  *  implementation provided by Assimp doesn't do anything at all. */
-class ASSIMP_API ProgsHandler
+class ASSIMP_API ProgressHandler
 #ifndef SWIG
     : public Intern::AllocateFromAssimpHeap
 #endif
 {
 protected:
     /// @brief  Default constructor
-    ProgsHandler () AI_NO_EXCEPT = default;
+    ProgressHandler () AI_NO_EXCEPT = default;
 
 public:
     /// @brief  Virtual destructor.
-    virtual ~ProgsHandler () = default;
+    virtual ~ProgressHandler () = default;
 
     // -------------------------------------------------------------------
-    /** @brief Progs callback.
-     *  @param percentage An estimate of the current loading progs,
+    /** @brief Progress callback.
+     *  @param percentage An estimate of the current loading progress,
      *    in percent. Or -1.f if such an estimate is not available.
      *
-     *  There are triction on what you may do from within your
+     *  There are restrictions on what you may do from within your
      *  implementation of this method: no exceptions may be thrown and no
      *  non-const #Importer methods may be called. It is
      *  not generally possible to predict the number of callbacks
@@ -93,7 +93,7 @@ public:
     virtual bool Update(float percentage = -1.f) = 0;
 
     // -------------------------------------------------------------------
-    /** @brief Progs callback for file loading steps
+    /** @brief Progress callback for file loading steps
      *  @param numberOfSteps The number of total post-processing
      *   steps
      *  @param currentStep The index of the current post-processing
@@ -110,7 +110,7 @@ public:
     }
 
     // -------------------------------------------------------------------
-    /** @brief Progs callback for post-processing steps
+    /** @brief Progress callback for post-processing steps
      *  @param numberOfSteps The number of total post-processing
      *   steps
      *  @param currentStep The index of the current post-processing
@@ -125,7 +125,7 @@ public:
 
 
     // -------------------------------------------------------------------
-    /** @brief Progs callback for export steps.
+    /** @brief Progress callback for export steps.
      *  @param numberOfSteps The number of total processing
      *   steps
      *  @param currentStep The index of the current post-processing
@@ -137,7 +137,7 @@ public:
         float f = numberOfSteps ? currentStep / (float)numberOfSteps : 1.0f;
         Update(f * 0.5f);
     }
-}; // !class ProgsHandler
+}; // !class ProgressHandler
 
 // ------------------------------------------------------------------------------------
 

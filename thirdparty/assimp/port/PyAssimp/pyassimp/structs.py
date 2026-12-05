@@ -475,11 +475,11 @@ class UVTransform(Structure):
     """
 
     _fields_ = [
-            # Translation on the u and v axes.
+            # Translation on the u and v Keys.
             #  The default value is (0|0).
             ("mTranslation", Vector2D),
 
-            # Scaling on the u and v axes.
+            # Scaling on the u and v Keys.
             #  The default value is (1|1).
             ("mScaling", Vector2D),
 
@@ -919,7 +919,7 @@ class NodeAnim(Structure):
             #  key is encountered.
             #  The default value is aiAnimBehaviour_DEFAULT (the original
             #  transformation matrix of the affected node is used).
-            ("mPtate", c_uint),
+            ("mPreState", c_uint),
 
             # Defines how the animation behaves after the last
             #  key was processed.

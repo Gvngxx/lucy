@@ -1,5 +1,3 @@
-
-
 #ifndef ENGINE_GUI_BUTTON_H_
 #define ENGINE_GUI_BUTTON_H_
 

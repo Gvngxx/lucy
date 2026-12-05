@@ -604,7 +604,7 @@
       FT_ULong  version;
       FT_ULong  offset;
 
-      FT_UShort  num_axes;
+      FT_UShort  num_Keys;
       FT_UShort  axis_size;
       FT_UShort  num_instances;
       FT_UShort  instance_size;
@@ -623,14 +623,14 @@
            FT_READ_ULONG( version )                               ||
            FT_READ_USHORT( offset )                               ||
            FT_STREAM_SKIP( 2 ) /* reserved */                     ||
-           FT_READ_USHORT( num_axes )                             ||
+           FT_READ_USHORT( num_Keys )                             ||
            FT_READ_USHORT( axis_size )                            ||
            FT_READ_USHORT( num_instances )                        ||
            FT_READ_USHORT( instance_size )                        )
       {
         version       = 0;
         offset        = 0;
-        num_axes      = 0;
+        num_Keys      = 0;
         axis_size     = 0;
         num_instances = 0;
         instance_size = 0;
@@ -639,15 +639,15 @@
       /* check that the data is bound by the table length */
       if ( version != 0x00010000UL                    ||
            axis_size != 20                            ||
-           num_axes == 0                              ||
-           /* `num_axes' limit implied by 16-bit `instance_size' */
-           num_axes > 0x3FFE                          ||
-           !( instance_size == 4 + 4 * num_axes ||
-              instance_size == 6 + 4 * num_axes )     ||
+           num_Keys == 0                              ||
+           /* `num_Keys' limit implied by 16-bit `instance_size' */
+           num_Keys > 0x3FFE                          ||
+           !( instance_size == 4 + 4 * num_Keys ||
+              instance_size == 6 + 4 * num_Keys )     ||
            /* `num_instances' limit implied by limited range of name IDs */
            num_instances > 0x7EFF                     ||
            offset                          +
-             axis_size * num_axes          +
+             axis_size * num_Keys          +
              instance_size * num_instances > fvar_len )
         num_instances = 0;
       else
@@ -666,8 +666,8 @@
        */
 
       if ( ( face->variation_support & TT_FACE_FLAG_VAR_FVAR ) &&
-           !( FT_QALLOC(  default_values, num_axes * 4 ) ||
-              FT_QALLOC( instance_values, num_axes * 4 ) )     )
+           !( FT_QALLOC(  default_values, num_Keys * 4 ) ||
+              FT_QALLOC( instance_values, num_Keys * 4 ) )     )
       {
         /* the current stream position is 16 bytes after the table start */
         FT_ULong  array_start = FT_STREAM_POS() - 16 + offset;
@@ -680,7 +680,7 @@
         default_value_offset = array_start + 8;
         p                    = default_values;
 
-        for ( i = 0; i < num_axes; i++ )
+        for ( i = 0; i < num_Keys; i++ )
         {
           (void)FT_STREAM_READ_AT( default_value_offset, p, 4 );
 
@@ -688,15 +688,15 @@
           p                    += 4;
         }
 
-        instance_offset = array_start + axis_size * num_axes + 4;
+        instance_offset = array_start + axis_size * num_Keys + 4;
 
         for ( i = 0; i < num_instances; i++ )
         {
           (void)FT_STREAM_READ_AT( instance_offset,
                                    instance_values,
-                                   num_axes * 4 );
+                                   num_Keys * 4 );
 
-          if ( !ft_memcmp( default_values, instance_values, num_axes * 4 ) )
+          if ( !ft_memcmp( default_values, instance_values, num_Keys * 4 ) )
             break;
 
           instance_offset += instance_size;

@@ -6281,7 +6281,7 @@
 	(pcf_find_property): Decorate it with FT_LOCAL_DEF.
 	* src/pcf/pcfread.h: New file, providing `pcf_find_property'.
 
-	* src/sfnt/ttload.c (sfnt_dir_check): Relaxed the `head' table size
+	* src/sfnt/ttload.c (sfnt_dir_check): RelKeyd the `head' table size
 	verification to accept a few broken fonts who pad the size
 	incorrectly (the table should be padded, but its `size' field
 	shouldn't according to the specification).

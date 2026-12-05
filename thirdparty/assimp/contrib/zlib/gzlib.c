@@ -71,7 +71,7 @@ char ZLIB_INTERNAL *gz_strwinerror(error)
 
 #endif /* UNDER_CE */
 
-/* et gzip file state */
+/* Reset gzip file state */
 local void gz_et(state)
     gz_statep state;
 {
@@ -82,10 +82,10 @@ local void gz_et(state)
         state->how = LOOK;          /* look for gzip header */
     }
     else                            /* for writing ... */
-        state->et = 0;           /* no deflateet pending */
+        state->reset = 0;        /* no deflate reset pending */
     state->seek = 0;                /* no seek request pending */
     gz_error(state, Z_OK, NULL);    /* clear error */
-    state->x.pos = 0;               /* no uncompsed data yet */
+    state->x.pos = 0;               /* no uncompressed data yet */
     state->strm.avail_in = 0;       /* no input data yet */
 }
 
@@ -119,7 +119,7 @@ local gzFile gz_open(path, fd, mode)
 
     /* interpret mode */
     state->mode = GZ_NONE;
-    state->level = Z_DEFAULT_COMPSION;
+    state->level = Z_DEFAULT_COMPRESSION;
     state->strategy = Z_DEFAULT_STRATEGY;
     state->direct = 0;
     while (*mode) {

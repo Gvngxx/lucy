@@ -11672,7 +11672,7 @@ Frame base
 
                     TextureFileName
                     {
-                        "axe.jpg";
+                        "Key.jpg";
                     }
                 }
 

@@ -1,7 +1,7 @@
-
-
 #include "animated_mesh_renderer.h"
 #include "animation.h"
+
+#include <glm/gtc/matrix_transform.hpp>
 
 namespace engine {
 
@@ -118,7 +118,9 @@ void AnimatedMeshRenderer::updateBoneTree(Animation& anim,
                                           const aiNode* node,
                                           const glm::mat4& parent_transform) {
    std::string node_name(node->mName.data);
-   const aiAnimation* animation = anim.current_anim_.handle->mAnimations[anim.current_anim_.handle->mNumAnimations-1];
+   const aiAnimation* animation =
+      anim.current_anim_.handle->mAnimations[
+         anim.anims_[anim.current_anim_.idx].animation_index];
    const aiNodeAnim* node_anim = findNodeAnim(animation, node_name);
    glm::mat4 local_transform = engine::convertMatrix(node->mTransformation);
 
@@ -149,6 +151,18 @@ void AnimatedMeshRenderer::updateBoneTree(Animation& anim,
       local_transform = translationM * rotationM * scalingM;
    }
 
+   const auto extra_rotation = bone_local_rotations_.find(node_name);
+   if (extra_rotation != bone_local_rotations_.end()) {
+      local_transform =
+         local_transform *
+         glm::rotate(glm::mat4(), extra_rotation->second.y,
+                     glm::vec3(0.0f, 1.0f, 0.0f)) *
+         glm::rotate(glm::mat4(), extra_rotation->second.x,
+                     glm::vec3(1.0f, 0.0f, 0.0f)) *
+         glm::rotate(glm::mat4(), extra_rotation->second.z,
+                     glm::vec3(0.0f, 0.0f, 1.0f));
+   }
+
    glm::mat4 global_transform = parent_transform * local_transform;
 
    if (skinning_data_.bone_mapping.find(node_name) != skinning_data_.bone_mapping.end()) {
@@ -176,8 +190,12 @@ void AnimatedMeshRenderer::updateBoneTreeInTransition(
                                              const aiNode* node,
                                              const glm::mat4& parent_transform) {
    std::string node_name(node->mName.data);
-   const aiAnimation* prev_animation = anim.last_anim_.handle->mAnimations[anim.last_anim_.handle->mNumAnimations - 1];
-   const aiAnimation* next_animation = anim.current_anim_.handle->mAnimations[anim.current_anim_.handle->mNumAnimations - 1];
+   const aiAnimation* prev_animation =
+      anim.last_anim_.handle->mAnimations[
+         anim.anims_[anim.last_anim_.idx].animation_index];
+   const aiAnimation* next_animation =
+      anim.current_anim_.handle->mAnimations[
+         anim.anims_[anim.current_anim_.idx].animation_index];
    const aiNodeAnim* prev_node_anim = findNodeAnim(prev_animation, node_name);
    const aiNodeAnim* next_node_anim = findNodeAnim(next_animation, node_name);
 
@@ -218,6 +236,18 @@ void AnimatedMeshRenderer::updateBoneTreeInTransition(
       local_transform = translationM * rotationM * scalingM;
    }
 
+   const auto extra_rotation = bone_local_rotations_.find(node_name);
+   if (extra_rotation != bone_local_rotations_.end()) {
+      local_transform =
+         local_transform *
+         glm::rotate(glm::mat4(), extra_rotation->second.y,
+                     glm::vec3(0.0f, 1.0f, 0.0f)) *
+         glm::rotate(glm::mat4(), extra_rotation->second.x,
+                     glm::vec3(1.0f, 0.0f, 0.0f)) *
+         glm::rotate(glm::mat4(), extra_rotation->second.z,
+                     glm::vec3(0.0f, 0.0f, 1.0f));
+   }
+
    glm::mat4 global_transform = parent_transform * local_transform;
 
    if (skinning_data_.bone_mapping.find(node_name) != skinning_data_.bone_mapping.end()) {
@@ -246,8 +276,12 @@ void AnimatedMeshRenderer::updateBoneInfo(Animation& anim,
       || !anim.last_anim_.handle || anim.last_anim_.handle->mAnimations == 0) {
       throw std::runtime_error("Tried to run an invalid animation.");
    }
-   auto last_anim = anim.last_anim_.handle->mAnimations[anim.last_anim_.handle->mNumAnimations - 1];
-   auto current_anim = anim.current_anim_.handle->mAnimations[anim.current_anim_.handle->mNumAnimations - 1];
+   auto last_anim =
+      anim.last_anim_.handle->mAnimations[
+         anim.anims_[anim.last_anim_.idx].animation_index];
+   auto current_anim =
+      anim.current_anim_.handle->mAnimations[
+         anim.anims_[anim.current_anim_.idx].animation_index];
 
    float last_ticks_per_second = last_anim->mTicksPerSecond > 1e-10 ? // != 0
                                  last_anim->mTicksPerSecond : 24.0f;

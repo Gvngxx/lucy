@@ -210,12 +210,12 @@ inline int ASSIMP_strincmp(const char *s1, const char *s2, unsigned int n) {
  * todo: move somewhere where it fits better in than here
  */
 inline unsigned int integer_pow(unsigned int base, unsigned int power) {
-    unsigned int  = 1;
+    unsigned int result = 1;
     for (unsigned int i = 0; i < power; ++i) {
-         *= base;
+        result *= base;
     }
 
-    return ;
+    return result;
 }
 
 } // namespace Assimp

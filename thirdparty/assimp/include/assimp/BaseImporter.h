@@ -52,7 +52,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include "Exceptional.h"
 
 #include <assimp/types.h>
-#include <assimp/ProgsHandler.hpp>
+#include <assimp/ProgressHandler.hpp>
 #include <exception>
 #include <set>
 #include <vector>
@@ -404,7 +404,7 @@ protected:
     /// The exception, in case there was one.
     std::exception_ptr m_Exception;
     /// Currently set progs handler.
-    ProgsHandler *m_progs;
+    ProgressHandler *m_progress;
 };
 
 } // end of namespace Assimp

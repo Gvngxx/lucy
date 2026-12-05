@@ -4,6 +4,11 @@
 #include "scenes/bullet_basics_scene.h"
 // #include "scenes/bullet_height_field_scene.h"
 
+#include <chrono>
+#include <thread>
+#include <iostream>
+#include <string>
+
 #ifdef _WIN32
 #define NOMINMAX
 #define WIN32_LEAN_AND_MEAN
@@ -73,10 +78,11 @@ int main(int argc, char* argv[]) {
   try {
     GameEngine::InitContext();
     GameEngine::LoadScene<MainScene>();
+    std::this_thread::sleep_for(std::chrono::seconds(5)); // esperar pa que la cpu y gpu calienten bro relajate
     
     // GameEngine::LoadScene<GuiTestScene>();
     // GameEngine::LoadScene<BulletHeightFieldScene>();
-    //GameEngine::LoadScene<BulletBasicsScene>();
+    // GameEngine::LoadScene<BulletBasicsScene>();
 
     GameEngine::Run();
   } catch(const std::exception& err) {

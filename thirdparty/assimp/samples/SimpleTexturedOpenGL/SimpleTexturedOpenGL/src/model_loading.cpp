@@ -122,7 +122,7 @@ bool Import3DFromFile( const std::string &filename) {
     
 	fin.close();
 	
-	g_scene = importer.ReadFile(filename, aiProcessPet_TargetRealtime_Quality);
+	g_scene = importer.ReadFile(filename, aiProcessPreset_TargetRealtime_Quality);
 
 	// If the import failed, report it
 	if (g_scene == nullptr) {
@@ -176,7 +176,7 @@ void freeTextureIds() {
 int LoadGLTextu(const aiScene* scene) {
 	freeTextureIds();
 
-    if (scene->HasTextu()) 
+    if (scene->HasTextures())
 		return 1;
 
 	/* getTexture Filenames and Numb of Textu */
@@ -199,7 +199,7 @@ int LoadGLTextu(const aiScene* scene) {
 
 	/* create and fill array with GL texture ids */
 	textureIds = new GLuint[numTextu];
-	glGenTextu(static_cast<GLsizei>(numTextu), textureIds); /* Texture name generation */
+	glGenTextures(static_cast<GLsizei>(numTextu), textureIds); /* Texture name generation */
 
 	/* get iterator */
 	std::map<std::string, GLuint*>::iterator itr = textureIdMap.begin();

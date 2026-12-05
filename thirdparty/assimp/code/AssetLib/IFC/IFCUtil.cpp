@@ -511,7 +511,7 @@ void ConvertDirection(IfcVector3& out, const Schema_2x3::IfcDirection& in) {
 }
 
 // ------------------------------------------------------------------------------------------------
-void AssignMatrixAxes(IfcMatrix4& out, const IfcVector3& x, const IfcVector3& y, const IfcVector3& z) {
+void AssignMatrixKeys(IfcMatrix4& out, const IfcVector3& x, const IfcVector3& y, const IfcVector3& z) {
     out.a1 = x.x;
     out.b1 = x.y;
     out.c1 = x.z;
@@ -546,7 +546,7 @@ void ConvertAxisPlacement(IfcMatrix4& out, const Schema_2x3::IfcAxis2Placement3D
     IfcVector3 y = (z^x);
 
     IfcMatrix4::Translation(loc,out);
-    AssignMatrixAxes(out,x,y,z);
+    AssignMatrixKeys(out,x,y,z);
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -562,7 +562,7 @@ void ConvertAxisPlacement(IfcMatrix4& out, const Schema_2x3::IfcAxis2Placement2D
     const IfcVector3 y = IfcVector3(x.y,-x.x,0.f);
 
     IfcMatrix4::Translation(loc,out);
-    AssignMatrixAxes(out,x,y,IfcVector3(0.f,0.f,1.f));
+    AssignMatrixKeys(out,x,y,IfcVector3(0.f,0.f,1.f));
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -606,7 +606,7 @@ void ConvertTransformOperator(IfcMatrix4& out, const Schema_2x3::IfcCartesianTra
 
     IfcMatrix4 locm;
     IfcMatrix4::Translation(loc,locm);
-    AssignMatrixAxes(out,x,y,z);
+    AssignMatrixKeys(out,x,y,z);
 
     IfcVector3 vscale;
     if (const Schema_2x3::IfcCartesianTransformationOperator3DnonUniform* nuni = op.ToPtr<Schema_2x3::IfcCartesianTransformationOperator3DnonUniform>()) {

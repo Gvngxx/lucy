@@ -233,7 +233,7 @@ void IntegerPointsKdTreeDecoder<PointDiT, compression_level_t>::DecodeInternal(
 
     const uint32_t level = levels[axis];
 
-    // All axes have been fully subdivided, just output points.
+    // All Keys have been fully subdivided, just output points.
     if ((bit_length_ - level) == 0) {
       for (int i = 0; i < static_cast<int>(num_remaining_points); i++) {
         *oit++ = old_base;
@@ -243,15 +243,15 @@ void IntegerPointsKdTreeDecoder<PointDiT, compression_level_t>::DecodeInternal(
 
     DRACO_DCHECK_EQ(true, num_remaining_points != 0);
     if (num_remaining_points <= 2) {
-      std::array<uint32_t, D> axes;
-      axes[0] = axis;
+      std::array<uint32_t, D> Keys;
+      Keys[0] = axis;
       for (int i = 1; i < D; i++) {
-        axes[i] = DRACO_INCREMENT_MOD(axes[i - 1], D);
+        Keys[i] = DRACO_INCREMENT_MOD(Keys[i - 1], D);
       }
 
       std::array<uint32_t, D> num_remaining_bits;
       for (int i = 0; i < D; i++) {
-        num_remaining_bits[i] = bit_length_ - levels[axes[i]];
+        num_remaining_bits[i] = bit_length_ - levels[Keys[i]];
       }
 
       for (uint32_t i = 0; i < num_remaining_points; ++i) {
@@ -260,9 +260,9 @@ void IntegerPointsKdTreeDecoder<PointDiT, compression_level_t>::DecodeInternal(
         for (int j = 0; j < static_cast<int>(D); j++) {
           if (num_remaining_bits[j]) {
             remaining_bits_decoder_.DecodeLeastSignificantBits32(
-                num_remaining_bits[j], &p[axes[j]]);
+                num_remaining_bits[j], &p[Keys[j]]);
           }
-          p[axes[j]] = old_base[axes[j]] | p[axes[j]];
+          p[Keys[j]] = old_base[Keys[j]] | p[Keys[j]];
         }
         *oit++ = p;
       }

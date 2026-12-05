@@ -213,19 +213,19 @@ private:
     template <template <typename t> class op> static Vertex BinaryOp(const Vertex& v0, const Vertex& v1) {
         // this is a heavy task for the compiler to optimize ... *pray*
 
-        Vertex ;
-        .position  = op<aiVector3D>()(v0.position,v1.position);
-        .normal    = op<aiVector3D>()(v0.normal,v1.normal);
-        .tangent   = op<aiVector3D>()(v0.tangent,v1.tangent);
-        .bitangent = op<aiVector3D>()(v0.bitangent,v1.bitangent);
+        Vertex result;
+        result.position  = op<aiVector3D>()(v0.position,v1.position);
+        result.normal    = op<aiVector3D>()(v0.normal,v1.normal);
+        result.tangent   = op<aiVector3D>()(v0.tangent,v1.tangent);
+        result.bitangent = op<aiVector3D>()(v0.bitangent,v1.bitangent);
 
         for (unsigned int i = 0; i < AI_MAX_NUMBER_OF_TEXTURECOORDS; ++i) {
-            .texcoords[i] = op<aiVector3D>()(v0.texcoords[i],v1.texcoords[i]);
+            result.texcoords[i] = op<aiVector3D>()(v0.texcoords[i],v1.texcoords[i]);
         }
         for (unsigned int i = 0; i < AI_MAX_NUMBER_OF_COLOR_SETS; ++i) {
-            .colors[i] = op<aiColor4D>()(v0.colors[i],v1.colors[i]);
+            result.colors[i] = op<aiColor4D>()(v0.colors[i],v1.colors[i]);
         }
-        return ;
+        return result;
     }
 
     // ----------------------------------------------------------------------------
@@ -234,19 +234,19 @@ private:
     static Vertex BinaryOp(const Vertex& v0, ai_real f) {
         // this is a heavy task for the compiler to optimize ... *pray*
 
-        Vertex ;
-        .position  = op<aiVector3D,ai_real,aiVector3D>()(v0.position,f);
-        .normal    = op<aiVector3D,ai_real,aiVector3D>()(v0.normal,f);
-        .tangent   = op<aiVector3D,ai_real,aiVector3D>()(v0.tangent,f);
-        .bitangent = op<aiVector3D,ai_real,aiVector3D>()(v0.bitangent,f);
+        Vertex result;
+        result.position  = op<aiVector3D,ai_real,aiVector3D>()(v0.position,f);
+        result.normal    = op<aiVector3D,ai_real,aiVector3D>()(v0.normal,f);
+        result.tangent   = op<aiVector3D,ai_real,aiVector3D>()(v0.tangent,f);
+        result.bitangent = op<aiVector3D,ai_real,aiVector3D>()(v0.bitangent,f);
 
         for (unsigned int i = 0; i < AI_MAX_NUMBER_OF_TEXTURECOORDS; ++i) {
-            .texcoords[i] = op<aiVector3D,ai_real,aiVector3D>()(v0.texcoords[i],f);
+            result.texcoords[i] = op<aiVector3D,ai_real,aiVector3D>()(v0.texcoords[i],f);
         }
         for (unsigned int i = 0; i < AI_MAX_NUMBER_OF_COLOR_SETS; ++i) {
-            .colors[i] = op<aiColor4D,float, aiColor4D>()(v0.colors[i],f);
+            result.colors[i] = op<aiColor4D,float, aiColor4D>()(v0.colors[i],f);
         }
-        return ;
+        return result;
     }
 
     // ----------------------------------------------------------------------------
@@ -255,19 +255,19 @@ private:
     static Vertex BinaryOp(ai_real f, const Vertex& v0) {
         // this is a heavy task for the compiler to optimize ... *pray*
 
-        Vertex ;
-        .position  = op<ai_real,aiVector3D,aiVector3D>()(f,v0.position);
-        .normal    = op<ai_real,aiVector3D,aiVector3D>()(f,v0.normal);
-        .tangent   = op<ai_real,aiVector3D,aiVector3D>()(f,v0.tangent);
-        .bitangent = op<ai_real,aiVector3D,aiVector3D>()(f,v0.bitangent);
+        Vertex result;
+        result.position  = op<ai_real,aiVector3D,aiVector3D>()(f,v0.position);
+        result.normal    = op<ai_real,aiVector3D,aiVector3D>()(f,v0.normal);
+        result.tangent   = op<ai_real,aiVector3D,aiVector3D>()(f,v0.tangent);
+        result.bitangent = op<ai_real,aiVector3D,aiVector3D>()(f,v0.bitangent);
 
         for (unsigned int i = 0; i < AI_MAX_NUMBER_OF_TEXTURECOORDS; ++i) {
-            .texcoords[i] = op<ai_real,aiVector3D,aiVector3D>()(f,v0.texcoords[i]);
+            result.texcoords[i] = op<ai_real,aiVector3D,aiVector3D>()(f,v0.texcoords[i]);
         }
         for (unsigned int i = 0; i < AI_MAX_NUMBER_OF_COLOR_SETS; ++i) {
-            .colors[i] = op<float, aiColor4D,aiColor4D>()(f,v0.colors[i]);
+            result.colors[i] = op<float, aiColor4D,aiColor4D>()(f,v0.colors[i]);
         }
-        return ;
+        return result;
     }
 };
 

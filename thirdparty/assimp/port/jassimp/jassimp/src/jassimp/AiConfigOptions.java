@@ -216,18 +216,18 @@ public enum AiConfigOptions {
 //    #endif // !! AI_LMW_MAX_WEIGHTS
 //
 //    // ---------------------------------------------------------------------------
-//    /** @brief Lower the deboning thhold in order to remove more bones.
+//    /** @brief Lower the deboning threshold in order to remove more bones.
 //     *
 //     * This is used by the #aiProcess_Debone PostProcess-Step.
-//     * @note The default value is AI_DEBONE_THHOLD
+//     * @note The default value is AI_DEBONE_THRESHOLD
 //     * Property type: float.*/
-//    #define AI_CONFIG_PP_DB_THHOLD \
-//        "PP_DB_THHOLD"
+//    #define AI_CONFIG_PP_DB_THRESHOLD \
+//        "PP_DB_THRESHOLD"
 //
 //    // default value for AI_CONFIG_PP_LBW_MAX_WEIGHTS
-//    #if (!defined AI_DEBONE_THHOLD)
-//    #   define AI_DEBONE_THHOLD  1.0f
-//    #endif // !! AI_DEBONE_THHOLD
+//    #if (!defined AI_DEBONE_THRESHOLD)
+//    #   define AI_DEBONE_THRESHOLD  1.0f
+//    #endif // !! AI_DEBONE_THRESHOLD
 //
 //    // ---------------------------------------------------------------------------
 //    /** @brief Require all bones qualify for deboning before removing any
@@ -623,7 +623,7 @@ public enum AiConfigOptions {
 //     * repent, well, free space in a building storey.<br>
 //     * Property type: Bool. Default value: true.
 //     */
-//    #define AI_CONFIG_IMPORT_IFC_SKIP_SPACE_REPENTATIONS "IMPORT_IFC_SKIP_SPACE_REPENTATIONS"
+//    #define AI_CONFIG_IMPORT_IFC_SKIP_SPACE_REPRESENTATIONS "IMPORT_IFC_SKIP_SPACE_REPRESENTATIONS"
 //
 //
 //    // ---------------------------------------------------------------------------
@@ -635,7 +635,7 @@ public enum AiConfigOptions {
 //     * so turning this option off just clutters the log with errors.<br>
 //     * Property type: Bool. Default value: true.
 //     */
-//    #define AI_CONFIG_IMPORT_IFC_SKIP_CURVE_REPENTATIONS "IMPORT_IFC_SKIP_CURVE_REPENTATIONS"
+//    #define AI_CONFIG_IMPORT_IFC_SKIP_CURVE_REPRESENTATIONS "IMPORT_IFC_SKIP_CURVE_REPRESENTATIONS"
 //
 //    // ---------------------------------------------------------------------------
 //    /** @brief Specifies whether the IFC loader will use its own, custom triangulation

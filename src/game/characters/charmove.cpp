@@ -1,11 +1,19 @@
-
-
 #include "./charmove.h"
+#include <cmath>
 #include <GLFW/glfw3.h>
 #include <algorithm>
 #include "engine/core/game_engine.h"
 #include "engine/input/input_manager.h"
 #include "game/characters/bullet_character_body.h"
+
+namespace {
+
+constexpr double kMaxHeadYaw = M_PI / 3.0;
+constexpr float kLookRecenterDeadzone = 0.15f;
+constexpr float kLookTargetDistance = 8.0f;
+constexpr float kMaxHeadPitch = static_cast<float>(M_PI) / 6.0f;
+
+}  // namespace
 
 CharacterMovement::CharacterMovement(engine::GameObject *parent,
                                      float horizontal_speed,
@@ -14,6 +22,11 @@ CharacterMovement::CharacterMovement(engine::GameObject *parent,
   , transform_(*parent->transform())
   , curr_rot_(0)
   , dest_rot_(0)
+  , look_reference_rot_(0)
+  , look_screen_offset_(0.0f)
+  , look_world_target_(0.0f)
+  , head_look_yaw_(0.0f)
+  , head_look_pitch_(0.0f)
   , rot_speed_(rotationSpeed_PerSec)
   , vert_speed_(0)
   , horiz_speed_(horizontal_speed)
@@ -23,6 +36,9 @@ CharacterMovement::CharacterMovement(engine::GameObject *parent,
   , flip_(false)
   , can_flip_(true)
   , transition_(false)
+  , has_look_input_(false)
+  , has_look_target_(false)
+  , movement_locked_(false)
   , anim_(nullptr)
   , camera_(nullptr)
   , physics_body_(nullptr)
@@ -31,6 +47,10 @@ CharacterMovement::CharacterMovement(engine::GameObject *parent,
 { }
 
 void CharacterMovement::handleSpacePressed() {
+  if (movement_locked_) {
+    return;
+  }
+
   if (!jumping_) {
     if (physics_body_ && !physics_body_->isGrounded()) {
       return;
@@ -79,13 +99,24 @@ void CharacterMovement::update() {
                          controller_move.x,
                      static_cast<float>(w) - static_cast<float>(s) +
                          controller_move.y);
+  if (movement_locked_) {
+    move_dir = glm::vec2(0.0f);
+  }
   const float move_magnitude = glm::length(move_dir);
   if (move_magnitude > 1.0f) {
     move_dir /= move_magnitude;
   }
 
-  const bool last_walking = walking_;
   const bool was_walking = move_magnitude > 0.1f;
+  if (!was_walking && !jumping_) {
+    character_offset = glm::vec2(0.0f);
+  }
+  if (was_walking && dt > 1e-5f &&
+      glm::length(character_offset) < horiz_speed_ * dt * 0.1f) {
+    character_offset = glm::vec2(0.0f, horiz_speed_ * dt);
+  }
+
+  const bool last_walking = walking_;
   glm::vec2 facing_direction(0.0f);
   if (was_walking) {
     facing_direction = glm::normalize(move_dir);
@@ -128,22 +159,83 @@ void CharacterMovement::update() {
     }
   }
 
+  if (walking_) {
+    look_reference_rot_ = curr_rot_;
+  }
+
+  if (has_look_target_) {
+    const glm::vec3 head_position =
+        transform_.pos() + glm::vec3(0.0f, 2.8f, 0.0f);
+    const glm::vec3 look_direction = look_world_target_ - head_position;
+    const float horizontal_distance =
+        glm::length(glm::vec2(look_direction.x, look_direction.z));
+    const float yaw = std::atan2(
+        glm::dot(look_direction, transform_.right()),
+        glm::dot(look_direction, transform_.forward()));
+    const float max_head_yaw = static_cast<float>(kMaxHeadYaw);
+    head_look_yaw_ = static_cast<float>(
+        glm::clamp(yaw, -max_head_yaw, max_head_yaw));
+    head_look_pitch_ = glm::clamp(
+        -std::atan2(look_direction.y, horizontal_distance),
+        -kMaxHeadPitch, kMaxHeadPitch);
+  } else if (has_look_input_) {
+    if (glm::length(look_screen_offset_) < kLookRecenterDeadzone) {
+      look_reference_rot_ = curr_rot_;
+    }
+
+    const glm::vec3 reference_forward(
+        std::sin(look_reference_rot_), 0.0f,
+        std::cos(look_reference_rot_));
+    const glm::vec3 look_direction =
+        reference_forward * kLookTargetDistance + look_screen_offset_;
+    const double target_rot =
+        std::atan2(look_direction.x, look_direction.z);
+    double look_diff = std::remainder(target_rot - curr_rot_, 2.0 * M_PI);
+    if (!walking_ && std::abs(look_diff) > kMaxHeadYaw) {
+      const double excess = std::abs(look_diff) - kMaxHeadYaw;
+      const double turn_step =
+          std::min(excess, static_cast<double>(std::max(dt, 0.0f) * rot_speed_));
+      curr_rot_ += std::copysign(turn_step, look_diff);
+      curr_rot_ = std::fmod(curr_rot_, 2.0 * M_PI);
+      look_diff = std::remainder(target_rot - curr_rot_, 2.0 * M_PI);
+    }
+
+    head_look_yaw_ = static_cast<float>(
+        glm::clamp(look_diff, -kMaxHeadYaw, kMaxHeadYaw));
+    const float horizontal_distance =
+        glm::length(glm::vec2(look_direction.x, look_direction.z));
+    const float pitch = -std::atan2(look_direction.y, horizontal_distance);
+    head_look_pitch_ = glm::clamp(pitch, -kMaxHeadPitch, kMaxHeadPitch);
+  } else {
+    head_look_yaw_ = 0.0f;
+    head_look_pitch_ = 0.0f;
+  }
+
   glm::mat4 rotation = glm::rotate(glm::mat4(),
                                    static_cast<float>(fmod(curr_rot_, 2*M_PI)),
                                    glm::vec3(0, 1, 0));
   transform_.set_rot(glm::quat_cast(rotation));
 
+  glm::vec3 displacement =
+      glm::mat3(rotation) *
+      glm::vec3(character_offset.x, 0, character_offset.y);
+  if (jumping_) {
+    displacement += glm::mat3(rotation) *
+        glm::vec3(0, 0, horiz_speed_ * horiz_speed_factor_ * dt);
+  }
+  const float max_displacement =
+      horiz_speed_ * horiz_speed_factor_ * std::max(dt, 0.0f);
+  const float displacement_length = glm::length(displacement);
+  if (displacement_length > max_displacement && displacement_length > 0.0f) {
+    displacement *= max_displacement / displacement_length;
+  }
+
   if (physics_body_) {
     if (dt > 1e-5f) {
-      glm::vec3 displacement =
-          glm::mat3(rotation) *
-          glm::vec3(character_offset.x, 0, character_offset.y);
-      if (jumping_) {
-        displacement += glm::mat3(rotation) *
-            glm::vec3(0, 0, horiz_speed_ * horiz_speed_factor_ * dt);
-      }
       physics_body_->setHorizontalVelocity(
           glm::vec2(displacement.x / dt, displacement.z / dt));
+    } else {
+      physics_body_->setHorizontalVelocity(glm::vec2(0.0f));
     }
 
     vert_speed_ = physics_body_->verticalVelocity();
@@ -159,12 +251,7 @@ void CharacterMovement::update() {
 
   const glm::vec3 previous_position = transform_.pos();
   glm::vec3 pos = transform_.pos();
-  pos += glm::mat3(rotation) *
-         glm::vec3(character_offset.x, 0, character_offset.y);
-  if (jumping_) {
-    pos += glm::mat3(rotation) *
-           glm::vec3(0, 0, horiz_speed_ * horiz_speed_factor_ * dt);
-  }
+  pos += displacement;
   transform_.set_pos(pos);
 
   updateHeight(time);

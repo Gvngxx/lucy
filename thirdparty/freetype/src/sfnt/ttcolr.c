@@ -319,7 +319,7 @@
         {
           /* If variation info has not been initialized yet, try doing so, */
           /* otherwise loading the variation store will fail as it         */
-          /* requires access to `blend` for checking the number of axes.   */
+          /* requires access to `blend` for checking the number of Keys.   */
           if ( !face->blend )
             if ( mm->get_mm_var( FT_FACE( face ), NULL ) )
               goto InvalidTable;

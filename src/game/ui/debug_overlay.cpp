@@ -1,5 +1,6 @@
 #include "game/ui/debug_overlay.h"
 
+#include <algorithm>
 #include <fstream>
 #include <iomanip>
 #include <sstream>
@@ -10,20 +11,21 @@
 #include "engine/core/scene.h"
 #include "engine/graphics/ascii/ascii_renderer.h"
 #include "engine/graphics/camera.h"
-#include "game/characters/ayumi.h"
+#include "game/characters/player/axel.h"
 #include "game/rendering/atmosphere.h"
 #include "oglwrap/smart_enums.h"
 
 DebugOverlay::DebugOverlay(
-    engine::GameObject* parent, Ayumi* player,
+    engine::GameObject* parent, axel* player,
     engine::graphics::ascii::AsciiRenderer* ascii_renderer)
     : engine::GameObject(parent), player_(player),
       ascii_renderer_(ascii_renderer), panel_(nullptr), title_(nullptr),
       center_(0.64f, -0.55f), extent_(0.33f, 0.41f), drag_offset_(0.0f),
       last_mouse_(0.0f), player_position_(0.0f), camera_position_(0.0f),
-      width_(0), height_(0), last_refresh_time_(glfwGetTime()),
+      width_(0), height_(0), scroll_offset_(0.0f), line_step_(0.0f),
+      last_refresh_time_(glfwGetTime()),
       frame_count_(0), fps_(0.0f), visible_(false), dragging_(false) {
-  std::ifstream version_file("src/res/version");
+  std::ifstream version_file("src/res/version.txt");
   if (version_file) {
     std::getline(version_file, version_);
   }
@@ -44,7 +46,7 @@ DebugOverlay::DebugOverlay(
       engine::gui::Font::HorizontalAlignment::kLeft,
       engine::gui::Font::VerticalAlignment::kCenter);
   title_ = addComponent<engine::gui::Label>(
-      L"GREYHAVEN ENGINE  [DRAG]", glm::vec2(0.0f), title_font);
+      L"GREYHAVEN ENGINE  [DRAG / SCROLL]", glm::vec2(0.0f), title_font);
 
   engine::gui::Font line_font(
       "src/res/fonts/VeraMono.ttf", 11, glm::vec4(0.78f, 0.82f, 0.78f, 1),
@@ -92,6 +94,16 @@ void DebugOverlay::render2D() {
   std::string version_line = "VERSION: " + (version_.empty() ? "unknown" : version_);
   lines_[1]->set_text(std::wstring(version_line.begin(), version_line.end()));
   std::string gl_line = "OPENGL: " + gl_version_;
+  const float content_width =
+      (extent_.x * 2.0f - 0.07f) * static_cast<float>(width_) * 0.5f;
+  const size_t max_gl_chars = static_cast<size_t>(
+      std::max(1.0f, content_width / (11.0f * 0.65f)));
+  if (gl_line.size() > max_gl_chars) {
+    gl_line.resize(max_gl_chars > 3 ? max_gl_chars - 3 : max_gl_chars);
+    if (max_gl_chars > 3) {
+      gl_line += "...";
+    }
+  }
   lines_[2]->set_text(std::wstring(gl_line.begin(), gl_line.end()));
 
   text << "PLAYER: " << player_position_.x << ", " << player_position_.y
@@ -134,8 +146,82 @@ void DebugOverlay::render2D() {
 }
 
 void DebugOverlay::render2DAll() {
+  if (!visible_) {
+    return;
+  }
+  render2D();
+  panel_->render2DAll();
+  title_->render2DAll();
+
+  const GLint left = static_cast<GLint>(
+      std::max(0.0f, (center_.x - extent_.x + 0.025f + 1.0f) *
+                         static_cast<float>(width_) * 0.5f));
+  const GLint bottom = static_cast<GLint>(
+      std::max(0.0f, (center_.y - extent_.y + 0.025f + 1.0f) *
+                         static_cast<float>(height_) * 0.5f));
+  const GLint right = static_cast<GLint>(
+      std::min(static_cast<float>(width_),
+               (center_.x + extent_.x - 0.025f + 1.0f) *
+                   static_cast<float>(width_) * 0.5f));
+  const GLint top = static_cast<GLint>(
+      std::min(static_cast<float>(height_),
+               (center_.y + extent_.y - 0.10f + 1.0f) *
+                   static_cast<float>(height_) * 0.5f));
+  const GLsizei clip_width = std::max(0, right - left);
+  const GLsizei clip_height = std::max(0, top - bottom);
+  const GLboolean scissor_was_enabled = glIsEnabled(GL_SCISSOR_TEST);
+  GLint previous_scissor[4];
+  glGetIntegerv(GL_SCISSOR_BOX, previous_scissor);
+  glEnable(GL_SCISSOR_TEST);
+  glScissor(left, bottom, clip_width, clip_height);
+  for (engine::gui::Label* line : lines_) {
+    line->render2DAll();
+  }
+  glScissor(previous_scissor[0], previous_scissor[1],
+            previous_scissor[2], previous_scissor[3]);
+  if (!scissor_was_enabled) {
+    glDisable(GL_SCISSOR_TEST);
+  }
+}
+
+void DebugOverlay::mouseScrolled(double, double yoffset) {
+  if (!visible_ || line_step_ <= 0.0f) {
+    return;
+  }
+  if (!cursorOverPanel()) {
+    return;
+  }
+
+  const float first_line =
+      (center_.y + extent_.y - 0.14f) * static_cast<float>(height_) * 0.5f;
+  const float content_bottom =
+      (center_.y - extent_.y + 0.035f) * static_cast<float>(height_) * 0.5f;
+  const float last_line = first_line -
+      static_cast<float>(lines_.size() - 1) * line_step_;
+  const float max_scroll = std::max(0.0f, content_bottom - last_line);
+  scroll_offset_ = glm::clamp(
+      scroll_offset_ - static_cast<float>(yoffset) * line_step_,
+      0.0f, max_scroll);
+  updateLayout();
+}
+
+bool DebugOverlay::cursorOverPanel() const {
+  if (!visible_ || width_ == 0 || height_ == 0) {
+    return false;
+  }
+  double xpos = 0.0;
+  double ypos = 0.0;
+  glfwGetCursorPos(scene_->window(), &xpos, &ypos);
+  const glm::vec2 mouse = mouseToNdc(xpos, ypos);
+  return mouse.x >= center_.x - extent_.x &&
+         mouse.x <= center_.x + extent_.x &&
+         mouse.y >= center_.y - extent_.y &&
+         mouse.y <= center_.y + extent_.y;
+}
+
+void DebugOverlay::mouseScrolledAll(double xoffset, double yoffset) {
   if (visible_) {
-    GameObject::render2DAll();
+    GameObject::mouseScrolledAll(xoffset, yoffset);
   }
 }
 
@@ -207,10 +293,16 @@ void DebugOverlay::updateLayout() {
   title_->set_position(glm::vec2(x, top));
   const float first_line = (center_.y + extent_.y - 0.14f) *
                            static_cast<float>(height_) * 0.5f;
-  const float line_step = static_cast<float>(height_) * 0.075f;
+  line_step_ = static_cast<float>(height_) * 0.075f;
+  const float content_bottom =
+      (center_.y - extent_.y + 0.035f) * static_cast<float>(height_) * 0.5f;
+  const float last_line = first_line -
+      static_cast<float>(lines_.size() - 1) * line_step_;
+  scroll_offset_ = glm::clamp(scroll_offset_, 0.0f,
+                              std::max(0.0f, content_bottom - last_line));
   for (size_t i = 0; i < lines_.size(); ++i) {
     lines_[i]->set_position(glm::vec2(
-        x, first_line - static_cast<float>(i) * line_step));
+        x, first_line - static_cast<float>(i) * line_step_ + scroll_offset_));
   }
 }
 

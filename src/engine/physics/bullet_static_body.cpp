@@ -9,7 +9,7 @@ namespace engine {
 BulletStaticBody::BulletStaticBody(
     GameObject* parent, std::unique_ptr<btCollisionShape>&& shape,
     const glm::vec3& position)
-    : GameObject(parent), shape_(std::move(shape)) {
+    : GameObject(parent), shape_(std::move(shape)), in_world_(false) {
   if (!scene_->world()) {
     throw std::logic_error("A Bullet world must exist before adding static bodies.");
   }
@@ -23,11 +23,17 @@ BulletStaticBody::BulletStaticBody(
       0.0f, motion_state_.get(), shape_.get()};
   body_.reset(new btRigidBody(info));
   scene_->world()->addRigidBody(body_.get());
+  in_world_ = true;
 }
 
 BulletStaticBody::~BulletStaticBody() {
-  if (scene_ && scene_->world() && body_) {
+  removeFromWorld();
+}
+
+void BulletStaticBody::removeFromWorld() {
+  if (in_world_ && scene_ && scene_->world() && body_) {
     scene_->world()->removeRigidBody(body_.get());
+    in_world_ = false;
   }
 }
 

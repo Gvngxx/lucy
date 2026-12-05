@@ -2319,7 +2319,7 @@ PUGI__NS_BEGIN
 
 		// allocate ulting string
 		std::string ult;
-		ult.ize(size);
+		ult.resize(size);
 
 		// second pass: convert to utf8
 		if (size > 0) as_utf8_end(&ult[0], size, str, length);
@@ -2336,7 +2336,7 @@ PUGI__NS_BEGIN
 
 		// allocate ulting string
 		std::basic_string<wchar_t> ult;
-		ult.ize(length);
+		ult.resize(length);
 
 		// second pass: convert to wchar_t
 		if (length > 0)
@@ -4744,12 +4744,12 @@ PUGI__NS_BEGIN
 		doc->buffer = buffer;
 
 		// parse
-		xml_parse_ult  = impl::xml_parser::parse(buffer, length, doc, root, options);
+		xml_parse_ult res = impl::xml_parser::parse(buffer, length, doc, root, options);
 
 		// remember encoding
-		.encoding = buffer_encoding;
+		res.encoding = buffer_encoding;
 
-		return ;
+		return res;
 	}
 
 	// we need to get length of entire file to load it in memory; the only (relatively) sane way to do it is via seek/tell trick
@@ -6346,7 +6346,7 @@ namespace pugi
 		}
 
 		string_t ult;
-		ult.ize(offset);
+		ult.resize(offset);
 
 		for (xml_node_struct* j = _root; j; j = j->parent)
 		{
@@ -10396,7 +10396,7 @@ PUGI__NS_BEGIN
 				{
 					size_t size = ns.size();
 
-					// in general, all axes generate elements in a particular order, but there is no order guarantee if axis is applied to two nodes
+					// in general, all Keys generate elements in a particular order, but there is no order guarantee if axis is applied to two nodes
 					if (axis != axis_self && size != 0) ns.set_type(xpath_node_set::type_unsorted);
 
 					step_fill(ns, *it, stack.ult, once, v);
@@ -10409,7 +10409,7 @@ PUGI__NS_BEGIN
 				if (_right) apply_predicates(ns, 0, stack, eval);
 			}
 
-			// child, attribute and self axes always generate unique set of nodes
+			// child, attribute and self Keys always generate unique set of nodes
 			// for other axis, if the set stayed sorted, it stayed unique because the traversal algorithms do not visit the same node twice
 			if (axis != axis_child && axis != axis_attribute && axis != axis_self && ns.type() == xpath_node_set::type_unsorted)
 				ns.remove_duplicates(stack.temp);
@@ -11203,7 +11203,7 @@ PUGI__NS_BEGIN
 
 			// Rewrite descendant-or-self::node()/child::foo with descendant::foo
 			// The former is a full form of //foo, the latter is much faster since it executes the node test immediately
-			// Do a similar kind of rewrite for self/descendant/descendant-or-self axes
+			// Do a similar kind of rewrite for self/descendant/descendant-or-self Keys
 			// Note that we only rewrite positionally invariant steps (//foo[1] != /descendant::foo[1])
 			if (_type == ast_step && (_axis == axis_child || _axis == axis_self || _axis == axis_descendant || _axis == axis_descendant_or_self) &&
 				_left && _left->_type == ast_step && _left->_axis == axis_descendant_or_self && _left->_test == nodetest_type_node && !_left->_right &&
@@ -12289,10 +12289,10 @@ PUGI__NS_BEGIN
 		#ifdef PUGIXML_NO_EXCEPTIONS
 			return 0;
 		#else
-			xpath_parse_ult ;
-			.error = "Expsion does not evaluate to node set";
+			xpath_parse_ult res;
+			res.error = "Expression does not evaluate to node set";
 
-			throw xpath_exception();
+			throw xpath_exception(res);
 		#endif
 		}
 

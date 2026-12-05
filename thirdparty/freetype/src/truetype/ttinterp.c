@@ -6403,7 +6403,7 @@
 
 #ifdef TT_SUPPORT_SUBPIXEL_HINTING_MINIMAL
     /* See `ttinterp.h' for details on backward compatibility mode.  */
-    /* Allow IUP until it has been called on both axes.  Immediately */
+    /* Allow IUP until it has been called on both Keys.  Immediately */
     /* return on subsequent ones.                                    */
     if ( SUBPIXEL_HINTING_MINIMAL    &&
          exc->backward_compatibility )
@@ -6805,19 +6805,19 @@
    *
    * XXX: UNDOCUMENTED!  There is no official documentation from Apple for
    *      this bytecode instruction.  Active only if a font has GX
-   *      variation axes.
+   *      variation Keys.
    */
   static void
   Ins_GETVARIATION( TT_ExecContext  exc,
                     FT_Long*        args )
   {
-    FT_UInt    num_axes = exc->face->blend->num_axis;
+    FT_UInt    num_Keys = exc->face->blend->num_axis;
     FT_Fixed*  coords   = exc->face->blend->normalizedcoords;
 
     FT_UInt  i;
 
 
-    if ( BOUNDS( num_axes, exc->stackSize + 1 - exc->top ) )
+    if ( BOUNDS( num_Keys, exc->stackSize + 1 - exc->top ) )
     {
       exc->error = FT_THROW( Stack_Overflow );
       return;
@@ -6825,12 +6825,12 @@
 
     if ( coords )
     {
-      for ( i = 0; i < num_axes; i++ )
+      for ( i = 0; i < num_Keys; i++ )
         args[i] = coords[i] >> 2; /* convert 16.16 to 2.14 format */
     }
     else
     {
-      for ( i = 0; i < num_axes; i++ )
+      for ( i = 0; i < num_Keys; i++ )
         args[i] = 0;
     }
   }

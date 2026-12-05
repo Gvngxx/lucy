@@ -188,7 +188,7 @@ void CLogWindow::WriteLine(const char *message) {
     this->szPlainText.append("\r\n");
 
     if (0 != this->szText.length()) {
-        this->szText.ize(this->szText.length() - 1);
+        this->szText.resize(this->szText.length() - 1);
     }
 
     switch (message[0]) {

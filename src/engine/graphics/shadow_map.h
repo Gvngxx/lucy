@@ -1,5 +1,3 @@
-
-
 #ifndef ENGINE_SHADOW_MAP_H_
 #define ENGINE_SHADOW_MAP_H_
 

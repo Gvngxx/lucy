@@ -1,5 +1,3 @@
-
-
 #ifndef ENGINE_DEBUG_DEBUG_SHAPE_H_
 #define ENGINE_DEBUG_DEBUG_SHAPE_H_
 

@@ -1,5 +1,3 @@
-
-
 #include "./tree.h"
 #include "engine/core/scene.h"
 #include "oglwrap/debug/insertion.h"

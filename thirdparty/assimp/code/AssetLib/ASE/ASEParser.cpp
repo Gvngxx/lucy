@@ -1182,7 +1182,7 @@ void Parser::ParseLV2NodeTransformBlock(ASE::BaseNode &mesh) {
                         ParseLV4MeshRealTriple(mesh.mTransform[2]);
                         continue;
                     }
-                    // inherited position axes
+                    // inherited position Keys
                     if (TokenMatch(mFilePtr, "INHERIT_POS", 11)) {
                         unsigned int aiVal[3];
                         ParseLV4MeshLongTriple(aiVal);
@@ -1191,7 +1191,7 @@ void Parser::ParseLV2NodeTransformBlock(ASE::BaseNode &mesh) {
                             mesh.inherit.abInheritPosition[i] = aiVal[i] != 0;
                         continue;
                     }
-                    // inherited rotation axes
+                    // inherited rotation Keys
                     if (TokenMatch(mFilePtr, "INHERIT_ROT", 11)) {
                         unsigned int aiVal[3];
                         ParseLV4MeshLongTriple(aiVal);
@@ -1200,7 +1200,7 @@ void Parser::ParseLV2NodeTransformBlock(ASE::BaseNode &mesh) {
                             mesh.inherit.abInheritRotation[i] = aiVal[i] != 0;
                         continue;
                     }
-                    // inherited scaling axes
+                    // inherited scaling Keys
                     if (TokenMatch(mFilePtr, "INHERIT_SCL", 11)) {
                         unsigned int aiVal[3];
                         ParseLV4MeshLongTriple(aiVal);

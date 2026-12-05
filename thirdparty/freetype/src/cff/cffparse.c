@@ -44,7 +44,7 @@
                    FT_Library  library,
                    FT_UInt     stackSize,
                    FT_UShort   num_designs,
-                   FT_UShort   num_axes )
+                   FT_UShort   num_Keys )
   {
     FT_Memory  memory = library->memory;    /* for FT_NEW_ARRAY */
     FT_Error   error;                       /* for FT_NEW_ARRAY */
@@ -59,7 +59,7 @@
     parser->object      = object;
     parser->library     = library;
     parser->num_designs = num_designs;
-    parser->num_axes    = num_axes;
+    parser->num_Keys    = num_Keys;
 
     /* allocate the stack buffer */
     if ( FT_QNEW_ARRAY( parser->stack, stackSize ) )
@@ -857,10 +857,10 @@
       else
       {
         dict->num_designs   = (FT_UShort)num_designs;
-        dict->num_axes      = (FT_UShort)( parser->top - parser->stack - 4 );
+        dict->num_Keys      = (FT_UShort)( parser->top - parser->stack - 4 );
 
         parser->num_designs = dict->num_designs;
-        parser->num_axes    = dict->num_axes;
+        parser->num_Keys    = dict->num_Keys;
 
         error = FT_Err_Ok;
       }
@@ -1245,7 +1245,7 @@
         FT_ZERO( &cff_rec );
 
         cff_rec.top_font.font_dict.num_designs = parser->num_designs;
-        cff_rec.top_font.font_dict.num_axes    = parser->num_axes;
+        cff_rec.top_font.font_dict.num_Keys    = parser->num_Keys;
         decoder.cff                            = &cff_rec;
 
         psaux = (PSAux_Service)FT_Get_Module_Interface( library, "psaux" );

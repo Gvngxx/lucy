@@ -353,7 +353,7 @@ FT_BEGIN_HEADER
     /* colorful ClearType mode, it utilizes a vastly increased virtual */
     /* resolution on the x axis.  Different from bi-level hinting and  */
     /* grayscale rendering, the old mode from Win9x days that roughly  */
-    /* adheres to the physical pixel grid on both axes.                */
+    /* adheres to the physical pixel grid on both Keys.                */
     FT_Bool            grayscale_cleartype;
 #endif /* TT_SUPPORT_SUBPIXEL_HINTING_MINIMAL */
 

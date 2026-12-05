@@ -456,14 +456,14 @@ extern ( C ) {
    struct aiUVTransform {
    align ( 1 ) :
       /**
-       * Translation on the u and v axes.
+       * Translation on the u and v Keys.
        *
        * The default value is (0|0).
        */
       aiVector2D mTranslation;
 
       /**
-       * Scaling on the u and v axes.
+       * Scaling on the u and v Keys.
        *
        * The default value is (1|1).
        */

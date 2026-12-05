@@ -1,11 +1,15 @@
 #include "./skybox.h"
+
+#include <algorithm>
+#include <cmath>
+
 #include "oglwrap/smart_enums.h"
 
-const float day_duration = 256.0f, day_start = 0.0f;
+const float day_duration = 24.0f * 60.0f;
 
 Skybox::Skybox(engine::GameObject* parent, bool render_sky)
     : engine::GameObject(parent)
-    , time_(day_start)
+    , time_(0.0f)
     , render_sky_(render_sky)
     , cube_({gl::CubeShape::kPosition})
     , prog_(scene_->shader_manager()->get("skybox.vert"),
@@ -35,7 +39,9 @@ glm::vec3 Skybox::getLightSourcePos() const {
 }
 
 void Skybox::update() {
-  time_ = scene_->environment_time().current + day_start;
+  time_ = static_cast<float>(std::fmod(
+      std::max(0.0, scene_->game_time().current),
+      static_cast<double>(day_duration)));
 }
 
 void Skybox::render() {

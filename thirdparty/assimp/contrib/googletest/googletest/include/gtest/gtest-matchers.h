@@ -205,7 +205,7 @@ class StreamMatchResultListener : public MatchResultListener {
 
 struct SharedPayloadBase {
   std::atomic<int> ref{1};
-  void Ref() { ref.fetch_add(1, std::memory_order_relaxed); }
+  void Ref() { ref.fetch_add(1, std::memory_order_relKeyd); }
   bool Unref() { return ref.fetch_sub(1, std::memory_order_acq_rel) == 1; }
 };
 

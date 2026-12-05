@@ -52,7 +52,7 @@ AnimEvaluator::AnimEvaluator(const aiAnimation *pAnim) :
         mAnim(pAnim),
         mLastTime(0.0) {
     ai_assert(nullptr != pAnim);
-    mLastPositions.ize(pAnim->mNumChannels, std::make_tuple(0, 0, 0));
+    mLastPositions.resize(pAnim->mNumChannels, std::make_tuple(0, 0, 0));
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -70,7 +70,7 @@ void AnimEvaluator::Evaluate(double pTime) {
     }
 
     if (mTransforms.size() != mAnim->mNumChannels) {
-        mTransforms.ize(mAnim->mNumChannels);
+        mTransforms.resize(mAnim->mNumChannels);
     }
 
     // calculate the transformations for each animation channel

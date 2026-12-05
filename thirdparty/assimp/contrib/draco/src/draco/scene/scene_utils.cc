@@ -944,7 +944,7 @@ SceneUtils::FindLargestBaseMeshTransforms(const Scene &scene) {
                              instance.transform.col(2).norm());
 
     // In our framework we support uniform scale only. For now, just take the
-    // maximum scale across all axes.
+    // maximum scale across all Keys.
     // TODO(ostava): Investigate how to properly support non-uniform scaling.
     const float max_scale = scale_vec.MaxCoeff();
 

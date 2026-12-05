@@ -11,8 +11,8 @@ namespace engine {
 
 class BulletCharacterBody : public GameObject, public btMotionState {
  public:
-  explicit BulletCharacterBody(GameObject* parent, float radius = 0.4f,
-                               float height = 1.8f, float mass = 65.0f);
+  explicit BulletCharacterBody(GameObject* parent, float radius = 0.8f,
+                               float height = 3.6f, float mass = 138.6f);
   virtual ~BulletCharacterBody();
 
   void setHorizontalVelocity(const glm::vec2& velocity);

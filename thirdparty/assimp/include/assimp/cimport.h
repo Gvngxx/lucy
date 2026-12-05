@@ -952,9 +952,9 @@ ASSIMP_API void aiMatrix4FromMatrix3(
 // --------------------------------------------------------------------------------
 /** Construct a 4x4 matrix from scaling, rotation and position.
  *  @param mat Receives the output matrix.
- *  @param scaling The scaling for the x,y,z axes
+ *  @param scaling The scaling for the x,y,z Keys
  *  @param rotation The rotation as a hamilton quaternion
- *  @param position The position for the x,y,z axes
+ *  @param position The position for the x,y,z Keys
  */
 ASSIMP_API void aiMatrix4FromScalingQuaternionPosition(
         C_STRUCT aiMatrix4x4 *mat,
@@ -1024,9 +1024,9 @@ ASSIMP_API int aiMatrix4IsIdentity(
  *  rotational as euler angles, and translational components.
  *
  * @param mat Matrix to decompose
- * @param scaling Receives the output scaling for the x,y,z axes
+ * @param scaling Receives the output scaling for the x,y,z Keys
  * @param rotation Receives the output rotation as a Euler angles
- * @param position Receives the output position for the x,y,z axes
+ * @param position Receives the output position for the x,y,z Keys
  */
 ASSIMP_API void aiMatrix4DecomposeIntoScalingEulerAnglesPosition(
         const C_STRUCT aiMatrix4x4 *mat,
@@ -1043,7 +1043,7 @@ ASSIMP_API void aiMatrix4DecomposeIntoScalingEulerAnglesPosition(
  * @param rotation Receives the rotational component
  * @param axis Receives the output rotation axis
  * @param angle Receives the output rotation angle
- * @param position Receives the output position for the x,y,z axes.
+ * @param position Receives the output position for the x,y,z Keys.
  */
 ASSIMP_API void aiMatrix4DecomposeIntoScalingAxisAnglePosition(
         const C_STRUCT aiMatrix4x4 *mat,

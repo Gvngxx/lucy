@@ -16,12 +16,14 @@ class BulletStaticBody : public GameObject {
                    const glm::vec3& position);
   virtual ~BulletStaticBody();
 
+  void removeFromWorld();
   btRigidBody* body() { return body_.get(); }
 
  private:
   std::unique_ptr<btCollisionShape> shape_;
   std::unique_ptr<btDefaultMotionState> motion_state_;
   std::unique_ptr<btRigidBody> body_;
+  bool in_world_;
 };
 
 }  // namespace engine

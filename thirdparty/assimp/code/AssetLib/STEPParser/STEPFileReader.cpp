@@ -59,7 +59,7 @@ namespace EXPRESS = STEP::EXPRESS;
 
 // ------------------------------------------------------------------------------------------------
 std::string AddLineNumber(const std::string& s,uint64_t line /*= LINE_NOT_SPECIFIED*/, const std::string& prefix = std::string()) {
-    return line == STEP::SyntaxError::LINE_NOT_SPECIFIED ? prefix+s : static_cast<std::string>( (Formatter::format(),prefix,"(line ",line,") ",s) );
+    return line == STEP::SyntKeyrror::LINE_NOT_SPECIFIED ? prefix+s : static_cast<std::string>( (Formatter::format(),prefix,"(line ",line,") ",s) );
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -69,7 +69,7 @@ std::string AddEntityID(const std::string& s,uint64_t entity /*= ENTITY_NOT_SPEC
 
 
 // ------------------------------------------------------------------------------------------------
-STEP::SyntaxError::SyntaxError (const std::string& s,uint64_t line) : DeadlyImportError(AddLineNumber(s,line)) {
+STEP::SyntKeyrror::SyntKeyrror (const std::string& s,uint64_t line) : DeadlyImportError(AddLineNumber(s,line)) {
     // empty
 }
 
@@ -87,7 +87,7 @@ STEP::DB* STEP::ReadFileHeader(std::shared_ptr<IOStream> stream) {
 
     LineSplitter &splitter = db->GetSplitter();
     if (!splitter || *splitter != ISO_Token ) {
-        throw STEP::SyntaxError("expected magic token: " + std::string( ISO_Token ), 1);
+        throw STEP::SyntKeyrror("expected magic token: " + std::string( ISO_Token ), 1);
     }
 
     HeaderInfo& head = db->GetHeader();
@@ -115,7 +115,7 @@ STEP::DB* STEP::ReadFileHeader(std::shared_ptr<IOStream> stream) {
             if (list && list->GetSize()) {
                 list = dynamic_cast<const EXPRESS::LIST*>( (*list)[0].get() );
                 if (!list) {
-                    throw STEP::SyntaxError("expected FILE_SCHEMA to be a list",line);
+                    throw STEP::SyntKeyrror("expected FILE_SCHEMA to be a list",line);
                 }
 
                 // XXX need support for multiple schemas?
@@ -124,7 +124,7 @@ STEP::DB* STEP::ReadFileHeader(std::shared_ptr<IOStream> stream) {
                 }
                 const EXPRESS::STRING *string = dynamic_cast<const EXPRESS::STRING *>((*list)[0].get());
                 if (!list->GetSize() || nullptr == string ) {
-                    throw STEP::SyntaxError("expected FILE_SCHEMA to contain a single string literal",line);
+                    throw STEP::SyntKeyrror("expected FILE_SCHEMA to contain a single string literal",line);
                 }
                 head.fileSchema =  *string;
             }
@@ -304,7 +304,7 @@ std::shared_ptr<const EXPRESS::DataType> EXPRESS::DataType::Parse(const char*& i
     const char* cur = inout;
     SkipSpaces(&cur, end);
     if (*cur == ',' || IsSpaceOrNewLine(*cur)) {
-        throw STEP::SyntaxError("unexpected token, expected parameter",line);
+        throw STEP::SyntKeyrror("unexpected token, expected parameter",line);
     }
 
     // just skip over constructions such as IFCPLANEANGLEMEASURE(0.01) and read only the value
@@ -350,7 +350,7 @@ std::shared_ptr<const EXPRESS::DataType> EXPRESS::DataType::Parse(const char*& i
         const char* start = ++cur;
         for(;*cur != '.';++cur) {
             if (*cur == '\0') {
-                throw STEP::SyntaxError("enum not closed",line);
+                throw STEP::SyntKeyrror("enum not closed",line);
             }
         }
         inout = cur+1;
@@ -366,7 +366,7 @@ std::shared_ptr<const EXPRESS::DataType> EXPRESS::DataType::Parse(const char*& i
 
         for(;*cur != '\'';++cur)    {
             if (*cur == '\0')   {
-                throw STEP::SyntaxError("string literal not closed",line);
+                throw STEP::SyntKeyrror("string literal not closed",line);
             }
         }
 
@@ -375,7 +375,7 @@ std::shared_ptr<const EXPRESS::DataType> EXPRESS::DataType::Parse(const char*& i
             do  {
                 for(cur += 2;*cur != '\'';++cur)    {
                     if (*cur == '\0')   {
-                        throw STEP::SyntaxError("string literal not closed",line);
+                        throw STEP::SyntKeyrror("string literal not closed",line);
                     }
                 }
             }
@@ -395,7 +395,7 @@ std::shared_ptr<const EXPRESS::DataType> EXPRESS::DataType::Parse(const char*& i
         return std::make_shared<EXPRESS::STRING>(stemp);
     }
     else if (*cur == '\"' ) {
-        throw STEP::SyntaxError("binary data not supported yet",line);
+        throw STEP::SyntKeyrror("binary data not supported yet",line);
     }
 
     // else -- must be a number. if there is a decimal dot in it,
@@ -429,7 +429,7 @@ std::shared_ptr<const EXPRESS::LIST> EXPRESS::LIST::Parse(const char*& inout, co
 
     const char* cur = inout;
     if (*cur++ != '(') {
-        throw STEP::SyntaxError("unexpected token, expected \'(\' token at beginning of list",line);
+        throw STEP::SyntKeyrror("unexpected token, expected \'(\' token at beginning of list",line);
     }
 
     // estimate the number of items upfront - lists can grow large
@@ -442,7 +442,7 @@ std::shared_ptr<const EXPRESS::LIST> EXPRESS::LIST::Parse(const char*& inout, co
 
     for(;;++cur) {
         if (!*cur) {
-            throw STEP::SyntaxError("unexpected end of line while reading list");
+            throw STEP::SyntKeyrror("unexpected end of line while reading list");
         }
         SkipSpaces(cur,&cur, end);
         if (*cur == ')') {
@@ -456,7 +456,7 @@ std::shared_ptr<const EXPRESS::LIST> EXPRESS::LIST::Parse(const char*& inout, co
             if (*cur == ')') {
                 break;
             }
-            throw STEP::SyntaxError("unexpected token, expected \',\' or \')\' token after list element",line);
+            throw STEP::SyntKeyrror("unexpected token, expected \',\' or \')\' token after list element",line);
         }
     }
 
@@ -540,7 +540,7 @@ void STEP::LazyObject::LazyInit() const {
 
     const char* acopy = args;
     const char *end = acopy + std::strlen(args);
-    std::shared_ptr<const EXPRESS::LIST> conv_args = EXPRESS::LIST::Parse(acopy, end, (uint64_t)STEP::SyntaxError::LINE_NOT_SPECIFIED,&db.GetSchema());
+    std::shared_ptr<const EXPRESS::LIST> conv_args = EXPRESS::LIST::Parse(acopy, end, (uint64_t)STEP::SyntKeyrror::LINE_NOT_SPECIFIED,&db.GetSchema());
     delete[] args;
     args = nullptr;
 

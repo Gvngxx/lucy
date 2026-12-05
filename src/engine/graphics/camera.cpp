@@ -1,5 +1,3 @@
-
-
 #include "engine/graphics/camera.h"
 #include "engine/core/scene.h"
 #include "engine/core/game_engine.h"

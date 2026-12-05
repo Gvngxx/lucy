@@ -60,7 +60,7 @@ namespace Assimp {
 
 class ExporterPimpl;
 class IOSystem;
-class ProgsHandler;
+class ProgressHandler;
 
 // ----------------------------------------------------------------------------------
 /** CPP-API: The Exporter class forms an C++ interface to the export functionality
@@ -160,17 +160,17 @@ public:
     bool IsDefaultIOHandler() const;
 
     // -------------------------------------------------------------------
-    /** Supplies a custom progs handler to the exporter. This
+    /** Supplies a custom progress handler to the exporter. This
      *  interface exposes an #Update() callback, which is called
      *  more or less periodically (please don't sue us if it
      *  isn't as periodically as you'd like it to have ...).
-     *  This can be used to implement progs bars and loading
+     *  This can be used to implement progress bars and loading
      *  timeouts.
-     *  @param pHandler Progs callback interface. Pass nullptr to
-     *    disable progs reporting.
-     *  @note Progs handlers can be used to abort the loading
+     *  @param pHandler Progress callback interface. Pass nullptr to
+     *    disable progress reporting.
+     *  @note Progress handlers can be used to abort the loading
      *    at almost any time.*/
-    void SetProgsHandler(ProgsHandler *pHandler);
+    void SetProgressHandler(ProgressHandler *pHandler);
 
     // -------------------------------------------------------------------
     /** Exports the given scene to a chosen file format. Returns the exported

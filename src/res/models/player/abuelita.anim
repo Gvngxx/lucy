@@ -1,0 +1,28 @@
+Movimiento y reposo: 
+Idle A, 
+Walk Large, 
+Walk Injured, 
+Run Female, 
+Jump 2
+
+Interacción: 
+Interact, 
+Open Door, 
+Reject, 
+Yes
+
+Otras acciones: 
+Pray, Salute, 
+Sit Ground Crying, 
+Sit Ground Idle, 
+Sleeping, 
+Tired Hunched, 
+Spin Death, 
+Death A, 
+Zombie Rise
+
+Hechizo: 
+Spell Simple Enter, 
+Spell Simple Idle, 
+Spell Simple Shoot, 
+Spell Simple Exit

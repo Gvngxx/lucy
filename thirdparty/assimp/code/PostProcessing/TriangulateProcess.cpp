@@ -393,7 +393,7 @@ bool TriangulateProcess::TriangulateMesh( aiMesh* pMesh) {
                 inv = n.y;
             }
 
-            // Swap projection axes to take the negated projection vector into account
+            // Swap projection Keys to take the negated projection vector into account
             if (inv < 0.f) {
                 std::swap(ac,bc);
             }

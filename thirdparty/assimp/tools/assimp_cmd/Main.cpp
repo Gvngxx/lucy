@@ -510,11 +510,11 @@ int ProcessStandardArguments(
 
 			// use default configurations
             if (!strncmp( param + ofs, "full", 4 )) {
-                fill.ppFlags |= aiProcessPet_TargetRealtime_MaxQuality;
+                fill.ppFlags |= aiProcessPreset_TargetRealtime_MaxQuality;
             } else if (!strncmp( param + ofs, "default", 7 )) {
-				fill.ppFlags |= aiProcessPet_TargetRealtime_Quality;
+				fill.ppFlags |= aiProcessPreset_TargetRealtime_Quality;
 			} else if (! strncmp( param +ofs,"fast",4)) {
-				fill.ppFlags |= aiProcessPet_TargetRealtime_Fast;
+				fill.ppFlags |= aiProcessPreset_TargetRealtime_Fast;
 			}
 		} else if (! strcmp( param, "-l") || ! strcmp( param, "--show-log")) {
 			fill.showLog = true;
@@ -552,7 +552,7 @@ int ProcessStandardArguments(
 // ------------------------------------------------------------------------------
 int Assimp_TestBatchLoad(const char* const* params, unsigned int num) {
 	for(unsigned int i = 0; i < num; ++i) {
-		globalImporter->ReadFile(params[i],aiProcessPet_TargetRealtime_MaxQuality);
+		globalImporter->ReadFile(params[i],aiProcessPreset_TargetRealtime_MaxQuality);
 		// we're totally silent. scene destructs automatically.
 	}
 	return AssimpCmdError::Success;

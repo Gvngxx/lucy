@@ -6706,12 +6706,12 @@
 
 2018-07-24  Werner Lemberg  <wl@gnu.org>
 
-	[type1] Check relationship between number of axes and designs.
+	[type1] Check relationship between number of Keys and designs.
 
 	For Multiple Masters fonts we don't support intermediate designs;
 	this implies that
 
-	  number_of_designs == 2 ^^ number_of_axes
+	  number_of_designs == 2 ^^ number_of_Keys
 
 	Reported as
 

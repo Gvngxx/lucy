@@ -68,7 +68,7 @@ FT_BEGIN_HEADER
    *
    * @values:
    *   T1_MAX_MM_AXIS ::
-   *     The maximum number of Multiple Masters axes.
+   *     The maximum number of Multiple Masters Keys.
    *
    *   T1_MAX_MM_DESIGNS ::
    *     The maximum number of Multiple Masters designs.
@@ -119,14 +119,14 @@ FT_BEGIN_HEADER
    *   FT_Multi_Master
    *
    * @description:
-   *   A structure to model the axes and space of a Multiple Masters font.
+   *   A structure to model the Keys and space of a Multiple Masters font.
    *
    *   This structure can't be used for TrueType GX or OpenType variation
    *   fonts.
    *
    * @fields:
    *   num_axis ::
-   *     Number of axes.  Cannot exceed~4.
+   *     Number of Keys.  Cannot exceed~4.
    *
    *   num_designs ::
    *     Number of designs; should be normally 2^num_axis even though the
@@ -236,14 +236,14 @@ FT_BEGIN_HEADER
    *   FT_MM_Var
    *
    * @description:
-   *   A structure to model the axes and space of an Adobe MM, TrueType GX,
+   *   A structure to model the Keys and space of an Adobe MM, TrueType GX,
    *   or OpenType variation font.
    *
    *   Some fields are specific to one format and not to the others.
    *
    * @fields:
    *   num_axis ::
-   *     The number of axes.  The maximum value is~4 for Adobe MM fonts; no
+   *     The number of Keys.  The maximum value is~4 for Adobe MM fonts; no
    *     limit in TrueType GX or OpenType variation fonts.
    *
    *   num_designs ::
@@ -376,8 +376,8 @@ FT_BEGIN_HEADER
    * @input:
    *   num_coords ::
    *     The number of available design coordinates.  If it is larger than
-   *     the number of axes, ignore the excess values.  If it is smaller than
-   *     the number of axes, use default values for the remaining axes.
+   *     the number of Keys, ignore the excess values.  If it is smaller than
+   *     the number of Keys, use default values for the remaining Keys.
    *
    *   coords ::
    *     An array of design coordinates.
@@ -386,7 +386,7 @@ FT_BEGIN_HEADER
    *   FreeType error code.  0~means success.
    *
    * @note:
-   *   [Since 2.8.1] To reset all axes to the default values, call the
+   *   [Since 2.8.1] To reset all Keys to the default values, call the
    *   function with `num_coords` set to zero and `coords` set to `NULL`.
    *
    *   [Since 2.9] If `num_coords` is larger than zero, this function sets
@@ -417,8 +417,8 @@ FT_BEGIN_HEADER
    * @input:
    *   num_coords ::
    *     The number of available design coordinates.  If it is larger than
-   *     the number of axes, ignore the excess values.  If it is smaller than
-   *     the number of axes, use default values for the remaining axes.
+   *     the number of Keys, ignore the excess values.  If it is smaller than
+   *     the number of Keys, use default values for the remaining Keys.
    *
    *   coords ::
    *     An array of design coordinates.
@@ -431,7 +431,7 @@ FT_BEGIN_HEADER
    *   OpenType variation fonts.  For Adobe MM fonts, the values are supposed
    *   to be whole numbers (i.e., the fractional part is zero).
    *
-   *   [Since 2.8.1] To reset all axes to the default values, call the
+   *   [Since 2.8.1] To reset all Keys to the default values, call the
    *   function with `num_coords` set to zero and `coords` set to `NULL`.
    *   [Since 2.9] 'Default values' means the currently selected named
    *   instance (or the base font if no named instance is selected).
@@ -464,7 +464,7 @@ FT_BEGIN_HEADER
    *
    *   num_coords ::
    *     The number of design coordinates to retrieve.  If it is larger than
-   *     the number of axes, set the excess values to~0.
+   *     the number of Keys, set the excess values to~0.
    *
    * @output:
    *   coords ::
@@ -505,8 +505,8 @@ FT_BEGIN_HEADER
    * @input:
    *   num_coords ::
    *     The number of available design coordinates.  If it is larger than
-   *     the number of axes, ignore the excess values.  If it is smaller than
-   *     the number of axes, use default values for the remaining axes.
+   *     the number of Keys, ignore the excess values.  If it is smaller than
+   *     the number of Keys, use default values for the remaining Keys.
    *
    *   coords ::
    *     The design coordinates array.  Each element is a 16.16 fractional
@@ -517,7 +517,7 @@ FT_BEGIN_HEADER
    *   FreeType error code.  0~means success.
    *
    * @note:
-   *   [Since 2.8.1] To reset all axes to the default values, call the
+   *   [Since 2.8.1] To reset all Keys to the default values, call the
    *   function with `num_coords` set to zero and `coords` set to `NULL`.
    *   [Since 2.9] 'Default values' means the currently selected named
    *   instance (or the base font if no named instance is selected).
@@ -550,7 +550,7 @@ FT_BEGIN_HEADER
    *
    *   num_coords ::
    *     The number of normalized blend coordinates to retrieve.  If it is
-   *     larger than the number of axes, set the excess values to~0.5 for
+   *     larger than the number of Keys, set the excess values to~0.5 for
    *     Adobe MM fonts, and to~0 for TrueType GX and OpenType variation
    *     fonts.
    *
@@ -796,7 +796,7 @@ FT_BEGIN_HEADER
    *
    *   The default instance of a variation font is that instance for which
    *   the nth axis coordinate is equal to `axis[n].def` (as specified in the
-   *   @FT_MM_Var structure), with~n covering all axes.
+   *   @FT_MM_Var structure), with~n covering all Keys.
    *
    *   FreeType synthesizes a named instance for the default instance if the
    *   font does not contain such an entry.

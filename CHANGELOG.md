@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.23.44
+- Nuevo npc con conversaciones y sistema de toma de deciciones
+- Nuevo terreno y modelos de casas
+- Sistema de dia noche y nieve 
+
 ## 0.13.7
 
 - Corrige el desplazamiento de etiquetas GUI: sus posiciones en píxeles se

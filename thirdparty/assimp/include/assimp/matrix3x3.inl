@@ -206,17 +206,17 @@ aiMatrix3x3t<TReal>& aiMatrix3x3t<TReal>::Inverse() {
 
     TReal invdet = static_cast<TReal>(1.0) / det;
 
-    aiMatrix3x3t<TReal> ;
-    .a1 = invdet  * (b2 * c3 - b3 * c2);
-    .a2 = -invdet * (a2 * c3 - a3 * c2);
-    .a3 = invdet  * (a2 * b3 - a3 * b2);
-    .b1 = -invdet * (b1 * c3 - b3 * c1);
-    .b2 = invdet  * (a1 * c3 - a3 * c1);
-    .b3 = -invdet * (a1 * b3 - a3 * b1);
-    .c1 = invdet  * (b1 * c2 - b2 * c1);
-    .c2 = -invdet * (a1 * c2 - a2 * c1);
-    .c3 = invdet  * (a1 * b2 - a2 * b1);
-    *this = ;
+    aiMatrix3x3t<TReal> result;
+    result.a1 = invdet  * (b2 * c3 - b3 * c2);
+    result.a2 = -invdet * (a2 * c3 - a3 * c2);
+    result.a3 = invdet  * (a2 * b3 - a3 * b2);
+    result.b1 = -invdet * (b1 * c3 - b3 * c1);
+    result.b2 = invdet  * (a1 * c3 - a3 * c1);
+    result.b3 = -invdet * (a1 * b3 - a3 * b1);
+    result.c1 = invdet  * (b1 * c2 - b2 * c1);
+    result.c2 = -invdet * (a1 * c2 - a2 * c1);
+    result.c3 = invdet  * (a1 * b2 - a2 * b1);
+    *this = result;
 
     return *this;
 }

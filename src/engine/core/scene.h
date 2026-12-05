@@ -110,7 +110,7 @@ class Scene : public GameObject {
       physics_step_in_flight_ = true;
     }
     shadowRenderAll();
-    if (camera_ && ascii_renderer_ && ascii_renderer_->enabled()) {
+    if (camera_ && ascii_renderer_) {
       ascii_renderer_->beginScene();
       renderAll();
       ascii_renderer_->renderFrame(*camera_);

@@ -1212,16 +1212,16 @@
 	cff_op_load>: Partially implement it.
 
 	* src/cff/cffparse.c (cff_parser_init): Add new parameter to pass
-	the number of Multiple Master axes.
+	the number of Multiple Master Keys.
 	Update all callers.
-	(cff_parse_multiple_master): Get number of axes.
+	(cff_parse_multiple_master): Get number of Keys.
 	(cff_parser_run) <opcode 31>: Updated.
 	* src/cff/cffparse.h: Updated.
-	(CFF_ParserRec): Add `num_axes' field.
+	(CFF_ParserRec): Add `num_Keys' field.
 
 	* src/cff/cffload.c: Updated.
 
-	* src/cff/cfftypes.h (CFF_FontRecDictRec): Add `num_axes' field.
+	* src/cff/cfftypes.h (CFF_FontRecDictRec): Add `num_Keys' field.
 
 2016-02-15  Werner Lemberg  <wl@gnu.org>
 
@@ -4438,7 +4438,7 @@
 	[type1, truetype] Make the MM API more flexible w.r.t. `num_coords'.
 
 	This commit allows `num_coords' to be larger or smaller than the
-	number of available axes while selecting a design instance, either
+	number of available Keys while selecting a design instance, either
 	ignoring excess data or using defaults if data is missing.
 
 	* src/truetype/ttgxvar.c (TT_Set_MM_Blend, TT_Set_Var_Design):

@@ -674,7 +674,7 @@ void CompareOnTheFlyNodeAnim(comparer_context& comp)    {
     comp.cmp<uint32_t>("mNumPositionKeys");
     comp.cmp<uint32_t>("mNumRotationKeys");
     comp.cmp<uint32_t>("mNumScalingKeys");
-    comp.cmp<uint32_t>("mPtate");
+    comp.cmp<uint32_t>("mPreState");
     comp.cmp<uint32_t>("mPostState");
 
     comp.cmp_bounds<aiVectorKey>("mPositionKeys");

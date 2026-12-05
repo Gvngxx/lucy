@@ -43,7 +43,7 @@ RapidJSON is a JSON parser and generator for C++. It was inspired by [RapidXml](
 
 More features can be read [here](doc/features.md).
 
-JSON(JavaScript Object Notation) is a light-weight data exchange format. RapidJSON should be in full compliance with RFC7159/ECMA-404, with optional support of relaxed syntax. More information about JSON can be obtained at
+JSON(JavaScript Object Notation) is a light-weight data exchange format. RapidJSON should be in full compliance with RFC7159/ECMA-404, with optional support of relKeyd syntax. More information about JSON can be obtained at
 * [Introducing JSON](http://json.org/)
 * [RFC7159: The JavaScript Object Notation (JSON) Data Interchange Format](https://tools.ietf.org/html/rfc7159)
 * [Standard ECMA-404: The JSON Data Interchange Format](https://www.ecma-international.org/publications/standards/Ecma-404.htm)
@@ -52,7 +52,7 @@ JSON(JavaScript Object Notation) is a light-weight data exchange format. RapidJS
 
 * Added [JSON Pointer](doc/pointer.md)
 * Added [JSON Schema](doc/schema.md)
-* Added [relaxed JSON syntax](doc/dom.md) (comment, trailing comma, NaN/Infinity)
+* Added [relKeyd JSON syntax](doc/dom.md) (comment, trailing comma, NaN/Infinity)
 * Iterating array/object with [C++11 Range-based for loop](doc/tutorial.md)
 * Reduce memory overhead of each `Value` from 24 bytes to 16 bytes in x86-64 architecture.
 

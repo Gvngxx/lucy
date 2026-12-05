@@ -386,7 +386,7 @@
 
 2016-12-18  Werner Lemberg  <wl@gnu.org>
 
-	[sfnt] Handle `fvar' with zero axes as a non-MM font.
+	[sfnt] Handle `fvar' with zero Keys as a non-MM font.
 
 	This is better behaviour than exiting with an error.
 
@@ -435,7 +435,7 @@
 	zero, set `num_instances' to zero.
 
 	* src/truetype/ttgxvar.c (TT_Get_MM_Var): Handle `fvar' table with
-	zero axes as invalid.
+	zero Keys as invalid.
 
 	* src/truetype/ttobjs.c (tt_face_init): Improve logic of loading
 	`loca', `cvt', `fpgm', and `prep' table.
@@ -1965,7 +1965,7 @@
 	Apple's old bytecode engine.
 
 	  GETVARIATION[], opcode 0x91
-	    This opcode pushes normalized variation coordinates for all axes
+	    This opcode pushes normalized variation coordinates for all Keys
 	    onto the stack (in 2.14 format).  Coordinate of first axis gets
 	    pushed first.
 

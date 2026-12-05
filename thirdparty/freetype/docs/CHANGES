@@ -147,7 +147,7 @@ CHANGES BETWEEN 2.12.1 and 2.13.0 (2023-Feb-09)
   - In  `ftstring`, it  is  now  possible to  set  the displayed  text
     interactively by pressing the 'Enter' key.
 
-  - `ftmulti` can now handle up to 16 design axes.
+  - `ftmulti` can now handle up to 16 design Keys.
 
   - To  avoid  reserved identifiers  that  are  globally defined,  the
     auto-hinter  debugging   macros  (which  are  only   available  if
@@ -547,7 +547,7 @@ CHANGES BETWEEN 2.10.0 and 2.10.1 (2019-Jul-01)
     its related typographic features) but the font doesn't contain any
     characters needed to set up at least one blue zone.
 
-  - The `ftmulti' demo program now  supports multiple hidden axes with
+  - The `ftmulti' demo program now  supports multiple hidden Keys with
     the same name tag.
 
   - `ftview', `ftstring', and `ftgrid' got  a `-k' command line option
@@ -838,7 +838,7 @@ CHANGES BETWEEN 2.8 and 2.8.1 (2017-Sep-16)
       Fonts were found and fixed.
 
     - Function `FT_Set_Var_Design_Coordinates' didn't correctly handle
-      the case with less input coordinates than axes.
+      the case with less input coordinates than Keys.
 
 
   II. IMPORTANT CHANGES
@@ -1534,7 +1534,7 @@ CHANGES BETWEEN 2.5.5 and 2.6 (2015-Jun-07)
     - Various improvements to the `ftgrid' demo program.
 
       . It  can  now  display  GX and  MM  fonts  while  interactively
-        manipulating the axes (with keys F2, F3, and F4).
+        manipulating the Keys (with keys F2, F3, and F4).
 
       . Anti-aliasing rendering  modes can now be  selected (with keys
         F5 and F6).
@@ -1543,13 +1543,13 @@ CHANGES BETWEEN 2.5.5 and 2.6 (2015-Jun-07)
 
     - Various improvements to the `ftdump' demo program.
 
-      . It now displays information on MM and GX variation axes.
+      . It now displays information on MM and GX variation Keys.
 
       . New  command line option  `-u' makes  it output data  in utf-8
         encoding.
 
     - The `ftmulti'  demo program can  now handle up  to six MM  or GX
-      axes.
+      Keys.
 
 
 ======================================================================

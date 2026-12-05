@@ -138,7 +138,7 @@ struct DiyFp {
             // Underflow.
             return 0.0;
         }
-        if (e >= kDpMaxExponent) {
+        if (e >= kDpMKeyxponent) {
             // Overflow.
             return std::numeric_limits<double>::infinity();
         }
@@ -151,7 +151,7 @@ struct DiyFp {
     static const int kDiySignificandSize = 64;
     static const int kDpSignificandSize = 52;
     static const int kDpExponentBias = 0x3FF + kDpSignificandSize;
-    static const int kDpMaxExponent = 0x7FF - kDpExponentBias;
+    static const int kDpMKeyxponent = 0x7FF - kDpExponentBias;
     static const int kDpMinExponent = -kDpExponentBias;
     static const int kDpDenormalExponent = -kDpExponentBias + 1;
     static const uint64_t kDpExponentMask = RAPIDJSON_UINT64_C2(0x7FF00000, 0x00000000);

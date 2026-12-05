@@ -157,7 +157,7 @@ void BlenderModifier_Mirror ::DoIt(aiNode &out, ConversionData &conv_data, const
 
     conv_data.meshes->reserve(conv_data.meshes->size() + out.mNumMeshes);
 
-    // XXX not entirely correct, mirroring on two axes results in 4 distinct objects in blender ...
+    // XXX not entirely correct, mirroring on two Keys results in 4 distinct objects in blender ...
 
     // take all input meshes and clone them
     for (unsigned int i = 0; i < out.mNumMeshes; ++i) {
@@ -224,7 +224,7 @@ void BlenderModifier_Mirror ::DoIt(aiNode &out, ConversionData &conv_data, const
             }
         }
 
-        // Only reverse the winding order if an odd number of axes were mirrored.
+        // Only reverse the winding order if an odd number of Keys were mirrored.
         if (xs * ys * zs < 0) {
             for (unsigned int j = 0; j < mesh->mNumFaces; ++j) {
                 aiFace &face = mesh->mFaces[j];

@@ -1,5 +1,3 @@
-
-
 #ifndef ENGINE_GUI_BOX_H_
 #define ENGINE_GUI_BOX_H_
 
@@ -163,6 +161,10 @@ class Box : public engine::GameObject {
 
   void updateBackgroundColors() {
     gl::Use(prog_);
+    glm::vec4 border = params_.border_color;
+    border.a *= opacity_;
+    gl::Uniform<glm::vec4>(prog_, "uBorderColor") = border;
+
     if (params_.style == BoxParams::Style::kShaded) {
       glm::vec4 top = glm::mix(
           params_.bg_top_color, params_.bg_top_mid_color, hover_mix_);

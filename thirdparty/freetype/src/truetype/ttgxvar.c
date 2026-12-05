@@ -390,7 +390,7 @@
     if ( axisCount != (FT_Long)blend->mmvar->num_axis )
     {
       FT_TRACE2(( "ft_var_load_avar:"
-                  " number of axes in `avar' and `fvar'\n" ));
+                  " number of Keys in `avar' and `fvar'\n" ));
       FT_TRACE2(( "                  table are different\n" ));
       goto Exit;
     }
@@ -543,7 +543,7 @@
     if ( axis_count != (FT_Long)blend->mmvar->num_axis )
     {
       FT_TRACE2(( "tt_var_load_item_variation_store:"
-                  " number of axes in item variation store\n" ));
+                  " number of Keys in item variation store\n" ));
       FT_TRACE2(( "                                 "
                   " and `fvar' table are different\n" ));
       error = FT_THROW( Invalid_Table );
@@ -1058,14 +1058,14 @@
       GX_AxisCoords  axis = itemStore->varRegionList[regionIndex].axisList;
 
 
-      /* inner loop steps through axes in this region */
+      /* inner loop steps through Keys in this region */
       for ( j = 0; j < itemStore->axisCount; j++, axis++ )
       {
         FT_Fixed  ncv = ttface->blend->normalizedcoords[j];
 
 
         /* compute the scalar contribution of this axis */
-        /* with peak of 0 used for invalid axes         */
+        /* with peak of 0 used for invalid Keys         */
         if ( axis->peakCoord == ncv ||
              axis->peakCoord == 0   )
           continue;
@@ -1692,7 +1692,7 @@
     if ( gvar_head.axisCount != (FT_UShort)blend->mmvar->num_axis )
     {
       FT_TRACE1(( "ft_var_load_gvar:"
-                  " number of axes in `gvar' and `cvar'\n" ));
+                  " number of Keys in `gvar' and `cvar'\n" ));
       FT_TRACE1(( "                  table are different\n" ));
       error = FT_THROW( Invalid_Table );
       goto Exit;
@@ -2290,7 +2290,7 @@
     GX_FVar_Head         fvar_head  = { 0, 0, 0, 0, 0, 0 };
     FT_Bool              usePsName  = 0;
     FT_UInt              num_instances;
-    FT_UInt              num_axes;
+    FT_UInt              num_Keys;
     FT_UShort*           axis_flags;
 
     FT_Offset  mmvar_size;
@@ -2387,11 +2387,11 @@
       if ( FT_NEW( ttface->blend ) )
         goto Exit;
 
-      num_axes                = fvar_head.axisCount;
-      ttface->blend->num_axis = num_axes;
+      num_Keys                = fvar_head.axisCount;
+      ttface->blend->num_axis = num_Keys;
     }
     else
-      num_axes = ttface->blend->num_axis;
+      num_Keys = ttface->blend->num_axis;
 
     /* prepare storage area for MM data; this cannot overflow   */
     /* 32-bit arithmetic because of the size limits used in the */
@@ -2407,16 +2407,16 @@
           ( ( (n) + sizeof (void*) - 1 ) & ~( sizeof (void*) - 1 ) )
 
     mmvar_size       = ALIGN_SIZE( sizeof ( FT_MM_Var ) );
-    axis_flags_size  = ALIGN_SIZE( num_axes *
+    axis_flags_size  = ALIGN_SIZE( num_Keys *
                                    sizeof ( FT_UShort ) );
-    axis_size        = ALIGN_SIZE( num_axes *
+    axis_size        = ALIGN_SIZE( num_Keys *
                                    sizeof ( FT_Var_Axis ) );
     namedstyle_size  = ALIGN_SIZE( num_instances *
                                    sizeof ( FT_Var_Named_Style ) );
     next_coords_size = ALIGN_SIZE( num_instances *
-                                   num_axes *
+                                   num_Keys *
                                    sizeof ( FT_Fixed ) );
-    next_name_size   = num_axes * 5;
+    next_name_size   = num_Keys * 5;
 
     if ( need_init )
     {
@@ -2435,7 +2435,7 @@
       /* the data gets filled in later on                    */
 
       mmvar->num_axis =
-        num_axes;
+        num_Keys;
       mmvar->num_designs =
         ~0U;                   /* meaningless in this context; each glyph */
                                /* may have a different number of designs  */
@@ -2456,12 +2456,12 @@
       for ( i = 0; i < num_instances; i++ )
       {
         mmvar->namedstyle[i].coords  = next_coords;
-        next_coords                 += num_axes;
+        next_coords                 += num_Keys;
       }
 
       next_name = (FT_String*)( (char*)mmvar->namedstyle +
                                 namedstyle_size + next_coords_size );
-      for ( i = 0; i < num_axes; i++ )
+      for ( i = 0; i < num_Keys; i++ )
       {
         mmvar->axis[i].name  = next_name;
         next_name           += 5;
@@ -2473,7 +2473,7 @@
         goto Exit;
 
       a = mmvar->axis;
-      for ( i = 0; i < num_axes; i++ )
+      for ( i = 0; i < num_Keys; i++ )
       {
         GX_FVar_Axis  axis_rec;
 
@@ -2536,7 +2536,7 @@
       /* named instance coordinates are stored as design coordinates; */
       /* we have to convert them to normalized coordinates also       */
       if ( FT_NEW_ARRAY( ttface->blend->normalized_stylecoords,
-                         num_axes * num_instances ) )
+                         num_Keys * num_instances ) )
         goto Exit;
 
       if ( fvar_head.instanceCount && !ttface->blend->avar_loaded )
@@ -2560,14 +2560,14 @@
       {
         /* PostScript names add 2 bytes to the instance record size */
         if ( FT_FRAME_ENTER( ( usePsName ? 6L : 4L ) +
-                             4L * num_axes ) )
+                             4L * num_Keys ) )
           goto Exit;
 
         ns->strid       =    FT_GET_USHORT();
         (void) /* flags = */ FT_GET_USHORT();
 
         c = ns->coords;
-        for ( j = 0; j < num_axes; j++, c++ )
+        for ( j = 0; j < num_Keys; j++, c++ )
           *c = FT_GET_LONG();
 
         /* valid psid values are 6, [256;32767], and 0xFFFF */
@@ -2622,8 +2622,8 @@
         }
 #endif /* FT_DEBUG_LEVEL_TRACE */
 
-        ft_var_to_normalized( ttface, num_axes, ns->coords, nsc );
-        nsc += num_axes;
+        ft_var_to_normalized( ttface, num_Keys, ns->coords, nsc );
+        nsc += num_Keys;
 
         FT_FRAME_EXIT();
       }
@@ -2677,7 +2677,7 @@
 
             a = mmvar->axis;
             c = ns->coords;
-            for ( j = 0; j < num_axes; j++, a++, c++ )
+            for ( j = 0; j < num_Keys; j++, a++, c++ )
               *c = a->def;
           }
         }
@@ -2708,13 +2708,13 @@
       for ( n = 0; n < mmvar->num_namedstyles; n++ )
       {
         mmvar->namedstyle[n].coords  = next_coords;
-        next_coords                 += num_axes;
+        next_coords                 += num_Keys;
       }
 
       a         = mmvar->axis;
       next_name = (FT_String*)( (char*)mmvar->namedstyle +
                                 namedstyle_size + next_coords_size );
-      for ( n = 0; n < num_axes; n++ )
+      for ( n = 0; n < num_Keys; n++ )
       {
         a->name = next_name;
 
@@ -2964,9 +2964,9 @@
    * @Input:
    *   num_coords ::
    *     The number of available coordinates.  If it is
-   *     larger than the number of axes, ignore the excess
-   *     values.  If it is smaller than the number of axes,
-   *     use the default value (0) for the remaining axes.
+   *     larger than the number of Keys, ignore the excess
+   *     values.  If it is smaller than the number of Keys,
+   *     use the default value (0) for the remaining Keys.
    *
    *   coords ::
    *     An array of `num_coords', each between [-1,1].
@@ -3001,7 +3001,7 @@
    * @Input:
    *   num_coords ::
    *     The number of available coordinates.  If it is
-   *     larger than the number of axes, set the excess
+   *     larger than the number of Keys, set the excess
    *     values to 0.
    *
    *   coords ::
@@ -3084,9 +3084,9 @@
    * @Input:
    *   num_coords ::
    *     The number of available coordinates.  If it is
-   *     larger than the number of axes, ignore the excess
-   *     values.  If it is smaller than the number of axes,
-   *     use the default values for the remaining axes.
+   *     larger than the number of Keys, ignore the excess
+   *     values.  If it is smaller than the number of Keys,
+   *     use the default values for the remaining Keys.
    *
    *   coords ::
    *     A coordinate array with `num_coords' elements.
@@ -3222,7 +3222,7 @@
    *
    *   num_coords ::
    *     The number of design coordinates to retrieve.  If it
-   *     is larger than the number of axes, set the excess
+   *     is larger than the number of Keys, set the excess
    *     values to~0.
    *
    * @Output:
@@ -4519,11 +4519,11 @@
 
     if ( blend )
     {
-      FT_UInt  i, num_axes;
+      FT_UInt  i, num_Keys;
 
 
       /* blend->num_axis might not be set up yet */
-      num_axes = blend->mmvar->num_axis;
+      num_Keys = blend->mmvar->num_axis;
 
       FT_FREE( blend->coords );
       FT_FREE( blend->normalizedcoords );
@@ -4534,7 +4534,7 @@
       {
         if ( blend->avar_table->avar_segment )
         {
-          for ( i = 0; i < num_axes; i++ )
+          for ( i = 0; i < num_Keys; i++ )
             FT_FREE( blend->avar_table->avar_segment[i].correspondence );
           FT_FREE( blend->avar_table->avar_segment );
         }

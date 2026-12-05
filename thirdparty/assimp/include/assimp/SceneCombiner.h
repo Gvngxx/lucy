@@ -98,15 +98,15 @@ struct NodeAttachmentInfo {
     NodeAttachmentInfo() :
             node(nullptr),
             attachToNode(nullptr),
-            olved(false),
+            resolved(false),
             src_idx(SIZE_MAX) {}
 
     NodeAttachmentInfo(aiNode *_scene, aiNode *_attachToNode, size_t idx) :
-            node(_scene), attachToNode(_attachToNode), olved(false), src_idx(idx) {}
+            node(_scene), attachToNode(_attachToNode), resolved(false), src_idx(idx) {}
 
     aiNode *node;
     aiNode *attachToNode;
-    bool olved;
+    bool resolved;
     size_t src_idx;
 };
 
@@ -127,11 +127,11 @@ struct NodeAttachmentInfo {
  */
 #define AI_INT_MERGE_SCENE_DUPLICATES_DEEP_CPY 0x4
 
-/** @def AI_INT_MERGE_SCENE_OLVE_CROSS_ATTACHMENTS
+/** @def AI_INT_MERGE_SCENE_RESOLVE_CROSS_ATTACHMENTS
  * If attachment nodes are not found in the given master scene,
  * search the other imported scenes for them in an any order.
  */
-#define AI_INT_MERGE_SCENE_OLVE_CROSS_ATTACHMENTS 0x8
+#define AI_INT_MERGE_SCENE_RESOLVE_CROSS_ATTACHMENTS 0x8
 
 /** @def AI_INT_MERGE_SCENE_GEN_UNIQUE_NAMES_IF_NECESSARY
  * Can be combined with AI_INT_MERGE_SCENE_GEN_UNIQUE_NAMES.

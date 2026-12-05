@@ -4,3 +4,4 @@ build/
 dist/
 /bin/Game
 /bin/libEngine.so
+/.build-lucy/

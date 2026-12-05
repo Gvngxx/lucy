@@ -73,7 +73,7 @@ struct DynamicIntegerPointsKdTreeEncoderCompressionPolicy<6>
 // "Geometric compression for interactive transmission"
 //
 // In principle the algorithm keeps on splitting the point cloud in the middle
-// while alternating the axes. In 3D this results in an Octree like structure.
+// while alternating the Keys. In 3D this results in an Octree like structure.
 // In each step we encode the number of points in the first half.
 // The algorithm does not preserve the order of points.
 //
@@ -104,7 +104,7 @@ class DynamicIntegerPointsKdTreeEncoder {
         dimension_(dimension),
         deviations_(dimension, 0),
         num_remaining_bits_(dimension, 0),
-        axes_(dimension, 0),
+        Keys_(dimension, 0),
         base_stack_(32 * dimension + 1, VectorUint32(dimension, 0)),
         levels_stack_(32 * dimension + 1, VectorUint32(dimension, 0)) {}
 
@@ -176,7 +176,7 @@ class DynamicIntegerPointsKdTreeEncoder {
   HalfEncoder half_encoder_;
   VectorUint32 deviations_;
   VectorUint32 num_remaining_bits_;
-  VectorUint32 axes_;
+  VectorUint32 Keys_;
   std::vector<VectorUint32> base_stack_;
   std::vector<VectorUint32> levels_stack_;
 };
@@ -305,19 +305,19 @@ void DynamicIntegerPointsKdTreeEncoder<compression_level_t>::EncodeInternal(
     // Fast encoding of remaining bits if number of points is 1 or 2.
     // Doing this also for 2 gives a slight additional speed up.
     if (num_remaining_points <= 2) {
-      // TODO(b/199760123): |axes_| not necessary, remove would change
+      // TODO(b/199760123): |Keys_| not necessary, remove would change
       // bitstream!
-      axes_[0] = axis;
+      Keys_[0] = axis;
       for (uint32_t i = 1; i < dimension_; i++) {
-        axes_[i] = DRACO_INCREMENT_MOD(axes_[i - 1], dimension_);
+        Keys_[i] = DRACO_INCREMENT_MOD(Keys_[i - 1], dimension_);
       }
       for (uint32_t i = 0; i < num_remaining_points; ++i) {
         const auto &p = *(begin + i);
         for (uint32_t j = 0; j < dimension_; j++) {
-          const uint32_t num_remaining_bits = bit_length_ - levels[axes_[j]];
+          const uint32_t num_remaining_bits = bit_length_ - levels[Keys_[j]];
           if (num_remaining_bits) {
             remaining_bits_encoder_.EncodeLeastSignificantBits32(
-                num_remaining_bits, p[axes_[j]]);
+                num_remaining_bits, p[Keys_[j]]);
           }
         }
       }

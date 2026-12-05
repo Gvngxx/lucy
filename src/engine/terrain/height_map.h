@@ -1,5 +1,3 @@
-
-
 #ifndef ENGINE_HEIGHT_MAP_H_
 #define ENGINE_HEIGHT_MAP_H_
 

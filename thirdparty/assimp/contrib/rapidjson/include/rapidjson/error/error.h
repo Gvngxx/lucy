@@ -86,7 +86,7 @@ enum ParseErrorCode {
     kParseErrorNumberMissExponent,              //!< Miss exponent in number.
 
     kParseErrorTermination,                     //!< Parsing was terminated.
-    kParseErrorUnspecificSyntaxError            //!< Unspecific syntax error.
+    kParseErrorUnspecificSyntKeyrror            //!< Unspecific syntax error.
 };
 
 //! Result of parsing (wraps ParseErrorCode)

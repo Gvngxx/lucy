@@ -1,5 +1,3 @@
-
-
 #ifndef ENGINE_MESH_ANIM_STATE_H_
 #define ENGINE_MESH_ANIM_STATE_H_
 

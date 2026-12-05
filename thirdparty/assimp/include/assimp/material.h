@@ -415,9 +415,9 @@ enum aiShadingMode {
     aiShadingMode_NoShading = 0x9,
     aiShadingMode_Unlit = aiShadingMode_NoShading, // Alias
 
-    /** Fnel shading
+    /** Fresnel shading
      */
-    aiShadingMode_Fnel = 0xa,
+    aiShadingMode_Fresnel = 0xa,
 
     /** Physically-Based Rendering (PBR) shading using
     * Bidirectional scattering/reflectance distribution function (BSDF/BRDF)
@@ -534,13 +534,13 @@ enum aiBlendMode {
  *  easier to process and optimize UV transformations internally.
  */
 struct aiUVTransform {
-    /** Translation on the u and v axes.
+    /** Translation on the u and v Keys.
      *
      *  The default value is (0|0).
      */
     C_STRUCT aiVector2D mTranslation;
 
-    /** Scaling on the u and v axes.
+    /** Scaling on the u and v Keys.
      *
      *  The default value is (1|1).
      */

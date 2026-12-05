@@ -151,7 +151,7 @@ bool AndroidJNIIOSystem::AndroidExtractAsset(std::string name) {
         off_t assetSize = AAsset_getLength(asset);
 
         // Prepare input buffer
-        assetContent.ize(assetSize);
+        assetContent.resize(assetSize);
 
         // Store input buffer
         AAsset_read(asset, &assetContent[0], assetSize);

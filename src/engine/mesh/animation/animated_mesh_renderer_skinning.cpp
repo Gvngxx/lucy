@@ -1,11 +1,24 @@
-
-
 #include <vector>
 #include <limits>
 #include <string>
+#include <glm/gtc/matrix_inverse.hpp>
 #include "./animated_mesh_renderer.h"
 
 namespace engine {
+
+glm::mat4 AnimatedMeshRenderer::getBoneGlobalTransform(
+    const std::string& bone_name) const {
+  const auto bone = skinning_data_.bone_mapping.find(bone_name);
+  if (bone == skinning_data_.bone_mapping.end()) {
+    throw std::runtime_error("AnimatedMeshRenderer '" + filename_ +
+                             "' doesn't have any bone named '" + bone_name +
+                             "'.");
+  }
+
+  const SkinningData::BoneInfo& info =
+      skinning_data_.bone_info[bone->second];
+  return info.final_transform * glm::inverse(info.bone_offset);
+}
 
 /// Fills the bone_mapping with data.
 void AnimatedMeshRenderer::mapBones() {
@@ -39,10 +52,11 @@ void AnimatedMeshRenderer::mapBones() {
  */
 const aiNodeAnim* AnimatedMeshRenderer::getRootBone(const aiNode* node,
                                                     const aiScene* anim,
+                                                    size_t animation_index,
                                                     std::string& root_bone) {
   std::string node_name(node->mName.data);
 
-  const aiAnimation* animation = anim->mAnimations[anim->mNumAnimations - 1];
+  const aiAnimation* animation = anim->mAnimations[animation_index];
   const aiNodeAnim* node_anim = findNodeAnim(animation, node_name);
 
   if (node_anim) {
@@ -50,7 +64,8 @@ const aiNodeAnim* AnimatedMeshRenderer::getRootBone(const aiNode* node,
     return node_anim;
   } else {
     for (size_t i = 0; i < node->mNumChildren; i++) {
-      auto childsReturn = getRootBone(node->mChildren[i], anim, root_bone);
+      auto childsReturn =
+          getRootBone(node->mChildren[i], anim, animation_index, root_bone);
       if (childsReturn) {
         return childsReturn;
       }

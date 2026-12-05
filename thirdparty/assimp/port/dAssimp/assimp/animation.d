@@ -81,7 +81,7 @@ extern ( C ) {
 
    /**
     * Defines how an animation channel behaves outside the defined time
-    * range. This corponds to <code>aiNodeAnim.mPtate</code> and
+    * range. This corresponds to <code>aiNodeAnim.mPreState</code> and
     * <code>aiNodeAnim.mPostState</code>.
     */
    enum aiAnimBehaviour : uint {
@@ -185,7 +185,7 @@ extern ( C ) {
        * The default value is <code>aiAnimBehaviour.DEFAULT</code> (the original
        * transformation matrix of the affected node is used).
        */
-      aiAnimBehaviour mPtate;
+      aiAnimBehaviour mPreState;
 
       /**
        * Defines how the animation behaves after the last key was processed.

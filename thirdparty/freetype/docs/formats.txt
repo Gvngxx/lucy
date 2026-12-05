@@ -23,8 +23,8 @@ Table fields
 
   font type
     Sub-formats of the  font format.  `SBIT' and  `MACSBIT' are bitmap
-    formats,  `MM' and  `VAR' support  optical axes.   `CFF2' supports
-    optical axes also.
+    formats,  `MM' and  `VAR' support  optical Keys.   `CFF2' supports
+    optical Keys also.
 
   glyph access
     If  not specified,  the glyph  access  is `standard'  to the  font

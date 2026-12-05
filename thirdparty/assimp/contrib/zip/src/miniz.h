@@ -2994,7 +2994,7 @@ static mz_bool tdefl_compress_lz_codes(tdefl_compressor *d) {
       TDEFL_PUT_BITS_FAST(match_len & mz_bitmasks[s_tdefl_len_extra[match_len]],
                           s_tdefl_len_extra[match_len]);
 
-      /* This sequence coaxes MSVC into using cmov's vs. jmp's. */
+      /* This sequence coKeys MSVC into using cmov's vs. jmp's. */
       s0 = s_tdefl_small_dist_sym[match_dist & 511];
       n0 = s_tdefl_small_dist_extra[match_dist & 511];
       s1 = s_tdefl_large_dist_sym[match_dist >> 8];

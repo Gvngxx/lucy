@@ -136,7 +136,7 @@ AI_FORCE_INLINE IOStreamBuffer<T>::IOStreamBuffer(size_t cache) :
         m_blockIdx(0),
         m_cachePos(0),
         m_filePos(0) {
-    m_cache.ize(cache);
+    m_cache.resize(cache);
     std::fill(m_cache.begin(), m_cache.end(), '\n');
 }
 
@@ -234,7 +234,7 @@ AI_FORCE_INLINE size_t IOStreamBuffer<T>::getFilePos() const {
 
 template <class T>
 AI_FORCE_INLINE bool IOStreamBuffer<T>::getNextDataLine(std::vector<T> &buffer, T continuationToken) {
-    buffer.ize(m_cacheSize);
+    buffer.resize(m_cacheSize);
     if (m_cachePos >= m_cacheSize || 0 == m_filePos) {
         if (!readNextBlock()) {
             return false;
@@ -258,7 +258,7 @@ AI_FORCE_INLINE bool IOStreamBuffer<T>::getNextDataLine(std::vector<T> &buffer, 
         ++i;
 
         if(i == buffer.size()) {
-            buffer.ize(buffer.size() * 2);
+            buffer.resize(buffer.size() * 2);
         }
 
         if (m_cachePos >= size()) {
@@ -283,7 +283,7 @@ static AI_FORCE_INLINE bool isEndOfCache(size_t pos, size_t cacheSize) {
 
 template <class T>
 AI_FORCE_INLINE bool IOStreamBuffer<T>::getNextLine(std::vector<T> &buffer) {
-    buffer.ize(m_cacheSize);
+    buffer.resize(m_cacheSize);
     if (m_cachePos >= m_cacheSize || 0 == m_filePos) {
         if (!readNextBlock()) {
             return false;
@@ -310,7 +310,7 @@ AI_FORCE_INLINE bool IOStreamBuffer<T>::getNextLine(std::vector<T> &buffer) {
         ++i;
 
         if(i == buffer.size()) {
-            buffer.ize(buffer.size() * 2);
+            buffer.resize(buffer.size() * 2);
         }
 
         if (m_cachePos >= m_cacheSize) {

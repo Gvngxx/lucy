@@ -675,7 +675,7 @@ class PyAssimp3DViewer:
         for child in node.children:
             self.glize(scene, child)
 
-    def load_model(self, path, postprocess=aiProcessPet_TargetRealtime_MaxQuality):
+    def load_model(self, path, postprocess=aiProcessPreset_TargetRealtime_MaxQuality):
         logger.info("Loading model:" + path + "...")
 
         if postprocess:

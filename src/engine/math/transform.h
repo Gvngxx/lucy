@@ -1,5 +1,3 @@
-
-
 #ifndef ENGINE_TRANSFORM_H_
 #define ENGINE_TRANSFORM_H_
 
@@ -170,11 +168,11 @@ class Transformation {
   }
 
   virtual vec3 forward() const {
-    return glm::normalize(rot() * vec3(0, 0, -1));
+    return glm::normalize(rot() * vec3(0, 0, 1));
   }
 
   virtual void set_forward(const vec3& new_fwd) {
-    set_rot(vec3(0, 0, -1), new_fwd);
+    set_rot(vec3(0, 0, 1), new_fwd);
   }
 
   virtual vec3 up() const {

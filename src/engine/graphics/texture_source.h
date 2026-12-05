@@ -1,5 +1,3 @@
-
-
 #ifndef ENGINE_TEXTURE_SOURCE_H_
 #define ENGINE_TEXTURE_SOURCE_H_
 

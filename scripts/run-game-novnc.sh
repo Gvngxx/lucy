@@ -5,22 +5,22 @@ ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 NOVNC_DIR="$ROOT_DIR/vendor/noVNC"
 NOVNC_PROXY="$NOVNC_DIR/utils/novnc_proxy"
 DISPLAY="${GAME_DISPLAY:-:99}"
-GAME_OLUTION="${GAME_OLUTION:-1366x786}"
+GAME_RESOLUTION="${GAME_RESOLUTION:-1366x786}"
 VNC_PORT="${VNC_PORT:-5900}"
 NOVNC_PORT="${NOVNC_PORT:-6080}"
 NOVNC_HOST="127.0.0.1"
 
-if [[ ! "$GAME_OLUTION" =~ ^([0-9]{3,4})x([0-9]{3,4})$ ]]; then
-	printf 'GAME_OLUTION must be WIDTHxHEIGHT (for example, 1366x786): %s\n' \
-		"$GAME_OLUTION" >&2
+if [[ ! "$GAME_RESOLUTION" =~ ^([0-9]{3,4})x([0-9]{3,4})$ ]]; then
+	printf 'GAME_RESOLUTION must be WIDTHxHEIGHT (for example, 1366x786): %s\n' \
+		"$GAME_RESOLUTION" >&2
 	exit 1
 fi
 GAME_WIDTH="${BASH_REMATCH[1]}"
 GAME_HEIGHT="${BASH_REMATCH[2]}"
 if (( 10#$GAME_WIDTH < 640 || 10#$GAME_WIDTH > 7680 ||
       10#$GAME_HEIGHT < 480 || 10#$GAME_HEIGHT > 4320 )); then
-	printf 'GAME_OLUTION is outside the supported range: %s\n' \
-		"$GAME_OLUTION" >&2
+	printf 'GAME_RESOLUTION is outside the supported range: %s\n' \
+		"$GAME_RESOLUTION" >&2
 	exit 1
 fi
 
@@ -29,12 +29,17 @@ if [[ ! -x "$NOVNC_PROXY" ]]; then
 	exit 1
 fi
 
+missing_commands=()
 for command in Xvfb x11vnc vncpasswd glxinfo ss python3; do
 	if ! command -v "$command" >/dev/null 2>&1; then
-		printf 'Required command is missing: %s\n' "$command" >&2
-		exit 1
+		missing_commands+=("$command")
 	fi
 done
+if ((${#missing_commands[@]})); then
+	printf 'Required commands are missing: %s\n' "${missing_commands[*]}" >&2
+	echo 'Install them on Debian/Ubuntu with: sudo apt-get update && sudo apt-get install xvfb x11vnc tigervnc-tools mesa-utils iproute2 python3' >&2
+	exit 1
+fi
 
 for port in "$VNC_PORT" "$NOVNC_PORT"; do
 	if [[ ! "$port" =~ ^[0-9]{1,5}$ ]] || (( 10#$port < 1024 || 10#$port > 65535 )); then
@@ -89,7 +94,7 @@ trap cleanup EXIT INT TERM
 
 printf '%s\n' "$VNC_PASSWORD" | vncpasswd -f >"$RUNTIME_DIR/vnc.pass"
 chmod 600 "$RUNTIME_DIR/vnc.pass"
-Xvfb "$DISPLAY" -screen 0 "${GAME_OLUTION}x24" +extension GLX +render -noet \
+Xvfb "$DISPLAY" -screen 0 "${GAME_RESOLUTION}x24" +extension GLX +render -noreset \
 	>"$RUNTIME_DIR/xvfb.log" 2>&1 &
 PIDS+=("$!")
 
@@ -127,8 +132,8 @@ done
 
 printf 'Forward port %s as Private in VS Code, then open /vnc.html\n' \
 	"$NOVNC_PORT"
-printf 'Fullscreen %s controls: WASD move, Shift run, Space jump; = zoom in, - zoom out, F3 toggle ASCII, wheel also zooms.\n' \
-	"$GAME_OLUTION"
+printf 'Fullscreen %s\n' \
+	"$GAME_RESOLUTION"
 printf 'VNC password: %s\n' "$VNC_PASSWORD"
 unset VNC_PASSWORD
 

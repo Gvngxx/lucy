@@ -173,7 +173,7 @@ FT_BEGIN_HEADER
     FT_Bool    usedBV;         /* blendV has been used            */
     CFF_Font   font;           /* top level font struct           */
     FT_UInt    lastVsindex;    /* last vsindex used               */
-    FT_UInt    lenNDV;         /* normDV length (aka numAxes)     */
+    FT_UInt    lenNDV;         /* normDV length (aka numKeys)     */
     FT_Fixed*  lastNDV;        /* last NDV used                   */
     FT_UInt    lenBV;          /* BlendV length (aka numMasters)  */
     FT_Int32*  BV;             /* current blendV (per DICT/glyph) */
@@ -228,7 +228,7 @@ FT_BEGIN_HEADER
     /* `MultipleMaster' operator; they are needed to parse the (also */
     /* deprecated) `blend' operator in Type 2 charstrings            */
     FT_UShort  num_designs;
-    FT_UShort  num_axes;
+    FT_UShort  num_Keys;
 
     /* fields for CFF2 */
     FT_ULong   vstore_offset;

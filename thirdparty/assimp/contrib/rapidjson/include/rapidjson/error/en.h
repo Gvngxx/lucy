@@ -59,7 +59,7 @@ inline const RAPIDJSON_ERROR_CHARTYPE* GetParseError_En(ParseErrorCode parseErro
         case kParseErrorNumberMissExponent:             return RAPIDJSON_ERROR_STRING("Miss exponent in number.");
 
         case kParseErrorTermination:                    return RAPIDJSON_ERROR_STRING("Terminate parsing due to Handler error.");
-        case kParseErrorUnspecificSyntaxError:          return RAPIDJSON_ERROR_STRING("Unspecific syntax error.");
+        case kParseErrorUnspecificSyntKeyrror:          return RAPIDJSON_ERROR_STRING("Unspecific syntax error.");
 
         default:                                        return RAPIDJSON_ERROR_STRING("Unknown error.");
     }

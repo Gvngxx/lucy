@@ -246,7 +246,7 @@ struct aiMeshMorphKey {
 
 // ---------------------------------------------------------------------------
 /** Defines how an animation channel behaves outside the defined time
- *  range. This corponds to aiNodeAnim::mPtate and
+ *  range. This corresponds to aiNodeAnim::mPreState and
  *  aiNodeAnim::mPostState.*/
 enum aiAnimBehaviour {
     /** The value from the default node transformation is taken*/
@@ -328,7 +328,7 @@ struct aiNodeAnim {
      *
      *  The default value is aiAnimBehaviour_DEFAULT (the original
      *  transformation matrix of the affected node is used).*/
-    C_ENUM aiAnimBehaviour mPtate;
+    C_ENUM aiAnimBehaviour mPreState;
 
     /** Defines how the animation behaves after the last
      *  key was processed.
@@ -345,7 +345,7 @@ struct aiNodeAnim {
               mRotationKeys(nullptr),
               mNumScalingKeys(0),
               mScalingKeys(nullptr),
-              mPtate(aiAnimBehaviour_DEFAULT),
+              mPreState(aiAnimBehaviour_DEFAULT),
               mPostState(aiAnimBehaviour_DEFAULT) {
         // empty
     }

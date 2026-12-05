@@ -674,7 +674,7 @@ aiScene::GetEmbeddedTexture. If the returned pointer is not null, it is embedded
 from the data structure. If it is null, search for a separate file. Other file types still use the
 old behaviour.<br>
 If your rely on the old behaviour, you can use Assimp::Importer::SetPropertyBool with the key
-#AI_CONFIG_IMPORT_FBX_EMBEDDED_TEXTU_LEGACY_NAMING to force the old behaviour.
+#AI_CONFIG_IMPORT_FBX_EMBEDDED_TEXTURES_LEGACY_NAMING to force the old behaviour.
 
 There are two cases:
 1. The texture is NOT compsed. Its color data is directly stored in the aiTexture structure as an

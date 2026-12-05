@@ -57,7 +57,7 @@ namespace Assimp {
         std::string buffer;
 
         const size_t size = data.size();
-        buffer.erve(size + size / 8);
+        buffer.reserve(size + size / 8);
         for(size_t i = 0; i < size; ++i) {
             const char c = data[i];
             switch(c) {

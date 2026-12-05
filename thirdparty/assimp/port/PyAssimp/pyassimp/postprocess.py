@@ -418,7 +418,7 @@ aiProcess_FlipWindingOrder  = 0x1000000
 #
 aiProcess_SplitByBoneCount  = 0x2000000
 
-## <hr>This step removes bones losslessly or according to some thhold.
+## <hr>This step removes bones losslessly or according to some threshold.
 #
 #  In some cases (i.e. formats that require it) exporters are forced to
 #  assign dummy bone weights to otherwise static meshes assigned to
@@ -426,7 +426,7 @@ aiProcess_SplitByBoneCount  = 0x2000000
 #  animating nodes is extremely cheap, so this step is offered to clean up
 #  the data in that regard. 
 #                                                              
-#  Use <tt>#AI_CONFIG_PP_DB_THHOLD<tt> to control this. 
+#  Use <tt>#AI_CONFIG_PP_DB_THRESHOLD<tt> to control this.
 #  Use <tt>#AI_CONFIG_PP_DB_ALL_OR_NONE<tt> if you want bones removed if and 
 #  only if all bones within the scene qualify for removal.
 #
@@ -435,7 +435,7 @@ aiProcess_Debone  = 0x4000000
 aiProcess_GenEntityMeshes = 0x100000
 aiProcess_OptimizeAnimations = 0x200000
 aiProcess_FixTexturePaths = 0x200000
-aiProcess_EmbedTextu  = 0x10000000,
+aiProcess_EmbedTextures  = 0x10000000,
 
 ## @def aiProcess_ConvertToLeftHanded
  #  @brief Shortcut flag for Direct3D-based applications. 
@@ -454,7 +454,7 @@ aiProcess_ConvertToLeftHanded = ( \
     0 ) 
 
 
-## @def aiProcessPet_TargetRealtimeUse_Fast
+## @def aiProcessPreset_TargetRealtime_Fast
  #  @brief Default postprocess configuration optimizing the data for real-time rendering.
  #  
  #  Applications would want to use this pet to load models on end-user PCs,
@@ -467,7 +467,7 @@ aiProcess_ConvertToLeftHanded = ( \
  #  Some of them offer further configurable properties, while some of them might not be of
  #  use for you so it might be better to not specify them.
  #
-aiProcessPet_TargetRealtime_Fast = ( \
+aiProcessPreset_TargetRealtime_Fast = ( \
     aiProcess_CalcTangentSpace      |  \
     aiProcess_GenNormals            |  \
     aiProcess_JoinIdenticalVertices |  \
@@ -476,10 +476,10 @@ aiProcessPet_TargetRealtime_Fast = ( \
     aiProcess_SortByPType           |  \
     0 )
 
- ## @def aiProcessPet_TargetRealtime_Quality
+ ## @def aiProcessPreset_TargetRealtime_Quality
   #  @brief Default postprocess configuration optimizing the data for real-time rendering.
   #
-  #  Unlike #aiProcessPet_TargetRealtime_Fast, this configuration
+  #  Unlike #aiProcessPreset_TargetRealtime_Fast, this configuration
   #  performs some extra optimizations to improve rendering speed and
   #  to minimize memory usage. It could be a good choice for a level editor
   #  environment where import speed is not so important.
@@ -491,7 +491,7 @@ aiProcessPet_TargetRealtime_Fast = ( \
   #  Some of them offer further configurable properties, while some of them might not be
   #  of use for you so it might be better to not specify them.
   #
-aiProcessPet_TargetRealtime_Quality = ( \
+aiProcessPreset_TargetRealtime_Quality = ( \
     aiProcess_CalcTangentSpace              |  \
     aiProcess_GenSmoothNormals              |  \
     aiProcess_JoinIdenticalVertices         |  \
@@ -506,7 +506,7 @@ aiProcessPet_TargetRealtime_Quality = ( \
     aiProcess_FindInvalidData               |  \
     0 )
 
- ## @def aiProcessPet_TargetRealtime_MaxQuality
+ ## @def aiProcessPreset_TargetRealtime_MaxQuality
   #  @brief Default postprocess configuration optimizing the data for real-time rendering.
   #
   #  This pet enables almost every optimization step to achieve perfectly
@@ -520,8 +520,8 @@ aiProcessPet_TargetRealtime_Quality = ( \
   #  Some of them offer further configurable properties, while some of them might not be
   #  of use for you so it might be better to not specify them.
   #
-aiProcessPet_TargetRealtime_MaxQuality = ( \
-    aiProcessPet_TargetRealtime_Quality   |  \
+aiProcessPreset_TargetRealtime_MaxQuality = ( \
+    aiProcessPreset_TargetRealtime_Quality   |  \
     aiProcess_FindInstances                  |  \
     aiProcess_ValidateDataStructure          |  \
     aiProcess_OptimizeMeshes                 |  \

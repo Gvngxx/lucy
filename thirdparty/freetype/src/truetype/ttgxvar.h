@@ -186,7 +186,7 @@ FT_BEGIN_HEADER
    *
    * @Fields:
    *   num_axis ::
-   *     The number of axes along which interpolation may happen.
+   *     The number of Keys along which interpolation may happen.
    *
    *   coords ::
    *     An array of design coordinates (in user space) indicating the

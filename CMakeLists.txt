@@ -114,11 +114,11 @@ else()
         --without-modules
         --with-magick-plus-plus=yes
       WORKING_DIRECTORY "${LOD_MAGICK_BUILD_DIR}"
-      ULT_VARIABLE LOD_MAGICK_CONFIGURE_ULT
+      RESULT_VARIABLE LOD_MAGICK_CONFIGURE_RESULT
       OUTPUT_VARIABLE LOD_MAGICK_CONFIGURE_OUTPUT
       ERROR_VARIABLE LOD_MAGICK_CONFIGURE_ERROR
     )
-    if(NOT LOD_MAGICK_CONFIGURE_ULT EQUAL 0)
+    if(NOT LOD_MAGICK_CONFIGURE_RESULT EQUAL 0)
       message(FATAL_ERROR
         "ImageMagick configure failed:\n${LOD_MAGICK_CONFIGURE_OUTPUT}\n${LOD_MAGICK_CONFIGURE_ERROR}"
       )
@@ -133,12 +133,12 @@ else()
       "${CMAKE_COMMAND}" -E env
       "PKG_CONFIG_PATH=${LOD_MAGICK_PKG_CONFIG_PATH}"
       "${PKG_CONFIG_EXECUTABLE}" --static --libs Magick++-6.Q16
-    ULT_VARIABLE LOD_MAGICK_PKG_CONFIG_ULT
+    RESULT_VARIABLE LOD_MAGICK_PKG_CONFIG_RESULT
     OUTPUT_VARIABLE LOD_MAGICK_STATIC_LDFLAGS
     ERROR_VARIABLE LOD_MAGICK_PKG_CONFIG_ERROR
     OUTPUT_STRIP_TRAILING_WHITESPACE
   )
-  if(NOT LOD_MAGICK_PKG_CONFIG_ULT EQUAL 0)
+  if(NOT LOD_MAGICK_PKG_CONFIG_RESULT EQUAL 0)
     message(FATAL_ERROR
       "Could not read the vendored ImageMagick linker flags:\n${LOD_MAGICK_PKG_CONFIG_ERROR}"
     )
@@ -246,7 +246,7 @@ if(WIN32)
 else()
   add_library(Engine SHARED ${ENGINE_SOURCES})
 endif()
-target_compile_featu(Engine PUBLIC cxx_std_11)
+target_compile_features(Engine PUBLIC cxx_std_11)
 target_include_directories(Engine
   PUBLIC
     "${CMAKE_CURRENT_SOURCE_DIR}/src"
@@ -284,11 +284,11 @@ if(NOT WIN32)
 endif()
 target_compile_definitions(Engine PUBLIC
   OGLWRAP_USE_IMAGEMAGICK=1
-  OGLWRAP_DEFAULT_SHADER_PATH="src//glsl/"
+  OGLWRAP_DEFAULT_SHADER_PATH="src/res/glsl/"
 )
 
 add_executable(Game ${GAME_SOURCES})
-target_compile_featu(Game PRIVATE cxx_std_11)
+target_compile_features(Game PRIVATE cxx_std_11)
 target_link_libraries(Game PRIVATE Engine)
 
 set(LOD_RUNTIME_OUTPUT_DIR "${CMAKE_CURRENT_SOURCE_DIR}/bin")
@@ -310,15 +310,6 @@ else()
   target_compile_options(Engine PRIVATE -Wall)
   target_compile_options(Game PRIVATE -Wall)
 endif()
-
-add_custom_command(TARGET Game POST_BUILD
-  COMMAND "${CMAKE_COMMAND}"
-          "-DVERSION_FILE=${CMAKE_CURRENT_SOURCE_DIR}/src//version"
-  COMMAND "${CMAKE_COMMAND}" -E copy_directory
-          "${CMAKE_CURRENT_SOURCE_DIR}/src/"
-          "$<TARGET_FILE_DIR:Game>/src/"
-  VERBATIM
-)
 
 install(TARGETS Game RUNTIME DESTINATION .)
 install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/src/" DESTINATION src)

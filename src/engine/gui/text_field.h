@@ -1,5 +1,3 @@
-
-
 #ifndef ENGINE_GUI_TEXT_FIELD_H_
 #define ENGINE_GUI_TEXT_FIELD_H_
 

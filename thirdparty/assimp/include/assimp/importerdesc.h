@@ -67,9 +67,9 @@ enum aiImporterFlags {
      *  file format; and that it is supported.*/
     aiImporterFlags_SupportBinaryFlavour = 0x2,
 
-    /** Indicates that there is a compsed encoding of the
+    /** Indicates that there is a compressed encoding of the
      *  file format; and that it is supported.*/
-    aiImporterFlags_SupportCompsedFlavour = 0x4,
+    aiImporterFlags_SupportCompressedFlavour = 0x4,
 
     /** Indicates that the importer reads only a very particular
       * subset of the file format. This happens commonly for

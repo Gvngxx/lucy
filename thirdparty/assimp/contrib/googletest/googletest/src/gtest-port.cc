@@ -785,7 +785,7 @@ bool AtomMatchesChar(bool escaped, char pattern_char, char ch) {
 }
 
 // Helper function used by ValidateRegex() to format error messages.
-static std::string FormatRegexSyntaxError(const char* regex, int index) {
+static std::string FormatRegexSyntKeyrror(const char* regex, int index) {
   return (Message() << "Syntax error at index " << index
                     << " in simple regular expression \"" << regex << "\": ")
       .GetString();
@@ -807,13 +807,13 @@ bool ValidateRegex(const char* regex) {
     if (regex[i] == '\\') {  // An escape sequence
       i++;
       if (regex[i] == '\0') {
-        ADD_FAILURE() << FormatRegexSyntaxError(regex, i - 1)
+        ADD_FAILURE() << FormatRegexSyntKeyrror(regex, i - 1)
                       << "'\\' cannot appear at the end.";
         return false;
       }
 
       if (!IsValidEscape(regex[i])) {
-        ADD_FAILURE() << FormatRegexSyntaxError(regex, i - 1)
+        ADD_FAILURE() << FormatRegexSyntKeyrror(regex, i - 1)
                       << "invalid escape sequence \"\\" << regex[i] << "\".";
         is_valid = false;
       }
@@ -822,19 +822,19 @@ bool ValidateRegex(const char* regex) {
       const char ch = regex[i];
 
       if (ch == '^' && i > 0) {
-        ADD_FAILURE() << FormatRegexSyntaxError(regex, i)
+        ADD_FAILURE() << FormatRegexSyntKeyrror(regex, i)
                       << "'^' can only appear at the beginning.";
         is_valid = false;
       } else if (ch == '$' && regex[i + 1] != '\0') {
-        ADD_FAILURE() << FormatRegexSyntaxError(regex, i)
+        ADD_FAILURE() << FormatRegexSyntKeyrror(regex, i)
                       << "'$' can only appear at the end.";
         is_valid = false;
       } else if (IsInSet(ch, "()[]{}|")) {
-        ADD_FAILURE() << FormatRegexSyntaxError(regex, i) << "'" << ch
+        ADD_FAILURE() << FormatRegexSyntKeyrror(regex, i) << "'" << ch
                       << "' is unsupported.";
         is_valid = false;
       } else if (IsRepeat(ch) && !prev_repeatable) {
-        ADD_FAILURE() << FormatRegexSyntaxError(regex, i) << "'" << ch
+        ADD_FAILURE() << FormatRegexSyntKeyrror(regex, i) << "'" << ch
                       << "' can only follow a repeatable token.";
         is_valid = false;
       }

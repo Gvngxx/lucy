@@ -740,7 +740,7 @@ void SaveHistory() {
 // Recover the file history
 //-------------------------------------------------------------------------------
 void LoadHistory() {
-    g_aPreviousFiles.ize(AI_VIEW_NUM_RECENT_FILES);
+    g_aPreviousFiles.resize(AI_VIEW_NUM_RECENT_FILES);
 
     char szFileName[MAX_PATH];
 

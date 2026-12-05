@@ -808,7 +808,7 @@ void COBImporter::ReadBasicNodeInfo_Binary(Node &msh, StreamReaderLE &reader, co
 
     msh.name = format(msh.name) << '_' << dupes;
 
-    // skip local axes for the moment
+    // skip local Keys for the moment
     reader.IncPtr(48);
 
     msh.transform = aiMatrix4x4();

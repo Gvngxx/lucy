@@ -1,5 +1,3 @@
-
-
 #include <string>
 #include "./font_manager.h"
 #include "./font.h"

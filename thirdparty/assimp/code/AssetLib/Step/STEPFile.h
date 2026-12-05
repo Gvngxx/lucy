@@ -122,12 +122,12 @@ namespace STEP {
  *  coupled with a line number.
  */
 // -------------------------------------------------------------------------------
-struct SyntaxError : DeadlyImportError {
+struct SyntKeyrror : DeadlyImportError {
     enum : uint64_t {
         LINE_NOT_SPECIFIED = 0xfffffffffffffffLL
     };
 
-    SyntaxError(const std::string &s, uint64_t line = LINE_NOT_SPECIFIED);
+    SyntKeyrror(const std::string &s, uint64_t line = LINE_NOT_SPECIFIED);
 };
 
 // -------------------------------------------------------------------------------
@@ -142,7 +142,7 @@ struct TypeError : DeadlyImportError {
         ENTITY_NOT_SPECIFIED_32 = 0x00000000ffffffff
     };
 
-    TypeError(const std::string &s, uint64_t entity = ENTITY_NOT_SPECIFIED, uint64_t line = SyntaxError::LINE_NOT_SPECIFIED);
+    TypeError(const std::string &s, uint64_t entity = ENTITY_NOT_SPECIFIED, uint64_t line = SyntKeyrror::LINE_NOT_SPECIFIED);
 };
 
 // hack to make a given member template-dependent
@@ -201,9 +201,9 @@ public:
     ///
     ///  An optional schema enables, if specified, automatic conversion of custom data types.
     ///
-    /// @throw SyntaxError
+    /// @throw SyntKeyrror
     static std::shared_ptr<const EXPRESS::DataType> Parse(const char *&inout, const char *end,
-            uint64_t line = SyntaxError::LINE_NOT_SPECIFIED, const EXPRESS::ConversionSchema *schema = nullptr);
+            uint64_t line = SyntKeyrror::LINE_NOT_SPECIFIED, const EXPRESS::ConversionSchema *schema = nullptr);
 };
 
 typedef DataType SELECT;
@@ -295,7 +295,7 @@ public:
     /** @see DaraType::Parse
      */
     static std::shared_ptr<const EXPRESS::LIST> Parse(const char *&inout, const char *end,
-            uint64_t line = SyntaxError::LINE_NOT_SPECIFIED,
+            uint64_t line = SyntKeyrror::LINE_NOT_SPECIFIED,
             const EXPRESS::ConversionSchema *schema = nullptr);
 
 private:

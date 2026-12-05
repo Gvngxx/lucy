@@ -294,16 +294,16 @@ struct ASSIMP_API aiScene {
     */
     C_STRUCT aiAnimation** mAnimations;
 
-    /** The number of textu embedded into the file */
-    unsigned int mNumTextu;
+    /** The number of textures embedded into the file */
+    unsigned int mNumTextures;
 
-    /** The array of embedded textu.
+    /** The array of embedded textures.
     *
-    * Not many file formats embed their textu into the file.
+    * Not many file formats embed their textures into the file.
     * An example is Quake's MDL format (which is also used by
     * some GameStudio versions)
     */
-    C_STRUCT aiTexture** mTextu;
+    C_STRUCT aiTexture** mTextures;
 
     /** The number of light sources in the scene. Light sources
     * are fully optional, in most cases this attribute will be 0
@@ -379,9 +379,9 @@ struct ASSIMP_API aiScene {
         return mLights != nullptr && mNumLights > 0;
     }
 
-    //! Check whether the scene contains textu
-    inline bool HasTextu() const {
-        return mTextu != nullptr && mNumTextu > 0;
+    //! Check whether the scene contains textures
+    inline bool HasTextures() const {
+        return mTextures != nullptr && mNumTextures > 0;
     }
 
     //! Check whether the scene contains cameras
@@ -422,10 +422,10 @@ struct ASSIMP_API aiScene {
         // lookup using texture ID (if referenced like: "*1", "*2", etc.)
         if ('*' == *filename) {
             int index = std::atoi(filename + 1);
-            if (0 > index || mNumTextu <= static_cast<unsigned>(index)) {
+            if (0 > index || mNumTextures <= static_cast<unsigned>(index)) {
                 return std::make_pair(nullptr, -1);
             }
-            return std::make_pair(mTextu[index], index);
+            return std::make_pair(mTextures[index], index);
         }
         // lookup using filename
         const char* shortFilename = GetShortFilename(filename);
@@ -433,10 +433,10 @@ struct ASSIMP_API aiScene {
             return std::make_pair(nullptr, -1);
         }
 
-        for (unsigned int i = 0; i < mNumTextu; i++) {
-            const char* shortTextureFilename = GetShortFilename(mTextu[i]->mFilename.C_Str());
+        for (unsigned int i = 0; i < mNumTextures; i++) {
+            const char* shortTextureFilename = GetShortFilename(mTextures[i]->mFilename.C_Str());
             if (strcmp(shortTextureFilename, shortFilename) == 0) {
-                return std::make_pair(mTextu[i], static_cast<int>(i));
+                return std::make_pair(mTextures[i], static_cast<int>(i));
             }
         }
         return std::make_pair(nullptr, -1);

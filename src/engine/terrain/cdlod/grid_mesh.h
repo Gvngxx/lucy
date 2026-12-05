@@ -1,5 +1,3 @@
-
-
 #ifndef ENGINE_CDLOD_GRID_MESH_H_
 #define ENGINE_CDLOD_GRID_MESH_H_
 

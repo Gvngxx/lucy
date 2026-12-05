@@ -1,9 +1,9 @@
 ﻿<?xml version="1.0"?>
 <mesh xmlns="http://irrlicht.sourceforge.net/IRRMESH_09_2007" version="1.0">
 <!-- This file contains a static mesh in the Irrlicht Engine format with 4 materials.-->
-	<boundingBox minEdge="-57.936218 -42.233826 -106.691200" maxEdge="92.655235 37.503952 86.691200" />
+	<boundingBox minEdge="-57.936218 -42.233826 -106.691200" mKeydge="92.655235 37.503952 86.691200" />
 	<buffer>
-		<boundingBox minEdge="0.419668 -14.329319 -29.430771" maxEdge="66.399986 26.333338 9.430772" />
+		<boundingBox minEdge="0.419668 -14.329319 -29.430771" mKeydge="66.399986 26.333338 9.430772" />
 		<material>
 			<enum name="Type" value="solid" />
 			<color name="Ambient" value="ff333333" />
@@ -344,7 +344,7 @@
 </indices>
 	</buffer>
 	<buffer>
-		<boundingBox minEdge="-57.936218 -16.444252 -39.869690" maxEdge="9.876476 37.503952 16.869690" />
+		<boundingBox minEdge="-57.936218 -16.444252 -39.869690" mKeydge="9.876476 37.503952 16.869690" />
 		<material>
 			<enum name="Type" value="solid" />
 			<color name="Ambient" value="ff333333" />
@@ -475,7 +475,7 @@
 </indices>
 	</buffer>
 	<buffer>
-		<boundingBox minEdge="-19.897118 -42.233826 -106.691200" maxEdge="92.655235 29.827461 86.691200" />
+		<boundingBox minEdge="-19.897118 -42.233826 -106.691200" mKeydge="92.655235 29.827461 86.691200" />
 		<material>
 			<enum name="Type" value="solid" />
 			<color name="Ambient" value="ff333333" />
@@ -1599,7 +1599,7 @@
 </indices>
 	</buffer>
 	<buffer>
-		<boundingBox minEdge="58.743614 14.713268 -17.880299" maxEdge="62.614960 18.690861 -1.853035" />
+		<boundingBox minEdge="58.743614 14.713268 -17.880299" mKeydge="62.614960 18.690861 -1.853035" />
 		<material>
 			<enum name="Type" value="solid" />
 			<color name="Ambient" value="ff333333" />

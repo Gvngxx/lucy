@@ -1,5 +1,3 @@
-
-
 #ifndef LOD_TREE_H_
 #define LOD_TREE_H_
 

@@ -31,7 +31,7 @@ namespace draco {
 // "Geometric compression for interactive transmission"
 //
 // In principle the algorithm keeps on splitting the point cloud in the middle
-// while alternating the axes. For 3D this results in an Octree like structure.
+// while alternating the Keys. For 3D this results in an Octree like structure.
 // In each step we encode the number of points in the first half.
 // The algorithm uses quantization and does not preserve the order of points.
 //

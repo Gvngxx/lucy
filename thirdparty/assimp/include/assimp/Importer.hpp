@@ -65,7 +65,7 @@ namespace Assimp {
 class Importer;
 class IOStream;
 class IOSystem;
-class ProgsHandler;
+class ProgressHandler;
 
 // =======================================================================
 // Plugin development
@@ -346,35 +346,35 @@ public:
     bool IsDefaultIOHandler() const;
 
     // -------------------------------------------------------------------
-    /** Supplies a custom progs handler to the importer. This
+    /** Supplies a custom progress handler to the importer. This
      *  interface exposes an #Update() callback, which is called
      *  more or less periodically (please don't sue us if it
      *  isn't as periodically as you'd like it to have ...).
-     *  This can be used to implement progs bars and loading
+     *  This can be used to implement progress bars and loading
      *  timeouts.
-     *  @param pHandler Progs callback interface. Pass nullptr to
-     *    disable progs reporting.
-     *  @note Progs handlers can be used to abort the loading
+     *  @param pHandler Progress callback interface. Pass nullptr to
+     *    disable progress reporting.
+     *  @note Progress handlers can be used to abort the loading
      *    at almost any time.*/
-    void SetProgsHandler(ProgsHandler *pHandler);
+    void SetProgressHandler(ProgressHandler *pHandler);
 
     // -------------------------------------------------------------------
-    /** Retrieves the progs handler that is currently set.
-     * You can use #IsDefaultProgsHandler() to check whether the returned
+    /** Retrieves the progress handler that is currently set.
+     * You can use #IsDefaultProgressHandler() to check whether the returned
      * interface is the default handler provided by ASSIMP. The default
      * handler is active as long the application doesn't supply its own
-     * custom handler via #SetProgsHandler().
-     * @return A valid ProgsHandler interface, never nullptr.
+     * custom handler via #SetProgressHandler().
+     * @return A valid ProgressHandler interface, never nullptr.
      */
-    ProgsHandler *GetProgsHandler() const;
+    ProgressHandler *GetProgressHandler() const;
 
     // -------------------------------------------------------------------
-    /** Checks whether a default progs handler is active
+    /** Checks whether a default progress handler is active
      * A default handler is active as long the application doesn't
-     * supply its own custom progs handler via #SetProgsHandler().
+     * supply its own custom progress handler via #SetProgressHandler().
      * @return true by default
      */
-    bool IsDefaultProgsHandler() const;
+    bool IsDefaultProgressHandler() const;
 
     // -------------------------------------------------------------------
     /** @brief Check whether a given set of post-processing flags

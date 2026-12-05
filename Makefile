@@ -2,6 +2,17 @@ CMAKE ?= cmake
 BUILD_DIR ?= .build
 JOBS ?= 2
 BUILD_TYPE := Release
+
+CACHED_SOURCE_DIR := $(shell sed -n 's/^CMAKE_HOME_DIRECTORY:INTERNAL=//p' "$(BUILD_DIR)/CMakeCache.txt" 2>/dev/null)
+ifneq ($(strip $(CACHED_SOURCE_DIR)),)
+ifneq ($(abspath $(CACHED_SOURCE_DIR)),$(abspath $(CURDIR)))
+ifeq ($(origin BUILD_DIR),file)
+BUILD_DIR := $(BUILD_DIR)-$(notdir $(CURDIR))
+$(warning Existing CMake cache belongs to $(CACHED_SOURCE_DIR); using $(BUILD_DIR) instead)
+endif
+endif
+endif
+
 ifneq ($(filter debug nocolor,$(MAKECMDGOALS)),)
 	BUILD_TYPE := Debug
 endif

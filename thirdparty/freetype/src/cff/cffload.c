@@ -1495,14 +1495,14 @@
       /* before inner loop.                                 */
       blend->BV[master] = FT_FIXED_ONE; /* default */
 
-      /* inner loop steps through axes in this region */
+      /* inner loop steps through Keys in this region */
       for ( j = 0; j < lenNDV; j++ )
       {
         CFF_AxisCoords*  axis = &varRegion->axisList[j];
 
 
         /* compute the scalar contribution of this axis */
-        /* with peak of 0 used for invalid axes         */
+        /* with peak of 0 used for invalid Keys         */
         if ( axis->peakCoord == NDV[j] ||
              axis->peakCoord == 0      )
           continue;
@@ -1913,7 +1913,7 @@
                           font->library,
                           stackSize,
                           top->num_designs,
-                          top->num_axes ) )
+                          top->num_Keys ) )
       goto Exit;
 
     if ( FT_STREAM_SEEK( font->base_offset + top->private_offset ) ||

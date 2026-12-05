@@ -1,5 +1,3 @@
-
-
 #include "./terrain_mesh.h"
 #include "oglwrap/smart_enums.h"
 

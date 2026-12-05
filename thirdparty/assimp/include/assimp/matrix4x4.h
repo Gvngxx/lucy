@@ -88,9 +88,9 @@ public:
     explicit aiMatrix4x4t( const aiMatrix3x3t<TReal>& m);
 
     /** construction from position, rotation and scaling components
-     * @param scaling The scaling for the x,y,z axes
+     * @param scaling The scaling for the x,y,z Keys
      * @param rotation The rotation as a hamilton quaternion
-     * @param position The position for the x,y,z axes
+     * @param position The position for the x,y,z Keys
      */
     aiMatrix4x4t(const aiVector3t<TReal>& scaling, const aiQuaterniont<TReal>& rotation,
         const aiVector3t<TReal>& position);
@@ -147,10 +147,10 @@ public:
 
     // -------------------------------------------------------------------
     /** @brief Decompose a trafo matrix into its original components
-     *  @param scaling Receives the output scaling for the x,y,z axes
+     *  @param scaling Receives the output scaling for the x,y,z Keys
      *  @param rotation Receives the output rotation as a hamilton
      *   quaternion
-     *  @param position Receives the output position for the x,y,z axes
+     *  @param position Receives the output position for the x,y,z Keys
      */
     void Decompose (aiVector3t<TReal>& scaling, aiQuaterniont<TReal>& rotation,
         aiVector3t<TReal>& position) const;
@@ -159,9 +159,9 @@ public:
 	/** @fn void Decompose(aiVector3t<TReal>& pScaling, aiVector3t<TReal>& pRotation, aiVector3t<TReal>& pPosition) const
      *  @brief Decompose a trafo matrix into its original components.
      * Thx to good FAQ at http://www.gamedev.ru/code/articles/faq_matrix_quat
-     *  @param [out] pScaling - Receives the output scaling for the x,y,z axes.
+     *  @param [out] pScaling - Receives the output scaling for the x,y,z Keys.
      *  @param [out] pRotation - Receives the output rotation as a Euler angles.
-     *  @param [out] pPosition - Receives the output position for the x,y,z axes.
+     *  @param [out] pPosition - Receives the output position for the x,y,z Keys.
      */
     void Decompose(aiVector3t<TReal>& pScaling, aiVector3t<TReal>& pRotation, aiVector3t<TReal>& pPosition) const;
 
@@ -169,10 +169,10 @@ public:
 	/** @fn void Decompose(aiVector3t<TReal>& pScaling, aiVector3t<TReal>& pRotationAxis, TReal& pRotationAngle, aiVector3t<TReal>& pPosition) const
      *  @brief Decompose a trafo matrix into its original components
 	 * Thx to good FAQ at http://www.gamedev.ru/code/articles/faq_matrix_quat
-     *  @param [out] pScaling - Receives the output scaling for the x,y,z axes.
+     *  @param [out] pScaling - Receives the output scaling for the x,y,z Keys.
      *  @param [out] pRotationAxis - Receives the output rotation axis.
 	 *  @param [out] pRotationAngle - Receives the output rotation angle for @ref pRotationAxis.
-     *  @param [out] pPosition - Receives the output position for the x,y,z axes.
+     *  @param [out] pPosition - Receives the output position for the x,y,z Keys.
      */
     void Decompose(aiVector3t<TReal>& pScaling, aiVector3t<TReal>& pRotationAxis, TReal& pRotationAngle, aiVector3t<TReal>& pPosition) const;
 
@@ -181,7 +181,7 @@ public:
      *    original components
      *  @param rotation Receives the output rotation as a hamilton
      *    quaternion
-     *  @param position Receives the output position for the x,y,z axes
+     *  @param position Receives the output position for the x,y,z Keys
      */
     void DecomposeNoScaling (aiQuaterniont<TReal>& rotation,
         aiVector3t<TReal>& position) const;

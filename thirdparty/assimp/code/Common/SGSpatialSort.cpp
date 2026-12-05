@@ -49,7 +49,7 @@ using namespace Assimp;
 
 // ------------------------------------------------------------------------------------------------
 SGSpatialSort::SGSpatialSort() {
-    // define the reference plane. We choose some arbitrary vector away from all basic axes
+    // define the reference plane. We choose some arbitrary vector away from all basic Keys
     // in the hope that no model spreads all its vertices along this plane.
     mPlaneNormal.Set( 0.8523f, 0.34321f, 0.5736f);
     mPlaneNormal.Normalize();

@@ -1,5 +1,3 @@
-
-
 #ifndef ENGINE_CDLOD_QUAD_TREE_H_
 #define ENGINE_CDLOD_QUAD_TREE_H_
 

@@ -1,11 +1,10 @@
-
-
 #ifndef ENGINE_MESH_MESH_RENDERER_H_
 #define ENGINE_MESH_MESH_RENDERER_H_
 
 #include <map>
 #include <memory>
 #include <climits>
+#include <string>
 #include <btBulletDynamicsCommon.h>
 
 #include "engine/config/oglwrap_config.h"
@@ -153,12 +152,17 @@ public:
                      const char *pKey,
                      unsigned int type,
                      unsigned int idx,
-                     bool srgb = true);
+                     bool srgb = true,
+                     const std::string& fallback_texture_directory = "");
 
   /// Sets the diffuse textures up to a specified texture unit.
   /** Changes the currently active texture unit and Texture2D binding.
-    * @param texture_unit - Specifies the texture unit to use for the diffuse textures. */
-  void setupDiffuseTextures(unsigned short texture_unit, bool srbg = true);
+    * @param texture_unit - Specifies the texture unit to use for the diffuse textures.
+    * @param fallback_texture_directory - Optional directory searched by filename
+    * when the model-relative texture path does not exist. */
+  void setupDiffuseTextures(
+      unsigned short texture_unit, bool srbg = true,
+      const std::string& fallback_texture_directory = "");
 
   /// Sets the specular textures up to a specified texture unit.
   /** Changes the currently active texture unit and Texture2D binding.

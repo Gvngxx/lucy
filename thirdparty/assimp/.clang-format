@@ -79,7 +79,7 @@ IndentWidth:     4
 # KeepEmptyLinesAtTheStartOfBlocks: true
 # MacroBlockBegin: ''
 # MacroBlockEnd:   ''
-# MaxEmptyLinesToKeep: 1
+# MKeymptyLinesToKeep: 1
 # NamespaceIndentation: None
 # PenaltyBreakAssignment: 2
 # PenaltyBreakBeforeFirstCallParameter: 19

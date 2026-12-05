@@ -88,9 +88,9 @@ public:
         push_back_and_grow(item);
     }
 
-    /// @brief  Will ize the vector.
+    /// @brief  Will resize the vector.
     /// @param  newSize     [in] The new size.
-    void ize(size_t newSize) {
+    void resize(size_t newSize) {
         if (newSize > mCapacity) {
             grow(newSize);
         }

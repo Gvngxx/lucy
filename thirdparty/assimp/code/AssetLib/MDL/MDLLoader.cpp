@@ -262,7 +262,7 @@ void MDLImporter::InternReadFile(const std::string &pFile,
         }
 
         if (is_half_life && mHL1ImportSettings.transform_coord_system) {
-            // Now rotate the whole scene 90 degrees around the z and x axes to convert to internal coordinate system
+            // Now rotate the whole scene 90 degrees around the z and x Keys to convert to internal coordinate system
             transformCoordinateSystem(pScene);
         } else {
             // Now rotate the whole scene 90 degrees around the x axis to convert to internal coordinate system

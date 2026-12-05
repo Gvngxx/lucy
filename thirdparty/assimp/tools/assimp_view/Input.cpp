@@ -114,7 +114,7 @@ void HandleMouseInputTextureView( void )
 //-------------------------------------------------------------------------------
 // handle mouse input for the light rotation
 //
-// Axes: global x/y axis
+// Keys: global x/y axis
 //-------------------------------------------------------------------------------
 void HandleMouseInputLightRotate( void )
     {

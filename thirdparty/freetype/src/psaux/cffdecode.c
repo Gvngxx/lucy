@@ -510,8 +510,8 @@
                          decoder->cff->top_font.font_dict.charstring_type;
     FT_UShort          num_designs =
                          decoder->cff->top_font.font_dict.num_designs;
-    FT_UShort          num_axes =
-                         decoder->cff->top_font.font_dict.num_axes;
+    FT_UShort          num_Keys =
+                         decoder->cff->top_font.font_dict.num_Keys;
 
     T2_Hints_Funcs  hinter;
 
@@ -1914,7 +1914,7 @@
             /* temporary storage array regardless of the Registry index  */
             if ( reg_idx <= 2                 &&
                  idx < CFF_MAX_TRANS_ELEMENTS &&
-                 count <= num_axes            )
+                 count <= num_Keys            )
             {
               FT_UInt  end, i;
 

@@ -169,16 +169,16 @@ static CVReturn MyDisplayLinkCallback(CVDisplayLinkRef displayLink,const CVTimeS
                 switch (2)
                 {
                     case 0:
-                        aiPostProccesFlags = aiProcessPet_TargetRealtime_Fast;
+                        aiPostProccesFlags = aiProcessPreset_TargetRealtime_Fast;
                         break;                    
                     case 1:
-                        aiPostProccesFlags = aiProcessPet_TargetRealtime_Quality;
+                        aiPostProccesFlags = aiProcessPreset_TargetRealtime_Quality;
                         break;
                     case 2:
-                        aiPostProccesFlags = aiProcessPet_TargetRealtime_MaxQuality;
+                        aiPostProccesFlags = aiProcessPreset_TargetRealtime_MaxQuality;
                         break;
                     default:
-                        aiPostProccesFlags = aiProcessPet_TargetRealtime_MaxQuality;
+                        aiPostProccesFlags = aiProcessPreset_TargetRealtime_MaxQuality;
                         break;
                 }
                 
@@ -233,7 +233,7 @@ static CVReturn MyDisplayLinkCallback(CVDisplayLinkRef displayLink,const CVTimeS
         _scene = NULL;
         
         CGLContextObj cgl_ctx = (CGLContextObj)[_glContext CGLContextObj];
-        glDeleteTextu([textureDictionary count], textureIds);
+        glDeleteTextures([textureDictionary count], textureIds);
         
         [textureDictionary release];
         textureDictionary = nil;
@@ -649,7 +649,7 @@ static CVReturn MyDisplayLinkCallback(CVDisplayLinkRef displayLink,const CVTimeS
 
 - (void) loadTextuInContext:(CGLContextObj)cgl_ctx withModelPath:(NSString*) modelPath
 {    
-    if (_scene->HasTextu())
+    if (_scene->HasTextures())
     {
         NSLog(@"Support for meshes with embedded textu is not implemented");
         return;
@@ -678,7 +678,7 @@ static CVReturn MyDisplayLinkCallback(CVDisplayLinkRef displayLink,const CVTimeS
 	}
     
     textureIds = (GLuint*) malloc(sizeof(GLuint) * [textureDictionary count]); //new GLuint[ [textureDictionary count] ];
-    glGenTextu([textureDictionary count], textureIds);
+    glGenTextures([textureDictionary count], textureIds);
     
     NSLog(@"textureDictionary: %@", textureDictionary);
     

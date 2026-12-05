@@ -1,5 +1,3 @@
-
-
 #ifndef LOD_CHARMOVE_H_
 #define LOD_CHARMOVE_H_
 
@@ -39,7 +37,20 @@ class CharacterMovement : public engine::GameObject {
   void setFlip(bool flip);
   bool isWalking() const;
   void setAnimation(engine::Animation* anim) { anim_ = anim; }
+  void setHorizontalSpeed(float speed) { horiz_speed_ = speed; }
+  void setMovementLocked(bool locked) { movement_locked_ = locked; }
   void setCamera(engine::Camera* cam) { camera_ = cam; }
+  void setLookScreenOffset(const glm::vec3& offset) {
+    look_screen_offset_ = offset;
+    has_look_input_ = true;
+  }
+  void setLookTarget(const glm::vec3& target) {
+    look_world_target_ = target;
+    has_look_target_ = true;
+  }
+  void clearLookTarget() { has_look_target_ = false; }
+  float headLookYaw() const { return head_look_yaw_; }
+  float headLookPitch() const { return head_look_pitch_; }
   void setPhysicsBody(engine::BulletCharacterBody* body) {
     physics_body_ = body;
   }
@@ -49,11 +60,17 @@ class CharacterMovement : public engine::GameObject {
 
   // Current and destination rotation angles.
   double curr_rot_, dest_rot_;
+  double look_reference_rot_;
+  glm::vec3 look_screen_offset_;
+  glm::vec3 look_world_target_;
+  float head_look_yaw_, head_look_pitch_;
 
   // Moving speed per second in OpenGL units.
   float rot_speed_, vert_speed_, horiz_speed_, horiz_speed_factor_;
 
-  bool walking_, jumping_, flip_, can_flip_, transition_;
+  bool walking_, jumping_, flip_, can_flip_, transition_, has_look_input_;
+  bool has_look_target_;
+  bool movement_locked_;
 
   engine::Animation *anim_;
   engine::Camera *camera_;

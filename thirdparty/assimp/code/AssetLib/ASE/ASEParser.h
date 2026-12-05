@@ -259,7 +259,7 @@ struct BaseNode {
     //! Target position (target lights and cameras)
     aiVector3D mTargetPosition;
 
-    //! Specifies which axes transformations a node inherits
+    //! Specifies which Keys transformations a node inherits
     //! from its parent ...
     InheritanceInfo inherit;
 

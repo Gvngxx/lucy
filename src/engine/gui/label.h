@@ -1,5 +1,3 @@
-
-
 #ifndef ENGINE_GUI_LABEL_H_
 #define ENGINE_GUI_LABEL_H_
 
@@ -28,7 +26,7 @@ class Label : public GameObject {
   Label(GameObject* parent, const std::wstring& text, glm::vec2 pos,
         const Font& font = Font{}, size_t cursor_pos = -1)
       : GameObject(parent), font_(font)
-      , vertex_count_(0), pos_(pos), text_(text) {
+      , vertex_count_(0), pos_(pos), size_(0.0f), text_(text) {
     gl::VertexShader vs("engine/text.vert");
     gl::FragmentShader fs("engine/text.frag");
 
@@ -38,6 +36,7 @@ class Label : public GameObject {
 
     set_text(text, cursor_pos);
     size_.y = font.size();
+    set_position(pos_);
   }
 
   glm::vec2 position() const {
@@ -50,18 +49,18 @@ class Label : public GameObject {
     glm::vec2 actual_pos = pos;
     if (font_.horizontal_alignment() ==
         Font::HorizontalAlignment::kCenter) {
-      actual_pos.x -= size().x/2;
+      actual_pos.x -= size_.x / 2.0f;
     } else if (font_.horizontal_alignment() ==
                Font::HorizontalAlignment::kRight) {
-      actual_pos.x -= size().x;
+      actual_pos.x -= size_.x;
     }
 
     if (font_.vertical_alignment() ==
         Font::VerticalAlignment::kCenter) {
-      actual_pos.y += size().y/2;
+      actual_pos.y -= size_.y / 2.0f;
     } else if (font_.vertical_alignment() ==
                Font::VerticalAlignment::kTop) {
-      actual_pos.y += size().y;
+      actual_pos.y += size_.y;
     }
 
     gl::Use(prog_);
@@ -145,6 +144,7 @@ class Label : public GameObject {
 
     // Update the length of the text
     size_.x = x1;
+    set_position(pos_);
 
     gl::Use(prog_);
     gl::Bind(vao_);

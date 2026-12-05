@@ -518,7 +518,7 @@ public enum AiPostProcessSteps {
 
 
     /**
-     * This step removes bones losslessly or according to some thhold.<p>
+     * This step removes bones losslessly or according to some threshold.<p>
      * 
      * In some cases (i.e. formats that require it) exporters are forced to
      * assign dummy bone weights to otherwise static meshes assigned to animated
@@ -526,7 +526,7 @@ public enum AiPostProcessSteps {
      * extremely cheap, so this step is offered to clean up the data in that
      * regard.<p>
      * 
-     * Use <tt>#AI_CONFIG_PP_DB_THHOLD</tt> to control this. Use
+     * Use <tt>#AI_CONFIG_PP_DB_THRESHOLD</tt> to control this. Use
      * <tt>#AI_CONFIG_PP_DB_ALL_OR_NONE</tt> if you want bones removed if and
      * only if all bones within the scene qualify for removal.
      */

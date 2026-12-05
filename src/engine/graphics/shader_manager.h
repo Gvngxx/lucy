@@ -1,5 +1,3 @@
-
-
 #ifndef ENGINE_SHADER_MANAGER_H_
 #define ENGINE_SHADER_MANAGER_H_
 

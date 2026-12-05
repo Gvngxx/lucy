@@ -1,5 +1,3 @@
-
-
 #ifndef LOD_TERRAIN_H_
 #define LOD_TERRAIN_H_
 
@@ -9,6 +7,7 @@
 #include "engine/core/game_object.h"
 #include "engine/graphics/shader_manager.h"
 #include "oglwrap/shapes/rectangle_shape.h"
+#include "oglwrap/textures/texture_2D.h"
 
 class Terrain : public engine::GameObject {
  public:
@@ -17,6 +16,9 @@ class Terrain : public engine::GameObject {
 
   const engine::HeightMapInterface& height_map() { return height_map_; }
   void set_focus(engine::GameObject* focus) { focus_ = focus; }
+  void setFootprintTexture(gl::Texture2D* texture) {
+    footprint_texture_ = texture;
+  }
 
  private:
   engine::HeightMap<GLubyte> height_map_;
@@ -25,10 +27,11 @@ class Terrain : public engine::GameObject {
   engine::GameObject* focus_;
 
   gl::Texture2D grassMap_;
+  gl::Texture2D* footprint_texture_;
   gl::LazyUniform<glm::mat4> uProjectionMatrix_, uCameraMatrix_,
                              uModelMatrix_;
   gl::LazyUniform<glm::vec3> uPlayerPosition_;
-  gl::LazyUniform<float> uEchoVision_;
+  gl::LazyUniform<float> uEchoVision_, uSnowAmount_;
 
   virtual void render() override;
 };

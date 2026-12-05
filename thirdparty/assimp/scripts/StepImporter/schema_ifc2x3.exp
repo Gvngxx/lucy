@@ -2891,7 +2891,7 @@ ENTITY IfcAxis2Placement2D
  SUBTYPE OF (IfcPlacement);
 	RefDirection : OPTIONAL IfcDirection;
  DERIVE
-	P : LIST [2:2] OF IfcDirection := IfcBuild2Axes(RefDirection);
+	P : LIST [2:2] OF IfcDirection := IfcBuild2Keys(RefDirection);
  WHERE
 	WR1 : (NOT (EXISTS (RefDirection))) OR (RefDirection.Dim = 2);
 	WR2 : SELF\IfcPlacement.Location.Dim = 2;
@@ -2902,7 +2902,7 @@ ENTITY IfcAxis2Placement3D
 	Axis : OPTIONAL IfcDirection;
 	RefDirection : OPTIONAL IfcDirection;
  DERIVE
-	P : LIST [3:3] OF IfcDirection := IfcBuildAxes(Axis, RefDirection);
+	P : LIST [3:3] OF IfcDirection := IfcBuildKeys(Axis, RefDirection);
  WHERE
 	WR1 : SELF\IfcPlacement.Location.Dim = 3;
 	WR2 : (NOT (EXISTS (Axis))) OR (Axis.Dim = 3);
@@ -4936,9 +4936,9 @@ END_ENTITY;
 
 ENTITY IfcGrid
  SUBTYPE OF (IfcProduct);
-	UAxes : LIST [1:?] OF UNIQUE IfcGridAxis;
-	VAxes : LIST [1:?] OF UNIQUE IfcGridAxis;
-	WAxes : OPTIONAL LIST [1:?] OF UNIQUE IfcGridAxis;
+	UKeys : LIST [1:?] OF UNIQUE IfcGridAxis;
+	VKeys : LIST [1:?] OF UNIQUE IfcGridAxis;
+	WKeys : OPTIONAL LIST [1:?] OF UNIQUE IfcGridAxis;
  INVERSE
 	ContainedInStructure : SET [0:1] OF IfcRelContainedInSpatialStructure FOR RelatedElements;
  WHERE
@@ -4950,10 +4950,10 @@ ENTITY IfcGridAxis;
 	AxisCurve : IfcCurve;
 	SameSense : IfcBoolean;
  INVERSE
-	PartOfW : SET [0:1] OF IfcGrid FOR WAxes;
-	PartOfV : SET [0:1] OF IfcGrid FOR VAxes;
-	PartOfU : SET [0:1] OF IfcGrid FOR UAxes;
-	HasIntersections : SET [0:?] OF IfcVirtualGridIntersection FOR IntersectingAxes;
+	PartOfW : SET [0:1] OF IfcGrid FOR WKeys;
+	PartOfV : SET [0:1] OF IfcGrid FOR VKeys;
+	PartOfU : SET [0:1] OF IfcGrid FOR UKeys;
+	HasIntersections : SET [0:?] OF IfcVirtualGridIntersection FOR IntersectingKeys;
  WHERE
 	WR1 : AxisCurve.Dim = 2;
 	WR2 : (SIZEOF(PartOfU) = 1) XOR (SIZEOF(PartOfV) = 1) XOR (SIZEOF(PartOfW) = 1);
@@ -8176,7 +8176,7 @@ ENTITY IfcVirtualElement
 END_ENTITY;
 
 ENTITY IfcVirtualGridIntersection;
-	IntersectingAxes : LIST [2:2] OF UNIQUE IfcGridAxis;
+	IntersectingKeys : LIST [2:2] OF UNIQUE IfcGridAxis;
 	OffsetDistances : LIST [2:3] OF IfcLengthMeasure;
 END_ENTITY;
 
@@ -8384,7 +8384,7 @@ FUNCTION IfcBooleanChoose
     END_IF;
 END_FUNCTION;
 
-FUNCTION IfcBuild2Axes
+FUNCTION IfcBuild2Keys
 	(RefDirection : IfcDirection)
 	: LIST [2:2] OF IfcDirection;
   LOCAL
@@ -8394,7 +8394,7 @@ FUNCTION IfcBuild2Axes
     RETURN([D, IfcOrthogonalComplement(D)]);
 END_FUNCTION;
 
-FUNCTION IfcBuildAxes
+FUNCTION IfcBuildKeys
 	(Axis, RefDirection : IfcDirection)
 	: LIST [3:3] OF IfcDirection;
   LOCAL

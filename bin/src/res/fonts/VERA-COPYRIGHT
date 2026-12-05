@@ -10,7 +10,7 @@ The fonts are distributed under the following copyright:
 Copyright
 =========
 
-Copyright (c) 2003 by Bitstream, Inc. All Rights erved. Bitstream
+Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. Bitstream
 Vera is a trademark of Bitstream, Inc.
 
 Permission is hereby granted, free of charge, to any person obtaining
@@ -40,7 +40,7 @@ no copy of one or more of the Font Software typefaces may be sold by
 itself.
 
 THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
 MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
 OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL
 BITSTREAM OR THE GNOME FOUNDATION BE LIABLE FOR ANY CLAIM, DAMAGES OR
@@ -53,13 +53,13 @@ Except as contained in this notice, the names of Gnome, the Gnome
 Foundation, and Bitstream Inc., shall not be used in advertising or
 otherwise to promote the sale, use or other dealings in this Font
 Software without prior written authorization from the Gnome Foundation
-or Bitstream Inc., pectively. For further information, contact:
+or Bitstream Inc., respectively. For further information, contact:
 fonts at gnome dot org.
 
 Copyright FAQ
 =============
 
-   1. I don't understand the ale triction... What gives?
+   1. I don't understand the resale restriction... What gives?
 
       Bitstream is giving away these fonts, but wishes to ensure its
       competitors can't just drop the fonts as is into a font sale system
@@ -103,7 +103,7 @@ Copyright FAQ
       glyphs to the font, they must be stylistically in keeping with Vera's
       design. Vera cannot become a "ransom note" font. Jim Lyles will be
       providing a document describing the design elements used in Vera, as a
-      guide and aid for people inteted in contributing to Vera.
+      guide and aid for people interested in contributing to Vera.
 
    7. I want to sell a software package that uses these fonts: Can I do so?
 

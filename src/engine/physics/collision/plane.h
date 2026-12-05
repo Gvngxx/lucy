@@ -1,5 +1,3 @@
-
-
 #ifndef ENGINE_COLLISION_PLANE_H_
 #define ENGINE_COLLISION_PLANE_H_
 

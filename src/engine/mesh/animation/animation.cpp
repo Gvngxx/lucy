@@ -1,5 +1,3 @@
-
-
 #include "animation.h"
 #include "anim_info.h"
 
@@ -77,7 +75,7 @@ void Animation::setCurrentAnimation(AnimParams new_anim,
       );
     }
     size_t anim_idx = anims_.names.at(new_anim.name);
-    if (current_anim_.handle != anims_[anim_idx].handle) {
+    if (current_anim_.idx != anim_idx) {
       forceCurrentAnimation(new_anim, current_time);
     }
   }
@@ -112,7 +110,7 @@ void Animation::forceCurrentAnimation(AnimParams new_anim,
 
 void Animation::setAnimToDefault(float current_time) {
   if (current_anim_.flags.test(AnimFlag::Interruptable) &&
-     current_anim_.handle != anims_[anim_meta_info_.default_idx].handle) {
+     current_anim_.idx != anim_meta_info_.default_idx) {
     forceAnimToDefault(current_time);
   }
 }

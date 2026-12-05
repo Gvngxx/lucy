@@ -2,6 +2,8 @@
 #define ENGINE_GAME_ENGINE_H_
 
 #include <typeinfo>
+#include <type_traits>
+#include <utility>
 #include "engine/core/scene.h"
 #include "engine/input/input_manager.h"
 
@@ -25,13 +27,13 @@ namespace engine {
     }
 
     // Replaces the current scene with a new one, of the specified type.
-    template <typename Scene_t>
-    static void LoadScene() {
+    template <typename Scene_t, typename... Args>
+    static void LoadScene(Args&&... args) {
       static_assert(std::is_base_of<Scene, Scene_t>::value,
                     "The given template type is not a Scene");
 
       try {
-        new_scene_ = new Scene_t();
+        new_scene_ = new Scene_t(std::forward<Args>(args)...);
       } catch(const std::exception& err) {
         std::cerr << "[!] Unable to load scene:\n" << err.what() << std::endl;
         std::cerr << "[-] Stopping now." << std::endl;

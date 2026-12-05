@@ -4,8 +4,10 @@ in vec2 vTexCoord;
 in float vFogDistance;
 in vec3 vWorldPosition;
 uniform sampler2D uGrassMap;
+uniform sampler2D uSnowFootprints;
 uniform vec3 uPlayerPosition = vec3(0.0);
 uniform float uEchoVision = 0.0;
+uniform float uSnowAmount = 0.0;
 
 out vec4 fragColor;
 
@@ -51,5 +53,12 @@ void main() {
   float contact_shadow = 1.0 - smoothstep(
       0.18, 0.95, length(player_delta - shadow_offset));
   color *= 1.0 - contact_shadow * 0.52;
+  float snow_pattern = hash(floor(vWorldPosition.xz * 1.7));
+  float snow_coverage = uSnowAmount * mix(
+      0.52, 0.98, smoothstep(0.12, 0.82, snow_pattern));
+  float footprints = texture(uSnowFootprints, vTexCoord).r;
+  vec3 snow_color = mix(vec3(0.82, 0.89, 0.96),
+                        vec3(0.48, 0.59, 0.68), footprints * 0.82);
+  color = mix(color, snow_color, snow_coverage);
   fragColor = vec4(color, 1.0);
 }

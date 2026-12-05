@@ -47,7 +47,7 @@ Start by reading [our build instructions](https://github.com/assimp/assimp/blob/
 * [Unity 3d Plugin](https://ricardoreis.net/trilib-2/)
 * [Unreal Engine Plugin](https://github.com/irajsb/UE4_Assimp/)
 * [JVM](https://github.com/kotlin-graphics/assimp) Full jvm port (current [status](https://github.com/kotlin-graphics/assimp/wiki/Status))
-* [HAXE-Port](https://github.com/longde123/assimp-haxe) The Assimp-HAXE-port.
+* [HKey-Port](https://github.com/longde123/assimp-hKey) The Assimp-HKey-port.
 * [Rust](https://github.com/jkvargas/russimp)
 
 ### Other tools ###

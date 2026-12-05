@@ -54244,7 +54244,7 @@ ShBx V0.04 Id 212665405 Parent 212665404 Size 00000715
 Shader class: color
 Shader name: "texture map" (caligari texture)
 Number of parameters: 7
-file name: string "axe.jpg"
+file name: string "Key.jpg"
 S repeat: float 1
 T repeat: float 1
 S offset: float 0

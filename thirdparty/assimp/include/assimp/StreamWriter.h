@@ -90,7 +90,7 @@ public:
         , cursor()
     {
         ai_assert(stream);
-        buffer.erve(INITIAL_CAPACITY);
+        buffer.reserve(INITIAL_CAPACITY);
     }
 
     // ---------------------------------------------------------------------
@@ -100,7 +100,7 @@ public:
         , cursor()
     {
         ai_assert(stream);
-        buffer.erve(INITIAL_CAPACITY);
+        buffer.reserve(INITIAL_CAPACITY);
     }
 
     // ---------------------------------------------------------------------
@@ -216,7 +216,7 @@ public:
     {
         // as Put(T f) below
         if (cursor + s.length >= buffer.size()) {
-            buffer.ize(cursor + s.length);
+            buffer.resize(cursor + s.length);
         }
         void* dest = &buffer[cursor];
         ::memcpy(dest, s.C_Str(), s.length);
@@ -229,7 +229,7 @@ public:
     {
         // as Put(T f) below
         if (cursor + s.size() >= buffer.size()) {
-            buffer.ize(cursor + s.size());
+            buffer.resize(cursor + s.size());
         }
         void* dest = &buffer[cursor];
         ::memcpy(dest, s.c_str(), s.size());
@@ -263,7 +263,7 @@ public:
         Intern :: Getter<SwapEndianness,T,RuntimeSwitch>() (&f, le);
 
         if (cursor + sizeof(T) >= buffer.size()) {
-            buffer.ize(cursor + sizeof(T));
+            buffer.resize(cursor + sizeof(T));
         }
 
         void* dest = &buffer[cursor];

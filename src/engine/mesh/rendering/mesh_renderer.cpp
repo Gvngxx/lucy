@@ -1,11 +1,53 @@
-
-
 #include <vector>
+#include <stdexcept>
+#include <fstream>
 #include "./mesh_renderer.h"
 #include "oglwrap/context.h"
 #include "oglwrap/smart_enums.h"
 
 namespace engine {
+
+namespace {
+
+void LoadEmbeddedTexture(gl::Texture2D* destination,
+                         const aiTexture& embedded_texture, bool srgb) {
+#if OGLWRAP_USE_IMAGEMAGICK
+  try {
+    Magick::Image image;
+    if (embedded_texture.mHeight == 0) {
+      Magick::Blob encoded_image(embedded_texture.pcData,
+                                 embedded_texture.mWidth);
+      image.read(encoded_image);
+    } else {
+      image = Magick::Image(
+          embedded_texture.mWidth, embedded_texture.mHeight, "BGRA",
+          Magick::CharPixel, embedded_texture.pcData);
+    }
+
+    Magick::Blob pixels;
+    image.write(&pixels, "RGBA");
+    if (srgb) {
+      destination->upload(gl::kSrgb8Alpha8, image.columns(), image.rows(),
+                          gl::kRgba, gl::kUnsignedByte, pixels.data());
+    } else {
+      destination->upload(gl::kRgba8, image.columns(), image.rows(),
+                          gl::kRgba, gl::kUnsignedByte, pixels.data());
+    }
+  } catch (const Magick::Exception& error) {
+    throw std::runtime_error(
+        std::string("Unable to decode embedded model texture: ") +
+        error.what());
+  }
+#else
+  (void)destination;
+  (void)embedded_texture;
+  (void)srgb;
+  throw std::runtime_error(
+      "Embedded model textures require ImageMagick support.");
+#endif
+}
+
+}  // namespace
 
 /// Loads in the mesh from a file, and does some post-processing on it.
 /** @param filename - The name of the file to load in.
@@ -14,7 +56,7 @@ MeshRenderer::MeshRenderer(const std::string& filename,
                            gl::Bitfield<aiPostProcessSteps> flags)
     : scene_(importer_.ReadFile(filename.c_str(), flags|aiProcess_Triangulate))
     , filename_(filename)
-    , entries_(scene_->mNumMeshes)
+    , entries_()
     , is_setup_positions_(false)
     , is_setup_normals_(false)
     , is_setup_tex_coords_(false)
@@ -23,6 +65,7 @@ MeshRenderer::MeshRenderer(const std::string& filename,
     throw std::runtime_error("Error parsing " + filename_ + " : " +
                              importer_.GetErrorString());
   }
+  entries_.resize(scene_->mNumMeshes);
 
   // The world transform is the transform that takes the root node to it's
   // parent's space, which is the OpenGL style world space. The inverse of this
@@ -278,7 +321,8 @@ void MeshRenderer::setupTextures(unsigned short texture_unit,
                                  const char *pKey,
                                  unsigned int type,
                                  unsigned int idx,
-                                 bool srgb) {
+                                 bool srgb,
+                                 const std::string& fallback_texture_directory) {
   gl::ActiveTexture(texture_unit);
 
   materials_[tex_type].active = true;
@@ -305,8 +349,26 @@ void MeshRenderer::setupTextures(unsigned short texture_unit,
       aiString filepath;
       if (mat->GetTexture(tex_type, 0, &filepath) == AI_SUCCESS) {
         gl::Bind(materials_[tex_type].textures[i]);
-        materials_[tex_type].textures[i].loadTexture(dir + filepath.data,
-                                                     srgb ? "CSRGBA" : "CRGBA");
+        const aiTexture* embedded_texture =
+            scene_->GetEmbeddedTexture(filepath.C_Str());
+        if (embedded_texture) {
+          LoadEmbeddedTexture(&materials_[tex_type].textures[i],
+                              *embedded_texture, srgb);
+        } else {
+          std::string texture_path = dir + filepath.data;
+          std::ifstream model_texture(texture_path.c_str(), std::ios::binary);
+          if (!model_texture && !fallback_texture_directory.empty()) {
+            std::string texture_name = filepath.data;
+            const std::string::size_type texture_slash =
+                texture_name.find_last_of("/\\");
+            if (texture_slash != std::string::npos) {
+              texture_name = texture_name.substr(texture_slash + 1);
+            }
+            texture_path = fallback_texture_directory + "/" + texture_name;
+          }
+          materials_[tex_type].textures[i].loadTexture(
+              texture_path, srgb ? "CSRGBA" : "CRGBA");
+        }
         materials_[tex_type].textures[i].minFilter(gl::kLinear);
         materials_[tex_type].textures[i].magFilter(gl::kLinear);
       } else {
@@ -329,9 +391,11 @@ void MeshRenderer::setupTextures(unsigned short texture_unit,
 /// Sets the diffuse textures up to a specified texture unit.
 /** Changes the currently active texture unit and Texture2D binding.
   * @param texture_unit Specifies the texture unit to use for the diffuse textures. */
-void MeshRenderer::setupDiffuseTextures(unsigned short texture_unit, bool srbg) {
+void MeshRenderer::setupDiffuseTextures(
+    unsigned short texture_unit, bool srbg,
+    const std::string& fallback_texture_directory) {
   setupTextures(texture_unit, aiTextureType_DIFFUSE,
-                AI_MATKEY_COLOR_DIFFUSE, srbg);
+                AI_MATKEY_COLOR_DIFFUSE, srbg, fallback_texture_directory);
 }
 
 /// Sets the specular textures up to a specified texture unit.

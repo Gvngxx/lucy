@@ -153,7 +153,7 @@ const std::vector<aiMatrix4x4> &SceneAnimator::GetBoneMatrices(const aiNode *pNo
     const aiMesh *mesh = mScene->mMeshes[meshIndex];
 
     // ize array and initialize it with identity matrices
-    mTransforms.ize(mesh->mNumBones, aiMatrix4x4());
+    mTransforms.resize(mesh->mNumBones, aiMatrix4x4());
 
     // calculate the mesh's inverse global transform
     aiMatrix4x4 globalInverseMeshTransform = GetGlobalTransform(pNode);

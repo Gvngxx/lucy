@@ -542,7 +542,7 @@ enum aiPostProcessSteps
     aiProcess_SplitByBoneCount  = 0x2000000,
 
     // -------------------------------------------------------------------------
-    /** <hr>This step removes bones losslessly or according to some thhold.
+    /** <hr>This step removes bones losslessly or according to some threshold.
      *
      *  In some cases (i.e. formats that require it) exporters are forced to
      *  assign dummy bone weights to otherwise static meshes assigned to
@@ -550,7 +550,7 @@ enum aiPostProcessSteps
      *  animating nodes is extremely cheap, so this step is offered to clean up
      *  the data in that regard.
      *
-     *  Use <tt>#AI_CONFIG_PP_DB_THHOLD</tt> to control this.
+     *  Use <tt>#AI_CONFIG_PP_DB_THRESHOLD</tt> to control this.
      *  Use <tt>#AI_CONFIG_PP_DB_ALL_OR_NONE</tt> if you want bones removed if and
      *  only if all bones within the scene qualify for removal.
     */
@@ -579,7 +579,7 @@ enum aiPostProcessSteps
      *  it will check if a file with the same name exists at the root folder
      *  of the imported model. And if so, it uses that.
      */
-    aiProcess_EmbedTextu  = 0x10000000,
+    aiProcess_EmbedTextures  = 0x10000000,
 
     // aiProcess_GenEntityMeshes = 0x100000,
     // aiProcess_OptimizeAnimations = 0x200000
@@ -626,7 +626,7 @@ enum aiPostProcessSteps
 
 
 // ---------------------------------------------------------------------------------------
-/** @def aiProcessPet_TargetRealtime_Fast
+/** @def aiProcessPreset_TargetRealtime_Fast
  *  @brief Default postprocess configuration optimizing the data for real-time rendering.
  *
  *  Applications would want to use this pet to load models on end-user PCs,
@@ -639,7 +639,7 @@ enum aiPostProcessSteps
  *  Some of them offer further configurable properties, while some of them might not be of
  *  use for you so it might be better to not specify them.
  */
-#define aiProcessPet_TargetRealtime_Fast ( \
+#define aiProcessPreset_TargetRealtime_Fast ( \
     aiProcess_CalcTangentSpace      |  \
     aiProcess_GenNormals            |  \
     aiProcess_JoinIdenticalVertices |  \
@@ -649,10 +649,10 @@ enum aiPostProcessSteps
     0 )
 
  // ---------------------------------------------------------------------------------------
- /** @def aiProcessPet_TargetRealtime_Quality
+ /** @def aiProcessPreset_TargetRealtime_Quality
   *  @brief Default postprocess configuration optimizing the data for real-time rendering.
   *
-  *  Unlike #aiProcessPet_TargetRealtime_Fast, this configuration
+  *  Unlike #aiProcessPreset_TargetRealtime_Fast, this configuration
   *  performs some extra optimizations to improve rendering speed and
   *  to minimize memory usage. It could be a good choice for a level editor
   *  environment where import speed is not so important.
@@ -664,7 +664,7 @@ enum aiPostProcessSteps
   *  Some of them offer further configurable properties, while some of them might not be
   *  of use for you so it might be better to not specify them.
   */
-#define aiProcessPet_TargetRealtime_Quality ( \
+#define aiProcessPreset_TargetRealtime_Quality ( \
     aiProcess_CalcTangentSpace              |  \
     aiProcess_GenSmoothNormals              |  \
     aiProcess_JoinIdenticalVertices         |  \
@@ -680,7 +680,7 @@ enum aiPostProcessSteps
     0 )
 
  // ---------------------------------------------------------------------------------------
- /** @def aiProcessPet_TargetRealtime_MaxQuality
+ /** @def aiProcessPreset_TargetRealtime_MaxQuality
   *  @brief Default postprocess configuration optimizing the data for real-time rendering.
   *
   *  This pet enables almost every optimization step to achieve perfectly
@@ -694,8 +694,8 @@ enum aiPostProcessSteps
   *  Some of them offer further configurable properties, while some of them might not be
   *  of use for you so it might be better to not specify them.
   */
-#define aiProcessPet_TargetRealtime_MaxQuality ( \
-    aiProcessPet_TargetRealtime_Quality   |  \
+#define aiProcessPreset_TargetRealtime_MaxQuality ( \
+    aiProcessPreset_TargetRealtime_Quality   |  \
     aiProcess_FindInstances                  |  \
     aiProcess_ValidateDataStructure          |  \
     aiProcess_OptimizeMeshes                 |  \

@@ -1,9 +1,9 @@
 ﻿<?xml version="1.0"?>
 <mesh xmlns="http://irrlicht.sourceforge.net/IRRMESH_09_2007" version="1.0">
 <!-- This file contains a static mesh in the Irrlicht Engine format with 5 materials.-->
-	<boundingBox minEdge="-856.310974 -268.159119 -55.100883" maxEdge="98.810463 248.437958 1227.140869" />
+	<boundingBox minEdge="-856.310974 -268.159119 -55.100883" mKeydge="98.810463 248.437958 1227.140869" />
 	<buffer>
-		<boundingBox minEdge="-1.189549 -13.579381 564.385864" maxEdge="98.810463 86.420624 664.385864" />
+		<boundingBox minEdge="-1.189549 -13.579381 564.385864" mKeydge="98.810463 86.420624 664.385864" />
 		<material>
 			<enum name="Type" value="solid" />
 			<color name="Ambient" value="ff18cb00" />
@@ -86,7 +86,7 @@
 </indices>
 	</buffer>
 	<buffer>
-		<boundingBox minEdge="-425.481689 -112.485245 -55.100883" maxEdge="-225.481689 87.514755 144.899109" />
+		<boundingBox minEdge="-425.481689 -112.485245 -55.100883" mKeydge="-225.481689 87.514755 144.899109" />
 		<material>
 			<enum name="Type" value="solid" />
 			<color name="Ambient" value="ff00a19b" />
@@ -169,7 +169,7 @@
 </indices>
 	</buffer>
 	<buffer>
-		<boundingBox minEdge="-594.103699 -268.159119 927.140869" maxEdge="-294.103699 31.840881 1227.140869" />
+		<boundingBox minEdge="-594.103699 -268.159119 927.140869" mKeydge="-294.103699 31.840881 1227.140869" />
 		<material>
 			<enum name="Type" value="solid" />
 			<color name="Ambient" value="ff620086" />
@@ -252,7 +252,7 @@
 </indices>
 	</buffer>
 	<buffer>
-		<boundingBox minEdge="-387.523499 -151.562042 573.689575" maxEdge="12.476517 248.437958 973.689575" />
+		<boundingBox minEdge="-387.523499 -151.562042 573.689575" mKeydge="12.476517 248.437958 973.689575" />
 		<material>
 			<enum name="Type" value="solid" />
 			<color name="Ambient" value="ff0014a9" />
@@ -335,7 +335,7 @@
 </indices>
 	</buffer>
 	<buffer>
-		<boundingBox minEdge="-856.310974 -267.823242 115.341156" maxEdge="-356.310974 232.176758 615.341187" />
+		<boundingBox minEdge="-856.310974 -267.823242 115.341156" mKeydge="-356.310974 232.176758 615.341187" />
 		<material>
 			<enum name="Type" value="trans_vertex_alpha" />
 			<color name="Ambient" value="ff00516f" />

@@ -1,10 +1,10 @@
-
-
 #ifndef ENGINE_MESH_ANIMATED_MESH_RENDERER_H_
 #define ENGINE_MESH_ANIMATED_MESH_RENDERER_H_
 
 #include <string>
 #include <functional>
+#include <map>
+#include <memory>
 
 #include "engine/config/oglwrap_config.h"
 #include "oglwrap/uniform.h"
@@ -26,6 +26,21 @@ class AnimatedMeshRenderer : public MeshRenderer {
 
   /// The animations.
   AnimData anims_;
+
+  std::map<std::string, glm::vec3> bone_local_rotations_;
+
+  /// Importers kept alive for animations loaded from shared files.
+  std::map<std::string, std::shared_ptr<Assimp::Importer>> animation_importers_;
+
+  std::shared_ptr<Assimp::Importer> getAnimationImporter(
+      const std::string& filename);
+  void registerAnimation(const std::string& filename,
+                         const std::shared_ptr<Assimp::Importer>& importer,
+                         const aiScene* handle,
+                         size_t animation_index,
+                         const std::string& anim_name,
+                         gl::Bitfield<AnimFlag> flags,
+                         float speed);
 
  public:
   /**
@@ -51,6 +66,13 @@ class AnimatedMeshRenderer : public MeshRenderer {
    *         be moved.
    */
   ExternalBoneTree markBoneExternal(const std::string& bone_name);
+
+  void setBoneLocalRotation(const std::string& bone_name,
+                            const glm::vec3& rotation) {
+    bone_local_rotations_[bone_name] = rotation;
+  }
+
+  glm::mat4 getBoneGlobalTransform(const std::string& bone_name) const;
 
   /**
    * @brief Returns the number of bones this scene has.
@@ -138,6 +160,13 @@ class AnimatedMeshRenderer : public MeshRenderer {
                     gl::Bitfield<AnimFlag> flags = AnimFlag::None,
                     float speed = 1.0f);
 
+  /// Adds a named clip from a file that may contain multiple animations.
+  void addAnimation(const std::string& filename,
+                    const std::string& source_anim_name,
+                    const std::string& anim_name,
+                    gl::Bitfield<AnimFlag> flags,
+                    float speed = 1.0f);
+
  private:
   /// It shouldn't be copyable.
   AnimatedMeshRenderer(const AnimatedMeshRenderer& src) = delete;
@@ -158,6 +187,7 @@ class AnimatedMeshRenderer : public MeshRenderer {
    * @param anim   The animation to seek the root bone in.
    */
   const aiNodeAnim* getRootBone(const aiNode* node, const aiScene* anim,
+                                size_t animation_index,
                                 std::string& root_bone);
 
   template <typename Index_t>

@@ -304,7 +304,7 @@ bool TXmlParser<TNodeType>::parse(IOStream *stream) {
     }
 
     const size_t len = stream->FileSize();
-    mData.ize(len + 1);
+    mData.resize(len + 1);
     memset(&mData[0], '\0', len + 1);
     stream->Read(&mData[0], 1, len);
 

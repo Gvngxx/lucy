@@ -1,5 +1,3 @@
-
-
 #ifndef ENGINE_MESH_ANIM_INFO_H_
 #define ENGINE_MESH_ANIM_INFO_H_
 
@@ -23,6 +21,9 @@ struct AnimInfo {
   /// Handle for the animations
   const aiScene* handle;
 
+  /// Index of the selected animation in the scene.
+  size_t animation_index;
+
   /// The name of the animation.
   std::string name;
 
@@ -45,6 +46,7 @@ struct AnimInfo {
   AnimInfo()
       : importer(new Assimp::Importer{})
       , handle(nullptr)
+      , animation_index(0)
       , flags(0)
       , speed(1.0f)
   { }

@@ -1,10 +1,8 @@
-
-
 #ifndef LOD_SCENES_BULLET_BASICS_SCENE_H_
 #define LOD_SCENES_BULLET_BASICS_SCENE_H_
 
 #include <vector>
-#include <bullet/btBulletDynamicsCommon.h>
+#include <btBulletDynamicsCommon.h>
 #include "engine/core/misc.h"
 #include "engine/core/scene.h"
 #include "engine/graphics/camera.h"

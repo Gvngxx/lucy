@@ -161,7 +161,7 @@ void ComputeUVMappingProcess::ComputeSphereMapping(aiMesh *mesh, const aiVector3
 
         // For each point get a normalized projection vector in the sphere,
         // get its longitude and latitude and map them to their respective
-        // UV axes. Problems occur around the poles ... unsolvable.
+        // UV Keys. Problems occur around the poles ... unsolvable.
         //
         // The spherical coordinate system looks like this:
         // x = cos(lon)*cos(lat)
@@ -191,7 +191,7 @@ void ComputeUVMappingProcess::ComputeSphereMapping(aiMesh *mesh, const aiVector3
                     (std::asin(diff.z) + AI_MATH_HALF_PI_F) / AI_MATH_PI_F, 0.0);
         }
     }
-    // slower code path in case the mapping axis is not one of the coordinate system axes
+    // slower code path in case the mapping axis is not one of the coordinate system Keys
     else {
         aiMatrix4x4 mTrafo;
         aiMatrix4x4::FromToMatrix(axis, base_axis_y, mTrafo);
@@ -258,7 +258,7 @@ void ComputeUVMappingProcess::ComputeCylinderMapping(aiMesh *mesh, const aiVecto
             uv.x = (std::atan2(pos.y - center.y, pos.x - center.x) + (ai_real)AI_MATH_PI) / (ai_real)AI_MATH_TWO_PI;
         }
     }
-    // slower code path in case the mapping axis is not one of the coordinate system axes
+    // slower code path in case the mapping axis is not one of the coordinate system Keys
     else {
         aiMatrix4x4 mTrafo;
         aiMatrix4x4::FromToMatrix(axis, base_axis_y, mTrafo);
@@ -318,7 +318,7 @@ void ComputeUVMappingProcess::ComputePlaneMapping(aiMesh *mesh, const aiVector3D
             out[pnt].Set((pos.x - min.x) / diffu, (pos.y - min.y) / diffv, 0.0);
         }
     }
-    // slower code path in case the mapping axis is not one of the coordinate system axes
+    // slower code path in case the mapping axis is not one of the coordinate system Keys
     else {
         aiMatrix4x4 mTrafo;
         aiMatrix4x4::FromToMatrix(axis, base_axis_y, mTrafo);

@@ -72,8 +72,8 @@ protected:
     struct Header {
         uint16_t type;
         uint32_t size;
-        uint16_t erved1;
-        uint16_t erved2;
+        uint16_t reserved1;
+        uint16_t reserved2;
         uint32_t offset;
 
         // We define the struct size because sizeof(Header) might return a wrong ult because of structure padding.
@@ -91,10 +91,10 @@ protected:
         int32_t height;
         uint16_t planes;
         uint16_t bits_per_pixel;
-        uint32_t compsion;
+        uint32_t compression;
         uint32_t image_size;
-        int32_t x_olution;
-        int32_t y_olution;
+        int32_t x_resolution;
+        int32_t y_resolution;
         uint32_t nb_colors;
         uint32_t nb_important_colors;
 

@@ -2735,7 +2735,7 @@ ENTITY axis2_placement_2d
 	SUBTYPE OF (placement);
 	ref_direction : OPTIONAL direction;
 DERIVE
-	p : LIST [2:2] OF direction := build_2axes(ref_direction);
+	p : LIST [2:2] OF direction := build_2Keys(ref_direction);
 WHERE
 	WR1 : SELF\geometric_repentation_item.dim = 2;
 END_ENTITY;
@@ -2746,7 +2746,7 @@ ENTITY axis2_placement_3d
 	axis : OPTIONAL direction;
 	ref_direction : OPTIONAL direction;
 DERIVE
-	p : LIST [3:3] OF direction := build_axes(axis,ref_direction);
+	p : LIST [3:3] OF direction := build_Keys(axis,ref_direction);
 WHERE
 	WR1 : SELF\placement.location.dim = 3;
 	WR2 : (NOT (EXISTS (axis))) OR (axis.dim = 3);
@@ -13481,7 +13481,7 @@ IF b THEN
      END_IF;
 END_FUNCTION;
 
-FUNCTION build_2axes
+FUNCTION build_2Keys
 	(ref_direction: direction) : LIST [2:2] OF direction;
    LOCAL
      d : direction := NVL(normalise(ref_direction),
@@ -13491,7 +13491,7 @@ FUNCTION build_2axes
    RETURN([d, orthogonal_complement(d)]);
 END_FUNCTION;
 
-FUNCTION build_axes
+FUNCTION build_Keys
 	(axis: direction; ref_direction: direction) : LIST [3:3] OF direction;
      LOCAL
        d1, d2 : direction;

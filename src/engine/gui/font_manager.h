@@ -1,5 +1,3 @@
-
-
 #ifndef ENGINE_GUI_FONT_MANAGER_H_
 #define ENGINE_GUI_FONT_MANAGER_H_
 

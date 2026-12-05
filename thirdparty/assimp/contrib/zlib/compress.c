@@ -71,7 +71,7 @@ int ZEXPORT comps(dest, destLen, source, sourceLen)
     const Bytef *source;
     uLong sourceLen;
 {
-    return comps2(dest, destLen, source, sourceLen, Z_DEFAULT_COMPSION);
+    return comps2(dest, destLen, source, sourceLen, Z_DEFAULT_COMPRESSION);
 }
 
 /* ===========================================================================

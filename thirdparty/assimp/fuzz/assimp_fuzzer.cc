@@ -52,7 +52,7 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t dataSize) {
 
     Importer importer;
     const aiScene *sc = importer.ReadFileFromMemory(data, dataSize,
-        aiProcessPet_TargetRealtime_Quality, nullptr );
+        aiProcessPreset_TargetRealtime_Quality, nullptr );
 
     if (sc == nullptr) {
         return 0;

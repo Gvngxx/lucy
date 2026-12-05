@@ -1019,7 +1019,7 @@
                            FT_Byte        maxClassID,
                            FT_UShort      stateSize,
                            FT_Byte*       maxState_p,
-                           FT_Byte*       maxEntry_p,
+                           FT_Byte*       mKeyntry_p,
                            GXV_Validator  gxvalid )
   {
     FT_Bytes  p     = table;
@@ -1042,7 +1042,7 @@
     GXV_LIMIT_CHECK( ( 1 + maxClassID ) * 2 );
 
     *maxState_p = 0;
-    *maxEntry_p = 0;
+    *mKeyntry_p = 0;
 
     /* read if enough to read another state */
     while ( p + ( 1 + maxClassID ) <= limit )
@@ -1051,11 +1051,11 @@
       for ( clazz = 0; clazz <= maxClassID; clazz++ )
       {
         entry = FT_NEXT_BYTE( p );
-        *maxEntry_p = (FT_Byte)FT_MAX( *maxEntry_p, entry );
+        *mKeyntry_p = (FT_Byte)FT_MAX( *mKeyntry_p, entry );
       }
     }
-    GXV_TRACE(( "parsed: maxState=%d, maxEntry=%d\n",
-                *maxState_p, *maxEntry_p ));
+    GXV_TRACE(( "parsed: maxState=%d, mKeyntry=%d\n",
+                *maxState_p, *mKeyntry_p ));
 
     *length_p = (FT_UShort)( p - table );
 
@@ -1068,7 +1068,7 @@
   static void
   gxv_EntryTable_validate( FT_Bytes       table,
                            FT_UShort*     length_p,
-                           FT_Byte        maxEntry,
+                           FT_Byte        mKeyntry,
                            FT_UShort      stateArray,
                            FT_UShort      stateArray_length,
                            FT_Byte        maxClassID,
@@ -1087,19 +1087,19 @@
 
     GXV_NAME_ENTER( "EntryTable" );
 
-    GXV_TRACE(( "maxEntry=%d entrySize=%d\n", maxEntry, entrySize ));
+    GXV_TRACE(( "mKeyntry=%d entrySize=%d\n", mKeyntry, entrySize ));
 
-    if ( ( maxEntry + 1 ) * entrySize > *length_p )
+    if ( ( mKeyntry + 1 ) * entrySize > *length_p )
     {
       GXV_SET_ERR_IF_PARANOID( FT_INVALID_TOO_SHORT );
 
       /* ftxvalidator and FontValidator both warn and continue */
-      maxEntry = (FT_Byte)( *length_p / entrySize - 1 );
-      GXV_TRACE(( "too large maxEntry, shrinking to %d fit EntryTable length\n",
-                  maxEntry ));
+      mKeyntry = (FT_Byte)( *length_p / entrySize - 1 );
+      GXV_TRACE(( "too large mKeyntry, shrinking to %d fit EntryTable length\n",
+                  mKeyntry ));
     }
 
-    for ( entry = 0; entry <= maxEntry; entry++ )
+    for ( entry = 0; entry <= mKeyntry; entry++ )
     {
       FT_UShort  newState;
       FT_UShort  flags;
@@ -1218,7 +1218,7 @@
     FT_UShort   entryTable_length;
     FT_Byte     maxClassID;
     FT_Byte     maxState;
-    FT_Byte     maxEntry;
+    FT_Byte     mKeyntry;
 
     GXV_StateTable_Subtable_Setup_Func  setup_func;
 
@@ -1277,23 +1277,23 @@
                                maxClassID,
                                stateSize,
                                &maxState,
-                               &maxEntry,
+                               &mKeyntry,
                                gxvalid );
     else
     {
 #if 0
       maxState = 1;     /* 0:start of text, 1:start of line are predefined */
 #endif
-      maxEntry = 0;
+      mKeyntry = 0;
     }
 
-    if ( maxEntry > 0 && entryTable == 0 )
+    if ( mKeyntry > 0 && entryTable == 0 )
       FT_INVALID_OFFSET;
 
     if ( entryTable != 0 )
       gxv_EntryTable_validate( table + entryTable,
                                &entryTable_length,
-                               maxEntry,
+                               mKeyntry,
                                stateArray,
                                stateArray_length,
                                maxClassID,
@@ -1404,7 +1404,7 @@
                             FT_UShort      maxClassID,
                             FT_ULong       stateSize,
                             FT_UShort*     maxState_p,
-                            FT_UShort*     maxEntry_p,
+                            FT_UShort*     mKeyntry_p,
                             GXV_Validator  gxvalid )
   {
     FT_Bytes   p = table;
@@ -1427,7 +1427,7 @@
     GXV_LIMIT_CHECK( ( 1 + maxClassID ) * 2 * 2 );
 
     *maxState_p = 0;
-    *maxEntry_p = 0;
+    *mKeyntry_p = 0;
 
     /* read if enough to read another state */
     while ( p + ( ( 1 + maxClassID ) * 2 ) <= limit )
@@ -1436,11 +1436,11 @@
       for ( clazz = 0; clazz <= maxClassID; clazz++ )
       {
         entry = FT_NEXT_USHORT( p );
-        *maxEntry_p = (FT_UShort)FT_MAX( *maxEntry_p, entry );
+        *mKeyntry_p = (FT_UShort)FT_MAX( *mKeyntry_p, entry );
       }
     }
-    GXV_TRACE(( "parsed: maxState=%d, maxEntry=%d\n",
-                *maxState_p, *maxEntry_p ));
+    GXV_TRACE(( "parsed: maxState=%d, mKeyntry=%d\n",
+                *maxState_p, *mKeyntry_p ));
 
     *length_p = (FT_ULong)( p - table );
 
@@ -1451,7 +1451,7 @@
   static void
   gxv_XEntryTable_validate( FT_Bytes       table,
                             FT_ULong*      length_p,
-                            FT_UShort      maxEntry,
+                            FT_UShort      mKeyntry,
                             FT_ULong       stateArray_length,
                             FT_UShort      maxClassID,
                             FT_Bytes       xstatetable_table,
@@ -1466,12 +1466,12 @@
 
 
     GXV_NAME_ENTER( "XEntryTable" );
-    GXV_TRACE(( "maxEntry=%d entrySize=%d\n", maxEntry, entrySize ));
+    GXV_TRACE(( "mKeyntry=%d entrySize=%d\n", mKeyntry, entrySize ));
 
-    if ( ( p + ( maxEntry + 1 ) * entrySize ) > limit )
+    if ( ( p + ( mKeyntry + 1 ) * entrySize ) > limit )
       FT_INVALID_TOO_SHORT;
 
-    for (entry = 0; entry <= maxEntry; entry++ )
+    for (entry = 0; entry <= mKeyntry; entry++ )
     {
       FT_UShort                        newState_idx;
       FT_UShort                        flags;
@@ -1565,7 +1565,7 @@
     FT_ULong   stateArray_length;
     FT_ULong   entryTable_length;
     FT_UShort  maxState;
-    FT_UShort  maxEntry;
+    FT_UShort  mKeyntry;
 
     GXV_XStateTable_Subtable_Setup_Func  setup_func;
 
@@ -1636,23 +1636,23 @@
                                 gxvalid->xstatetable.maxClassID,
                                 gxvalid->xstatetable.nClasses,
                                 &maxState,
-                                &maxEntry,
+                                &mKeyntry,
                                 gxvalid );
     else
     {
 #if 0
       maxState = 1; /* 0:start of text, 1:start of line are predefined */
 #endif
-      maxEntry = 0;
+      mKeyntry = 0;
     }
 
-    if ( maxEntry > 0 && entryTable == 0 )
+    if ( mKeyntry > 0 && entryTable == 0 )
       FT_INVALID_OFFSET;
 
     if ( entryTable != 0 )
       gxv_XEntryTable_validate( table + entryTable,
                                 &entryTable_length,
-                                maxEntry,
+                                mKeyntry,
                                 stateArray_length,
                                 gxvalid->xstatetable.maxClassID,
                                 table,

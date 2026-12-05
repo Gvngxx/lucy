@@ -163,7 +163,7 @@ inline bool IsCCW(T* in, size_t npoints) {
 /** Compute the normal of an arbitrary polygon in R3.
  *
  *  The code is based on Newell's formula, that is a polygons normal is the ratio
- *  of its area when projected onto the three coordinate axes.
+ *  of its area when projected onto the three coordinate Keys.
  *
  *  @param out Receives the output normal
  *  @param num Number of input vertices

@@ -1,5 +1,3 @@
-
-
 #ifndef ENGINE_ASSIMP_H_
 #define ENGINE_ASSIMP_H_
 

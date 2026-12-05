@@ -1,9 +1,9 @@
 ﻿<?xml version="1.0"?>
 <mesh xmlns="http://irrlicht.sourceforge.net/IRRMESH_09_2007" version="1.0">
 <!-- This file contains a static mesh in the Irrlicht Engine format with 2 materials.-->
-	<boundingBox minEdge="-198.610886 -40.792053 -61.869953" maxEdge="129.228073 51.635353 162.326492" />
+	<boundingBox minEdge="-198.610886 -40.792053 -61.869953" mKeydge="129.228073 51.635353 162.326492" />
 	<buffer>
-		<boundingBox minEdge="-150.432739 -40.792053 -20.000019" maxEdge="125.265854 51.635353 162.113464" />
+		<boundingBox minEdge="-150.432739 -40.792053 -20.000019" mKeydge="125.265854 51.635353 162.113464" />
 		<material>
 			<enum name="Type" value="lightmap_m4" />
 			<color name="Ambient" value="ffffffff" />
@@ -860,7 +860,7 @@
 </indices>
 	</buffer>
 	<buffer>
-		<boundingBox minEdge="-198.610886 -39.363640 -61.869953" maxEdge="129.228073 51.333405 162.326492" />
+		<boundingBox minEdge="-198.610886 -39.363640 -61.869953" mKeydge="129.228073 51.333405 162.326492" />
 		<material>
 			<enum name="Type" value="lightmap_m4" />
 			<color name="Ambient" value="ffdfdfdf" />

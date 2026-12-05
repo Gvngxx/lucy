@@ -94,7 +94,7 @@ public:
     // ----------------------------------------------------------------
     /** @brief Generates a hexahedron (cube)
      *
-     *  Hexahedrons can be scaled on all axes.
+     *  Hexahedrons can be scaled on all Keys.
      *  @param positions Receives output triangles.
      *  @param polygons If you pass true here quads will be returned
      *  @return Number of vertices per face
@@ -191,7 +191,7 @@ public:
     /** @brief Generates a flat circle
      *
      *  The circle is constructed in the planned formed by the x,z
-     *  axes of the cartesian coordinate system.
+     *  Keys of the cartesian coordinate system.
      *
      *  @param radius Radius of the circle
      *  @param tess Number of segments.
